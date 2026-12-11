@@ -1,0 +1,36 @@
+{
+  "channels": {
+    "agent_kerja": {
+      "label": "Nomor / Jalur Agent Kerja",
+      "allow_voice_response_to_others": false,
+      "voice_owner_only": true,
+      "requires_explicit_approval": false
+    },
+    "klien_api_resmi": {
+      "label": "Nomor / Jalur Klien API Resmi",
+      "allow_voice_response_to_others": false,
+      "voice_owner_only": true,
+      "requires_explicit_approval": true
+    },
+    "pribadi": {
+      "label": "Nomor / Jalur Pribadi",
+      "allow_voice_response_to_others": false,
+      "voice_owner_only": true,
+      "requires_explicit_approval": true
+    }
+  },
+  "client_styles": {
+    "formal": {
+      "greeting": "Selamat pagi/siang/sore",
+      "tone": "sopan, jelas, dan profesional"
+    },
+    "semi_formal": {
+      "greeting": "Halo",
+      "tone": "ramah, terstruktur, dan langsung ke inti"
+    },
+    "kasual_teknis": {
+      "greeting": "Hi",
+      "tone": "ringkas, teknis, dan to-the-point"
+    }
+  }
+}

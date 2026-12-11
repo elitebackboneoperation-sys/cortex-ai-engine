@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+logs/
+clips/
+*.jsonl
+.env
+config/dashboard_config.json
+config/go2rtc_streams_backup.json
+config/*.bak*
+go2rtc.yaml

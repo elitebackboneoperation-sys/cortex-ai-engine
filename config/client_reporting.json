@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "note": "Kebijakan laporan ke klien: batas klip video, jumlah frame, jam lapor, dan batas obrolan. Batas keras di core/report_policy.py tidak boleh diperlonggar dari sini.",
+  "channels": {
+    "whatsapp": {
+      "label": "WhatsApp klien",
+      "enabled": true,
+      "requires_explicit_approval": true,
+      "client_opt_in": false
+    },
+    "telegram": {
+      "label": "Telegram klien",
+      "enabled": true,
+      "requires_explicit_approval": true,
+      "client_opt_in": true
+    }
+  },
+  "media": {
+    "video_min_seconds": 10,
+    "video_max_seconds": 15,
+    "video_on_request_only": true,
+    "video_format": "mp4",
+    "video_storage": "local_only",
+    "max_frames_per_report": 3,
+    "max_frames_per_day": 10,
+    "retention_days": 7,
+    "send_private_room_media": false
+  },
+  "schedule": {
+    "timezone": "Asia/Jakarta",
+    "morning_report": {
+      "from": "06:00",
+      "to": "08:00",
+      "at": "06:30"
+    },
+    "night_recap": {
+      "from": "21:00",
+      "to": "23:00",
+      "at": "22:00"
+    }
+  },
+  "chat": {
+    "allowed_intents": ["status", "event", "greeting", "smalltalk", "schedule"],
+    "blocked_intents": ["out_of_context", "private_data", "credential", "billing", "medical", "legal"],
+    "soft_marketing_per_day": 1,
+    "out_of_context_reply": "Maaf, saya hanya membantu pemantauan CCTV di lokasi ini.",
+    "handoff_reply": "Pertanyaan itu saya teruskan ke pemilik."
+  },
+  "voice": {
+    "enabled": false,
+    "note": "Suara belum aktif. Hanya untuk pemilik. Menunggu izin pemilik."
+  }
+}

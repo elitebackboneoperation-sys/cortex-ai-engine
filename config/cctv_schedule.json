@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "enabled": false,
+  "camera": "xiaomi_cam2",
+  "disable_start": "22:00",
+  "disable_end": "06:00",
+  "_note": "Set enabled=true untuk mengaktifkan jadwal. Kamera dinonaktifkan di go2rtc antara disable_start dan disable_end. enabled=false berarti jadwal nonaktif."
+}

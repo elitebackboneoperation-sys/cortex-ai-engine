@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "enabled": true,
+  "poll_interval_seconds": 2.0,
+  "cooldown_seconds": 43200,
+  "confirm_frames": 2,
+  "diff_mean_threshold": 8.0,
+  "min_changed_fraction": 0.04,
+  "_note": "1 alert per 12 jam per kamera. Gerakan kecil diabaikan. Ubah lewat /alert_cooldown <menit>."
+}

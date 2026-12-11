@@ -1,0 +1,88 @@
+{
+  "version": 2,
+  "note": "Registry agen Hermes. can_execute=true berarti aksi berdampak tetap wajib izin lewat core/guard.py. vision_allowed=false berarti agen tidak boleh mengirim frame atau klip ke cloud. Tier merujuk config/routing_tiers.json.",
+  "agents": [
+    {
+      "name": "osso",
+      "role": "router",
+      "description": "Orkestrator utama: baca konteks, pilih tier, panggil skill on-demand.",
+      "skills": [
+        "skill-router-text",
+        "skill-context-handoff",
+        "skill-cloud-limits",
+        "skill-system-health",
+        "skill-network-diag",
+        "skill-cctv-checker",
+        "skill-notifier",
+        "skill-client-report",
+        "skill-client-chat"
+      ],
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "can_execute": false,
+      "vision_allowed": false,
+      "avatar_file": "assets/agent-osso.jpg"
+    },
+    {
+      "name": "oyyo",
+      "role": "failover-runner",
+      "description": "Runner cadangan saat tier utama gagal. Melanjutkan giliran dari konteks terpusat.",
+      "skills": [
+        "skill-context-handoff",
+        "skill-router-text",
+        "skill-system-health",
+        "skill-network-diag",
+        "skill-client-report"
+      ],
+      "tiers": [
+        2,
+        3,
+        4
+      ],
+      "can_execute": true,
+      "vision_allowed": false,
+      "avatar_file": "assets/agent-oyyo.jpg"
+    },
+    {
+      "name": "bell",
+      "role": "executor",
+      "description": "Eksekutor pemeriksaan CCTV: stream, port, status DVR, provisioning lokasi.",
+      "skills": [
+        "skill-cctv-checker",
+        "skill-provisioning",
+        "skill-cloud-limits",
+        "skill-notifier",
+        "skill-client-report",
+        "skill-client-chat"
+      ],
+      "tiers": [
+        1,
+        2,
+        4
+      ],
+      "can_execute": true,
+      "vision_allowed": false,
+      "avatar_file": "assets/agent-bell.jpg"
+    },
+    {
+      "name": "gina",
+      "role": "coding-emergency",
+      "description": "Coding dan perbaikan darurat. Hanya lewat tier CLI.",
+      "skills": [
+        "skill-network-diag",
+        "skill-system-health",
+        "skill-context-handoff"
+      ],
+      "tiers": [
+        3
+      ],
+      "can_execute": true,
+      "vision_allowed": false,
+      "avatar_file": "assets/agent-gina.jpg"
+    }
+  ]
+}

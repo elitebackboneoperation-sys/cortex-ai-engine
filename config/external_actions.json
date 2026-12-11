@@ -1,0 +1,11 @@
+{
+  "external_actions_enabled": false,
+  "provider": "whatsapp_mcp",
+  "channels_allowed": ["agent_kerja"],
+  "recipients": [],
+  "rate_limit": {
+    "per_camera_minutes": 10,
+    "per_day": 20
+  },
+  "max_message_chars": 280
+}

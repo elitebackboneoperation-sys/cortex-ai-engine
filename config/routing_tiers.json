@@ -1,0 +1,55 @@
+{
+  "version": 4,
+  "order_note": "Tier 1 Groq router teks (free) -> Tier 2 Gemini visual -> Tier 3 Claude CLI -> Tier 4 Ollama offline. Tier 4 wajib tetap ollama qwen2.5:1.5b.",
+  "cloud_rules": {
+    "text_only_to_cloud": true,
+    "frames_to_cloud_allowed": false,
+    "note": "Frame CCTV tidak boleh keluar. Tier 2 hanya untuk teks kecuali pemilik memberi izin tertulis."
+  },
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "groq-router-primary",
+      "provider": "groq_api",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "modality": "text",
+      "role": "Main router / orchestrator agent osso (OpenAI-compatible, free plan)",
+      "requires_explicit_api_approval": true,
+      "enabled": true
+    },
+    {
+      "tier": 2,
+      "name": "gemini-visual-ondemand",
+      "provider": "gemini_api",
+      "model": "gemini-2.0-flash",
+      "modality": "vision",
+      "role": "Specialist visual on-demand. Teks saja sampai pemilik mengizinkan frame.",
+      "api_key_env": "GEMINI_API_KEY",
+      "requires_explicit_api_approval": true,
+      "enabled": true
+    },
+    {
+      "tier": 3,
+      "name": "claude-code-cli",
+      "provider": "cli",
+      "command": "claude",
+      "modality": "text",
+      "role": "Heavy coding & deep debugging (Haiku/Sonnet/Opus)",
+      "requires_explicit_api_approval": false,
+      "enabled": true
+    },
+    {
+      "tier": 4,
+      "name": "ollama-local-offline",
+      "provider": "ollama",
+      "model": "qwen2.5:1.5b",
+      "endpoint": "http://127.0.0.1:11434",
+      "modality": "text",
+      "role": "Offline fallback di Mini PC. Selalu terakhir.",
+      "requires_explicit_api_approval": false,
+      "enabled": true
+    }
+  ]
+}

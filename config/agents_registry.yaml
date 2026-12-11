@@ -1,0 +1,76 @@
+# Konfigurasi Sinkronisasi 4-Agent CortexCam AI (Revisi 10 Desember 2026)
+# Lokasi Repo Mini PC: G:\Projects\AgentOsso\cortex-ai-engine
+
+orchestrator:
+  framework: hermes-agent
+  mini_pc_ip: "192.168.1.124"
+  stb_armbian_ip: "192.168.1.130"
+  ingest_endpoint: "http://192.168.1.124:8787/ingest"
+  log_format: "[STATUS: {status}] | [ACTIVE AGENT: {agent}] | [SKILL: {skill}] | [SUMMARY: {summary}]"
+
+agents:
+  bell:
+    name: "Agent Bell"
+    role: "central_manager_and_decision_brain"
+    primary_model: "gemini-4-hydrogen"
+    secondary_model: "grok"
+    avatar_file: "assets/agent-bell.jpg"
+    permissions:
+      - strategic_approval
+      - risk_evaluation
+      - client_cs_escalation
+      - guardrail_audit
+
+  osso:
+    name: "Agent Osso"
+    role: "personal_assistant_and_hermes_router"
+    primary_model: "deepseek"
+    fallback_model: "ollama/qwen2.5:1.5b"
+    avatar_file: "assets/agent-osso.jpg"
+    voice_print_lock: true
+    permissions:
+      - intent_routing
+      - load_heavy_skills
+      - owner_voice_and_text_interaction
+
+  gina:
+    name: "Agent Gina"
+    role: "coding_executor_and_emergency_repair"
+    primary_model: "claude-sonnet-5"
+    escalation_model: "claude-opus"
+    token_optimizers:
+      - codegraph
+      - rtk
+      - headroom
+      - caveman-prompting
+    avatar_file: "assets/agent-gina.jpg"
+    permissions:
+      - code_modification_with_plan
+      - emergency_debugging
+      - ffmpeg_rtsp_scripting
+
+  oyyo:
+    name: "Agent Oyyo"
+    role: "operational_worker_and_failover_runner"
+    primary_model: "gemini-flash"
+    secondary_model: "grok-fast"
+    offline_fallback_model: "ollama/qwen2.5:1.5b"
+    avatar_file: "assets/agent-oyyo.jpg"
+    permissions:
+      - routine_log_check_30m
+      - raw_log_parsing
+      - ping_health_check
+      - client_cs_firstline
+      - automatic_failover
+
+separated_agents:
+  mami:
+    name: "Agent Mami"
+    status: "separated_from_production_backend"
+    scope: "personal_companion_only"
+
+guardrails:
+  fail_closed: true
+  kill_switch_enabled: true
+  require_owner_approval_for_api_and_external_alerts: true
+  keep_24h_rtsp_local_only: true

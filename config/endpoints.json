@@ -1,0 +1,16 @@
+{
+  "ingest": {
+    "target_url": "http://192.168.1.124:8787/ingest",
+    "bind_host": "0.0.0.0",
+    "port": 8787,
+    "token_env": "CORTEX_INGEST_TOKEN"
+  },
+  "rtsp": {
+    "camera_id": "xiaomi_h264",
+    "url": "rtsp://192.168.1.130:8554/xiaomi_h264",
+    "transport": "tcp",
+    "username_env": "RTSP_USER",
+    "password_env": "RTSP_PASS",
+    "notes": "Aktifkan RTSP/ONVIF di DVR dulu, lalu uji path ini."
+  }
+}
