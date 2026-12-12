@@ -68,6 +68,7 @@ ROLE_MAP = {
     "media_clip": ("pemotong klip & frame ffmpeg, dijaga report_policy (belum dipakai worker)", False),
     "fire_detection": ("testbed deteksi api berbasis Pillow (rencana, belum dipakai worker)", False),
     "water_detection": ("testbed deteksi kenaikan air berbasis Pillow/FFmpeg (rencana, belum dipakai worker)", False),
+    "event_manager": ("koordinator pusat pemicu api/air/pengamanan (rencana, belum dipakai worker)", False),
     "report_policy": ("kebijakan laporan klien: klip, frame, jadwal, obrolan (baca)", False),
     "log_format": ("format log standar Hermes (baca, tanpa jaringan)", False),
     "cctv_control": ("kontrol jadwal privasi CCTV via suara & Telegram", False),

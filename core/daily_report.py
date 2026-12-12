@@ -174,6 +174,20 @@ def compose(kind, facts, now: datetime.datetime | None = None) -> dict:
     return {"ok": True, "kind": kind, "title": title, "status": status, "text": text}
 
 
+def incident_summary(incidents) -> str:
+    """Ringkasan insiden terstruktur untuk laporan harian (teks saja)."""
+    if not isinstance(incidents, list):
+        return "Tidak ada pemicu insiden."
+    counts = {}
+    for inc in incidents:
+        if isinstance(inc, dict):
+            key = str(inc.get("trigger_type") or "UNKNOWN")
+            counts[key] = counts.get(key, 0) + 1
+    if not counts:
+        return "Tidak ada pemicu insiden."
+    return "Insiden: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())) + " (BLOCKED_NEEDS_APPROVAL)"
+
+
 def summary_line(report: dict) -> str:
     """Satu baris untuk log standar."""
     first = str(report.get("text", "")).splitlines()[0] if report.get("text") else "-"

@@ -32,6 +32,7 @@ from core.handlers_internal import record_internal_notice  # noqa: E402
 from core.handlers_external import notify_owner  # noqa: E402  # rancangan, belum didaftarkan
 import core.fire_detection  # noqa: E402  # hubungkan modul testbed deteksi api ke pengujian
 import core.water_detection  # noqa: E402  # hubungkan modul testbed deteksi kenaikan air ke pengujian
+import core.event_manager  # noqa: E402  # hubungkan koordinator pusat pemicu ke pengujian
 import core.cctv_control  # noqa: E402
 import core.channel_bell_api  # noqa: E402
 import core.channel_whatsapp_mcp  # noqa: E402
@@ -3549,6 +3550,23 @@ def run_daily_report_suite() -> None:
           "LAPORAN PAGI" in dr.summary_line(rep) and "NORMAL" in dr.summary_line(rep))
 
 
+def run_event_manager_suite() -> None:
+    """Uji koordinator pusat pemicu (baca, tanpa jaringan, tanpa kirim)."""
+    import core.event_manager as em
+    import core.daily_report as dr
+
+    inc = em.build_incident("API", "siaga_2", "cam1", "Depan Villa", {"frames": 3})
+    check("EM-1 insiden punya kunci wajib dan status guardrail",
+          inc["trigger_type"] == "API" and inc["guard_status"] == "BLOCKED_NEEDS_APPROVAL"
+          and inc["approval_required"] is True and inc["external_action"] is False)
+    check("EM-2 ringkasan harian memuat jumlah pemicu",
+          "API=1" in dr.incident_summary([inc]) and "BLOCKED_NEEDS_APPROVAL" in dr.incident_summary([inc]))
+    check("EM-3 tanpa pemicu -> tidak ada insiden",
+          dr.incident_summary([]) == "Tidak ada pemicu insiden.")
+    check("EM-4 build_incident tetap guardrail meski input kosong",
+          em.build_incident(None, None, None, None)["guard_status"] == "BLOCKED_NEEDS_APPROVAL")
+
+
 def _raises(fn) -> bool:
     try:
         fn()
@@ -3603,6 +3621,7 @@ def main() -> int:
         run_media_clip_suite()
         run_hermes_suite()
         run_daily_report_suite()
+        run_event_manager_suite()
         n_calls = len(probe.calls)
     check("ISO-N1 jumlah panggilan jaringan selama seluruh uji = 0", n_calls == 0,
           f"terdeteksi {n_calls}: {sorted(set(probe.calls))}")
