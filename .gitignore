@@ -10,3 +10,4 @@ config/go2rtc_streams_backup.json
 config/*.bak*
 go2rtc.yaml
 scripts/gemini_bridge.py
+reports/frames/
