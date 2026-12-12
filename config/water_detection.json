@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "enabled": true,
+  "max_frames": 3,
+  "resize": [320, 240],
+  "confirm_frames": 2,
+  "cooldown_minutes": 10,
+  "cameras": {
+    "villa_front": {
+      "label": "Depan Villa",
+      "zones": [
+        {"id": "siaga_1_jalan", "label": "Jalan", "height_cm": 5, "roi": [0.0, 0.65, 1.0, 1.0]},
+        {"id": "siaga_2_halaman", "label": "Halaman", "height_cm": 15, "roi": [0.0, 0.4, 1.0, 0.7]},
+        {"id": "siaga_3_kritis", "label": "Teras/Kritis", "height_cm": 30, "roi": [0.0, 0.0, 1.0, 0.45]}
+      ],
+      "marker_min_pixels": 20,
+      "marker_retention_ratio": 0.5,
+      "color_shift_threshold": 25,
+      "texture_diff_threshold": 0.12
+    },
+    "house_terrace": {
+      "label": "Teras Rumah",
+      "zones": [
+        {"id": "siaga_1_jalan", "label": "Jalan", "height_cm": 5, "roi": [0.0, 0.7, 1.0, 1.0]},
+        {"id": "siaga_2_halaman", "label": "Halaman", "height_cm": 12, "roi": [0.0, 0.45, 1.0, 0.75]},
+        {"id": "siaga_3_kritis", "label": "Pintu/Teras", "height_cm": 25, "roi": [0.0, 0.0, 1.0, 0.5]}
+      ],
+      "marker_min_pixels": 15,
+      "marker_retention_ratio": 0.5,
+      "color_shift_threshold": 22,
+      "texture_diff_threshold": 0.10
+    }
+  },
+  "_note": "Modul read-only. Kalibrasi baseline dari snapshot kondisi kering via --calibrate. Kandidat menunggu persetujuan lewat core/guard.decide."
+}

@@ -31,6 +31,7 @@ import event_review as er  # noqa: E402
 from core.handlers_internal import record_internal_notice  # noqa: E402
 from core.handlers_external import notify_owner  # noqa: E402  # rancangan, belum didaftarkan
 import core.fire_detection  # noqa: E402  # hubungkan modul testbed deteksi api ke pengujian
+import core.water_detection  # noqa: E402  # hubungkan modul testbed deteksi kenaikan air ke pengujian
 import core.cctv_control  # noqa: E402
 import core.channel_bell_api  # noqa: E402
 import core.channel_whatsapp_mcp  # noqa: E402
