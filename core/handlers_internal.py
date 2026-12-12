@@ -4,10 +4,10 @@ forward_to_osso:
 - Filter keamanan: tolak jika user != 'Ebo' atau voice_lock.score < MIN_VOICE_SCORE.
 - Idempoten: event_id dari payload, atau fallback hash(timestamp + text).
 - Estafet AI 3 lapis:
-  * Prefix privasi ("mode lokal"/"mode offline"/"offline") -> paksa Ollama lokal.
-  * Cloud (jika ALLOW_CLOUD_AI=true dan GROQ_API_KEY terisi): Groq qwen/qwen3.8-27b (8s),
+  - Prefix privasi ("mode lokal"/"mode offline"/"offline") -> paksa Ollama lokal.
+  - Cloud (jika ALLOW_CLOUD_AI=true dan GROQ_API_KEY terisi): Groq qwen/qwen3.8-27b (8s),
     lalu openai/gpt-oss-20b (8s) jika gagal/429.
-  * Fallback akhir: Ollama lokal qwen2.5:1.5b.
+- Fallback akhir: Ollama lokal qwen2.5:1.5b.
 """
 import hashlib
 import json
@@ -22,7 +22,12 @@ from core.logging_utils import write_log
 
 LOG_NAME = "internal_notices"
 OSO_LOG_NAME = "osso_voice"
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
+OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
+OSSO_SYSTEM_PROMPT = (
+    "Kamu adalah Agent Osso, asisten pribadi Ebo. Selalu jawab dalam Bahasa Indonesia "
+    "yang jelas, ringkas, natural, dan langsung ke inti. Jangan mencampur bahasa asing "
+    "kecuali istilah teknis yang diperlukan."
+)
 OLLAMA_MODEL = "qwen2.5:1.5b"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL_PRIMARY = "openai/gpt-oss-20b"
@@ -156,12 +161,16 @@ def _fetch_cctv_status(timeout: int = 3) -> str:
 
 
 def _call_ollama(text: str, timeout: int = OLLAMA_TIMEOUT) -> str:
+    messages = [
+        {"role": "system", "content": OSSO_SYSTEM_PROMPT},
+        {"role": "user", "content": text},
+    ]
     payload = {
         "model": OLLAMA_MODEL,
-        "prompt": text,
+        "messages": messages,
         "stream": False,
         "keep_alive": OLLAMA_KEEP_ALIVE,
-        "options": {"num_predict": OLLAMA_NUM_PREDICT},
+        "options": {"num_predict": OLLAMA_NUM_PREDICT, "temperature": 0.4},
     }
     req = urllib.request.Request(
         OLLAMA_URL,
@@ -170,13 +179,17 @@ def _call_ollama(text: str, timeout: int = OLLAMA_TIMEOUT) -> str:
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    return data.get("response", "")
+    message = data.get("message") or {}
+    return message.get("content", "") or ""
 
 
 def _call_groq(model: str, text: str, api_key: str, timeout: int = CLOUD_TIMEOUT) -> str:
     payload = {
         "model": model,
-        "messages": [{"role": "user", "content": text}],
+        "messages": [
+            {"role": "system", "content": OSSO_SYSTEM_PROMPT},
+            {"role": "user", "content": text},
+        ],
         "max_tokens": CLOUD_MAX_TOKENS,
     }
     # gpt-oss memakai token untuk reasoning; batasi agar jawaban tidak kosong.
@@ -204,9 +217,9 @@ def _call_groq(model: str, text: str, api_key: str, timeout: int = CLOUD_TIMEOUT
 def forward_to_osso(entry: dict) -> str:
     """Teruskan perintah suara Ebo ke AI router hybrid (Groq -> Ollama fallback).
 
-    - Filter keamanan lapis kedua: tolak jika user != 'Ebo' atau voice_lock.score < MIN_VOICE_SCORE.
-    - Idempoten: event_id dari payload, atau fallback hash(timestamp + text).
-    - Router: forced offline prefix, cloud Groq 2 model, fallback Ollama lokal.
+- Filter keamanan lapis kedua: tolak jika user != 'Ebo' atau voice_lock.score < MIN_VOICE_SCORE.
+- Idempoten: event_id dari payload, atau fallback hash(timestamp + text).
+- Router: forced offline prefix, cloud Groq 2 model, fallback Ollama lokal.
     Kembalikan 'REJECTED', 'ALREADY_DONE', 'RECORDED', atau lempar exception pada kegagalan.
     """
     user = entry.get("user")

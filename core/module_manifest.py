@@ -66,6 +66,7 @@ ROLE_MAP = {
     "context_store": ("konteks terpusat untuk failover antar-model (log)", False),
     "daily_report": ("penyusun laporan pagi & rekap malam (baca)", False),
     "media_clip": ("pemotong klip & frame ffmpeg, dijaga report_policy (belum dipakai worker)", False),
+    "fire_detection": ("testbed deteksi api berbasis Pillow (rencana, belum dipakai worker)", False),
     "report_policy": ("kebijakan laporan klien: klip, frame, jadwal, obrolan (baca)", False),
     "log_format": ("format log standar Hermes (baca, tanpa jaringan)", False),
     "cctv_control": ("kontrol jadwal privasi CCTV via suara & Telegram", False),

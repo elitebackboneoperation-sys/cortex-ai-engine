@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "enabled": true,
+  "max_frames": 3,
+  "resize": [320, 240],
+  "min_fire_ratio": 0.005,
+  "min_bright_core_ratio": 0.001,
+  "min_grid_hits": 3,
+  "cooldown_minutes": 10,
+  "vision_verify_enabled": false,
+  "_note": "Modul testbed read-only. Tidak mengirim alert eksternal. Kandidat menunggu persetujuan lewat core/guard.decide."
+}
