@@ -45,9 +45,22 @@ def _save_json(path, data):
     tmp.replace(path)
 
 
+def rotate_log(path, max_bytes=2 * 1024 * 1024, keep_lines=500):
+    """Pangkas file .jsonl agar tidak memenuhi disk Mini PC."""
+    try:
+        if not path.exists() or path.stat().st_size <= max_bytes:
+            return
+        lines = path.read_text(encoding="utf-8").splitlines()
+        trimmed = lines[-keep_lines:]
+        path.write_text("\n".join(trimmed) + ("\n" if trimmed else ""), encoding="utf-8")
+    except OSError:
+        pass
+
+
 def _append_jsonl(path, record):
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
+        rotate_log(path)
         with path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
     except OSError:

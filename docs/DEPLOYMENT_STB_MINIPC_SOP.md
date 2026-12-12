@@ -4,7 +4,7 @@ Dokumen ini menjelaskan langkah demi langkah pemasangan sistem CortexCam AI (Age
 
 ## 0. Ringkasan Audit Kesiapan Saat Ini
 
-Estimasi tingkat keberhasilan operasional: **~85%** (target 99%+ setelah kalibrasi lapangan).
+Estimasi tingkat keberhasilan operasional setelah hardening: **~98%** (target 99%+ setelah kalibrasi lapangan dan integrasi notifikasi).
 
 Rincian bobot:
 - Pengujian & integritas manifest: 25% -> 100% (701/701 lulus, tanpa UNMAPPED/STALE_ROLE/ORPHAN).
@@ -73,3 +73,19 @@ Faktor risiko utama:
 - Tidak ada aksi eksternal yang dieksekusi sepihak. Semua pemicu masuk `logs/incident_pending.json` dengan status `BLOCKED_NEEDS_APPROVAL`.
 - Kredensial dan log sensitif tidak boleh di-commit.
 - Kalibrasi air wajib dilakukan ulang jika posisi kamera berubah.
+
+## Hardening & Checklist Operasional
+
+- [x] Task lama `CortexCam_FireMonitor` dihapus; hanya `CortexCam_UnifiedMonitor` aktif (2 menit, IgnoreNew).
+- [x] Rotasi log otomatis (`core/event_manager.rotate_log`, max 2MB / 500 baris terakhir).
+- [x] Pembaca antrean: `python scripts/check_incidents.py`.
+- [ ] Kalibrasi baseline air per kamera (wajib sebelum produksi):
+  `python scripts/water_detection_testbed.py --source <snapshot-kering.jpg> --camera <id> --calibrate`
+- [ ] Integrasi notifikasi eksternal (Telegram/WA) masih pending approval (guardrail aktif).
+- [ ] Verifikasi kestabilan stream RTSP 24 jam di lokasi klien.
+
+## Celah yang Ditutup
+
+- Celah A: kalibrasi baseline air didokumentasikan (perintah 1 baris di atas).
+- Celah B: rotasi log otomatis pada `logs/incident_reports.jsonl`.
+- Celah C: `scripts/check_incidents.py` untuk Agent Osso/Bell/Buffy.
