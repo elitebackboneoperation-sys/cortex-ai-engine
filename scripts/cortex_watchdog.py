@@ -140,8 +140,23 @@ def check_ollama():
     return "restarted" if ok else "fail"
 
 
+SNAPSHOT_RETENTION_DAYS = 30
+CLIP_RETENTION_DAYS = 14
+LOG_MAX_BYTES = 50 * 1024 * 1024
+MIN_FREE_PERCENT = 15
+
+
+def _free_percent() -> float:
+    try:
+        import shutil
+        total, used, free = shutil.disk_usage(str(BASE_DIR))
+        return free / total * 100.0 if total else 100.0
+    except OSError:
+        return 100.0
+
+
 def _cleanup_old_snapshots() -> int:
-    """Hapus file snapshot alert sementara (jpg/jpeg) yang berumur > 30 hari. Sekali sehari."""
+    """Rotasi snapshot/klip/log dan jaga disk >= 15% bebas. Sekali sehari."""
     today = datetime.date.today().isoformat()
     try:
         if CLEANUP_MARKER.exists() and CLEANUP_MARKER.read_text(encoding="utf-8").strip() == today:
@@ -149,19 +164,68 @@ def _cleanup_old_snapshots() -> int:
     except OSError:
         pass
     removed = 0
-    cutoff = time.time() - 30 * 86400
+    now = time.time()
+    snap_cutoff = now - SNAPSHOT_RETENTION_DAYS * 86400
+    clip_cutoff = now - CLIP_RETENTION_DAYS * 86400
     dirs = [BASE_DIR / "logs", BASE_DIR / "reports" / "frames", BASE_DIR / "clips"]
+    # 1. snapshot lama
     for d in dirs:
         if not d.exists():
             continue
-        for pat in ("*.jpg", "*.jpeg"):
+        for pat in ("*.jpg", "*.jpeg", "*.png"):
             for p in d.rglob(pat):
                 try:
-                    if p.stat().st_mtime < cutoff:
+                    if p.stat().st_mtime < snap_cutoff:
                         p.unlink()
                         removed += 1
                 except OSError:
                     pass
+    # 2. klip lama
+    for d in dirs:
+        if not d.exists():
+            continue
+        for pat in ("*.mp4", "*.mkv", "*.avi", "*.mov"):
+            for p in d.rglob(pat):
+                try:
+                    if p.stat().st_mtime < clip_cutoff:
+                        p.unlink()
+                        removed += 1
+                except OSError:
+                    pass
+    # 3. rotasi log besar: pertahankan 5 MB terakhir
+    for d in dirs:
+        if not d.exists():
+            continue
+        for p in d.rglob("*.log"):
+            try:
+                size = p.stat().st_size
+                if size > LOG_MAX_BYTES:
+                    data = p.read_bytes()
+                    keep = data[-5 * 1024 * 1024:]
+                    p.write_bytes(keep)
+                    removed += 1
+            except OSError:
+                pass
+    # 4. paksa ruang disk >= 15% dengan hapus file tertua
+    while _free_percent() < MIN_FREE_PERCENT:
+        candidates = []
+        for d in dirs:
+            if not d.exists():
+                continue
+            for p in d.rglob("*"):
+                if p.is_file():
+                    try:
+                        candidates.append((p.stat().st_mtime, p))
+                    except OSError:
+                        pass
+        if not candidates:
+            break
+        candidates.sort(key=lambda x: x[0])
+        try:
+            candidates[0][1].unlink()
+            removed += 1
+        except OSError:
+            break
     try:
         CLEANUP_MARKER.parent.mkdir(parents=True, exist_ok=True)
         CLEANUP_MARKER.write_text(today, encoding="utf-8")
@@ -170,6 +234,20 @@ def _cleanup_old_snapshots() -> int:
     if removed:
         _log(f"CLEANUP removed={removed}")
     return removed
+
+
+def _notify_restart(results):
+    restarted = [k for k, v in results.items() if v == "restarted"]
+    if not restarted:
+        return
+    try:
+        import sys
+        sys.path.insert(0, str(BASE_DIR))
+        from core.whatsapp_alerts import route_alert
+        text = "CortexCam watchdog restart: " + ", ".join(restarted)
+        route_alert(text, channel_id="owner_personal", meta={"source": "watchdog"})
+    except Exception:
+        pass
 
 
 def run_once():
@@ -183,6 +261,7 @@ def run_once():
         "ollama": check_ollama(),
     }
     _log(f"CHECK {results}")
+    _notify_restart(results)
     return results
 
 

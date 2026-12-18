@@ -3,7 +3,7 @@
 Menggabungkan hasil build_manifest dengan teks sumber core:
 - drift inventaris: UNMAPPED, STALE_ROLE, STATUS_MISMATCH (dari manifest)
 - BROKEN_DEPENDENCY : modul mengimpor core.X yang tidak ada di inventaris
-- ORPHAN_MODULE     : modul tidak diimpor modul core lain dan tidak dipakai worker/receiver/tests
+- ORPHAN_MODULE     : modul tidak diimpor modul core lain dan tidak dipakai worker/receiver/tests/titik masuk
 - SOURCE_MISSING    : ada modul inventaris tanpa teks sumber
 Penanda __init__ dikecualikan dari pemeriksaan yatim. Impor diri sendiri diabaikan.
 
@@ -50,7 +50,7 @@ def check_manifest_integrity(manifest: object, sources: object) -> dict:
     orphans = sorted(
         m["name"] for m in mods
         if m["name"] != "__init__" and m["name"] not in imported
-        and not any(m.get(k) is True for k in ("in_worker", "in_receiver", "in_tests"))
+        and not any(m.get(k) is True for k in ("in_worker", "in_receiver", "in_tests", "in_entry"))
     )
     if orphans:
         codes.append("ORPHAN_MODULE")

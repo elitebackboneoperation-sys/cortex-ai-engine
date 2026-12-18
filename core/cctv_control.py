@@ -74,6 +74,9 @@ def save_schedule(cfg: dict) -> None:
         "disable_end": str(cfg.get("disable_end", DEFAULT["disable_end"])),
         "_note": "enabled=true menonaktifkan kamera pada jendela waktu. Bisa diubah lewat suara atau Telegram.",
     }
+    user_schedules = cfg.get("user_schedules")
+    if isinstance(user_schedules, dict) and user_schedules:
+        payload["user_schedules"] = user_schedules
     SCHEDULE_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
                              encoding="utf-8")
 
@@ -152,14 +155,12 @@ def _cam_label(camera: str) -> str:
     return camera.replace("xiaomi_", "")
 
 
-def is_private_now(camera: str, now=None) -> bool:
-    """True bila kamera masuk jendela privasi yang sedang aktif."""
-    cfg = load_schedule()
-    if not cfg.get("enabled", False) or cfg.get("camera") != camera:
+def _in_window(entry: dict, camera: str, now=None) -> bool:
+    if not isinstance(entry, dict) or not entry.get("enabled", False) or entry.get("camera") != camera:
         return False
     try:
-        sh, sm = str(cfg["disable_start"]).split(":")
-        eh, em = str(cfg["disable_end"]).split(":")
+        sh, sm = str(entry["disable_start"]).split(":")
+        eh, em = str(entry["disable_end"]).split(":")
         start = int(sh) * 60 + int(sm)
         end = int(eh) * 60 + int(em)
     except (KeyError, ValueError):
@@ -169,6 +170,19 @@ def is_private_now(camera: str, now=None) -> bool:
     if start <= end:
         return start <= minute < end
     return minute >= start or minute < end
+
+
+def is_private_now(camera: str, now=None, user: str | None = None) -> bool:
+    """True bila kamera masuk jendela privasi global atau per-user yang sedang aktif."""
+    cfg = load_schedule()
+    if _in_window(cfg, camera, now):
+        return True
+    user_schedules = cfg.get("user_schedules")
+    if isinstance(user_schedules, dict):
+        if user:
+            return _in_window(user_schedules.get(user, {}), camera, now)
+        return any(_in_window(entry, camera, now) for entry in user_schedules.values())
+    return False
 
 
 def _status_text(cfg: dict) -> str:

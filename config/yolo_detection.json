@@ -1,0 +1,42 @@
+{
+  "enabled": true,
+  "camera_name": "xiaomi_cam1",
+  "rtsp_url": "rtsp://192.168.1.130:8554/xiaomi_h264",
+  "model": "yolo11n.pt",
+  "imgsz": 320,
+  "conf": 0.4,
+  "target_fps": 1.0,
+  "cooldown_seconds": 60,
+  "night_mode": {
+    "enabled": false,
+    "start": "22:00",
+    "end": "06:00"
+  },
+  "roi": {
+    "enabled": false,
+    "polygon": [
+      [
+        100,
+        100
+      ],
+      [
+        1180,
+        100
+      ],
+      [
+        1180,
+        620
+      ],
+      [
+        100,
+        620
+      ]
+    ]
+  },
+  "webhook": {
+    "enabled": false,
+    "url": ""
+  },
+  "telegram_chat_id": "9176514333",
+  "snapshot_dir": "snapshots/yolo"
+}

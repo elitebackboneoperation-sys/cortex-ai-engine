@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cortex Cam AI — Smart CCTV Dashboard</title>
+<script src="/static/theme.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/vendor/lucide.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div id="login" hidden>
+  <form class="card" id="loginForm">
+    <div class="logo"><i data-lucide="aperture"></i></div>
+    <div class="brand"><b>Cortex Cam AI</b><span data-t="Masuk sebagai Owner|Sign in as Owner"></span></div>
+    <label class="f"><span data-t="Password Owner|Owner password"></span>
+      <input class="input" type="password" id="password" autocomplete="current-password" required>
+    </label>
+    <div class="form-msg" id="loginMsg" role="alert"></div>
+    <button class="btn primary big-cta" data-t="Masuk|Sign in"></button>
+    <div class="prefs"><button type="button" class="btn sm" data-lang></button><button type="button" class="btn sm" data-theme-btn></button></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <button class="btn" id="menuBtn" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+    <div class="logo"><i data-lucide="aperture"></i></div>
+    <div class="brand"><b>Cortex Cam AI</b><span>SMART CCTV DASHBOARD — OWNER CONTROL</span></div>
+    <div class="head-right">
+      <div class="clock"><i data-lucide="clock"></i><span id="clock"></span></div>
+      <span class="badge ok" id="sysBadge"><span class="dot"></span><span>SYSTEM ONLINE (WITA)</span></span>
+      <span class="badge" id="muteBadge"></span>
+      <button class="btn sm" data-lang></button>
+      <button class="btn sm" data-theme-btn></button>
+    </div>
+  </header>
+  <div class="shell">
+    <nav id="nav">
+      <a href="#dashboard"><i data-lucide="layout-grid"></i><span data-t="Dashboard|Dashboard"></span></a>
+      <a href="#live"><i data-lucide="video"></i><span data-t="Kamera Langsung|Live Views"></span></a>
+      <a href="#rekaman"><i data-lucide="film"></i><span data-t="Minta Rekaman|Request Footage"></span></a>
+      <a href="#staff"><i data-lucide="users"></i><span data-t="Akses Staf|Staff Access"></span></a>
+      <a href="#storage"><i data-lucide="hard-drive"></i><span data-t="Penyimpanan|Storage &amp; Disk"></span></a>
+      <a href="#status"><i data-lucide="activity"></i><span data-t="Status Sistem|System Status"></span></a>
+      <a href="#settings"><i data-lucide="settings"></i><span data-t="Pengaturan|Settings"></span></a>
+    </nav>
+    <main>
+      <div class="notice" id="demoNote" hidden><i data-lucide="info"></i>
+        <span data-t="Mode Demo. Data dan gambar kamera hanya contoh. Silakan coba semua tombol, tidak ada yang mengubah sistem asli.|Demo mode. Data and camera images are samples. Feel free to try every button, nothing changes your real system."></span></div>
+      <div class="notice err" id="warnNote" hidden role="alert"><i data-lucide="triangle-alert"></i><span></span></div>
+      <div class="page-title" id="pageTitle"><h1></h1><p></p></div>
+      <div id="view"></div>
+    </main>
+  </div>
+</div>
+
+<dialog id="staffModal">
+  <h3 id="staffTitle">Add New Staff</h3>
+  <p class="hint" id="staffHint"></p>
+  <form id="staffForm" novalidate>
+    <label class="f"><span data-t="chat_id Telegram|Telegram chat_id"></span>
+      <input class="input" name="chat_id" inputmode="numeric" placeholder="5521908812"></label>
+    <label class="f"><span data-t="Nama staf|Staff name"></span>
+      <input class="input" name="name" maxlength="60" placeholder="Wayan"></label>
+    <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut)"><span data-t="Boleh melihat kamera|Allowed cameras"></span>
+      <div class="checks" id="camChecks"></div></div>
+    <div class="form-msg" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="btn" data-close data-t="Batal|Cancel"></button>
+      <button class="btn primary" data-t="Simpan|Save"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="viewer" id="viewer">
+  <img alt="">
+  <div class="actions">
+    <a class="btn" download><i data-lucide="download"></i><span data-t="Simpan foto|Save photo"></span></a>
+    <button class="btn" data-close data-t="Tutup|Close"></button>
+  </div>
+</dialog>
+
+<button id="oyyoBtn" class="btn primary" aria-expanded="false" aria-controls="oyyo"><i data-lucide="bot"></i><span data-t="Tanya Oyyo|Ask Oyyo"></span></button>
+<section id="oyyo" hidden aria-label="Oyyo">
+  <div class="o-head"><div class="o-ava"><i data-lucide="bot"></i></div>
+    <div><b>Oyyo</b><small data-t="Agent AI siap membantu|AI agent, ready to help"></small></div>
+    <button class="btn sm" id="oyyoClose" aria-label="Close"><i data-lucide="x"></i></button></div>
+  <div class="o-msgs" id="oyyoMsgs" aria-live="polite"></div>
+  <div class="o-chips" id="oyyoChips"></div>
+  <form id="oyyoForm"><input class="input" id="oyyoInput" maxlength="1000" autocomplete="off">
+    <button class="btn primary" aria-label="Send"><i data-lucide="send"></i></button></form>
+</section>
+
+<div id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+version: "3.3"
+
+services:
+  ebo-command-center:
+    image: nginx:alpine
+    container_name: ebo-command-center
+    restart: unless-stopped
+    ports:
+      - "8091:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    # Ringan: batas CPU/RAM agar tidak mengganggu go2rtc/Pi-hole/dll.
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "2m"
+        max-file: "2"

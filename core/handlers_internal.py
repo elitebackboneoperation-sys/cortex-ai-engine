@@ -69,6 +69,21 @@ def _load_project_env() -> None:
 
 _load_project_env()
 
+_LOCAL_NO_PROXY = ("localhost", "127.0.0.1", "100.108.104.80")
+
+
+def _ensure_no_proxy() -> None:
+    for var in ("NO_PROXY", "no_proxy"):
+        existing = [x.strip() for x in os.environ.get(var, "").split(",") if x.strip()]
+        for host in _LOCAL_NO_PROXY:
+            if host not in existing:
+                existing.append(host)
+        os.environ[var] = ",".join(existing)
+
+
+_ensure_no_proxy()
+_DIRECT_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
 
 def _notices_file():
     return lu.LOGS_DIR / f"{LOG_NAME}.log"
@@ -144,7 +159,8 @@ def _is_cctv_query(text: str) -> bool:
 def _fetch_cctv_status(timeout: int = 3) -> str:
     """Ambil status live go2rtc. Kembalikan ringkasan singkat atau string kosong."""
     try:
-        with urllib.request.urlopen(GO2RTC_STREAMS_URL, timeout=timeout) as resp:
+        req = urllib.request.Request(GO2RTC_STREAMS_URL, headers={"User-Agent": USER_AGENT})
+        with _DIRECT_OPENER.open(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except Exception:
         return ""
@@ -175,9 +191,9 @@ def _call_ollama(text: str, timeout: int = OLLAMA_TIMEOUT) -> str:
     req = urllib.request.Request(
         OLLAMA_URL,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with _DIRECT_OPENER.open(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     message = data.get("message") or {}
     return message.get("content", "") or ""
@@ -205,7 +221,7 @@ def _call_groq(model: str, text: str, api_key: str, timeout: int = CLOUD_TIMEOUT
             "Accept": "application/json",
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with _DIRECT_OPENER.open(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     choices = data.get("choices") or []
     if not choices:
@@ -312,15 +328,17 @@ def forward_to_osso(entry: dict) -> str:
             ai_route = "online_groq_gpt_oss_20b"
             ai_model = GROQ_MODEL_PRIMARY
         except Exception as exc:
-            error_info = f"{type(exc).__name__}"
+            code = getattr(exc, "code", None)
+            error_info = f"{type(exc).__name__}:{code}" if code else type(exc).__name__
             # Lapis 2
             try:
                 reply = _call_groq(GROQ_MODEL_FALLBACK, ai_text, api_key, timeout=CLOUD_TIMEOUT)
                 ai_route = "online_groq_qwen3.8"
                 ai_model = GROQ_MODEL_FALLBACK
             except Exception as exc2:
-                error_info = f"{type(exc2).__name__}"
-                # Lapis 3
+                code2 = getattr(exc2, "code", None)
+                error_info = f"{type(exc2).__name__}:{code2}" if code2 else type(exc2).__name__
+                # Lapis 3: failover otomatis ke Ollama lokal (403/429/timeout)
                 ai_route = "fallback_offline_ollama"
                 ai_model = OLLAMA_MODEL
                 try:
@@ -333,6 +351,7 @@ def forward_to_osso(entry: dict) -> str:
                         "status": "FAILED",
                         "ai_route": ai_route,
                         "ai_model": ai_model,
+                        "cloud_error": error_info,
                         "error": type(exc3).__name__,
                         "text": text,
                     })

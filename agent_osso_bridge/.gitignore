@@ -1,0 +1,7 @@
+.env
+__pycache__/
+audio/
+logs/
+*.ogg
+*.mp3
+tmp_*

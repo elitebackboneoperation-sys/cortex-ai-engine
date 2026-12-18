@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "cameras": {
+    "xiaomi_cam1": {
+      "id": "xiaomi_cam1",
+      "name": "Carport / Halaman Depan",
+      "enabled": true,
+      "protocol": "miio",
+      "host": "192.168.1.66",
+      "port": 80,
+      "onvif_path": "/onvif/ptz_service",
+      "profile_token": "Profile_1",
+      "user_env": "CAM1_PTZ_USER",
+      "pass_env": "CAM1_PTZ_PASS",
+      "pan_360": true,
+      "tilt": true,
+      "zoom": true,
+      "default_speed": "medium",
+      "home_position": {
+        "pan": 180,
+        "tilt": 10
+      },
+      "sleep_position": {
+        "pan": 0,
+        "tilt": -15
+      },
+      "presets": {
+        "1": {
+          "label": "Gerbang Utama",
+          "pan": 180,
+          "tilt": 10
+        },
+        "2": {
+          "label": "Area Parkir",
+          "pan": 115,
+          "tilt": 5
+        },
+        "3": {
+          "label": "Teras Depan",
+          "pan": 245,
+          "tilt": 12
+        }
+      },
+      "token_env": "MI360_PTZ_TOKEN"
+    },
+    "xiaomi_cam2": {
+      "id": "xiaomi_cam2",
+      "name": "Ruang Tamu / Entrance",
+      "enabled": true,
+      "protocol": "onvif",
+      "host": "",
+      "port": 80,
+      "onvif_path": "/onvif/ptz_service",
+      "profile_token": "Profile_1",
+      "user_env": "CAM2_PTZ_USER",
+      "pass_env": "CAM2_PTZ_PASS",
+      "pan_360": true,
+      "tilt": true,
+      "zoom": true,
+      "default_speed": "medium",
+      "home_position": {
+        "pan": 180,
+        "tilt": 15
+      },
+      "sleep_position": {
+        "pan": 0,
+        "tilt": -15
+      },
+      "presets": {
+        "1": {
+          "label": "Pintu Masuk",
+          "pan": 180,
+          "tilt": 15
+        },
+        "2": {
+          "label": "Ruang Tengah",
+          "pan": 90,
+          "tilt": 10
+        },
+        "3": {
+          "label": "Koridor",
+          "pan": 270,
+          "tilt": 10
+        }
+      }
+    }
+  }
+}

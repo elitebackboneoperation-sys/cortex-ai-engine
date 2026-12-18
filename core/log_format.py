@@ -16,6 +16,7 @@ SEPARATOR = " | "
 
 MAX_SUMMARY = 160
 MAX_FIELD = 40
+MODE_FIELD = 20
 
 _SECRET_PATTERNS = (
     re.compile(r"tskey-[A-Za-z0-9_-]{6,}"),
@@ -46,25 +47,36 @@ def clean(text: object, max_len: int = MAX_FIELD) -> str:
     return s or "-"
 
 
-def format_line(status: str, agent: str, skill: str, summary: str) -> str:
-    """Bentuk satu baris log standar."""
-    return SEPARATOR.join((
+def format_line(status: str, agent: str, skill: str, summary: str,
+                mode: str | None = None) -> str:
+    """Bentuk satu baris log standar.
+
+    `mode` opsional menambah kolom [MODE: X] setelah nama agen. Tanpa mode,
+    keluarannya tetap 4 kolom seperti sebelumnya (kompatibel pemanggil lama).
+    """
+    cols = [
         f"[{clean(status, MAX_FIELD).upper()}]",
         f"[{clean(agent)}]",
-        f"[{clean(skill)}]",
-        f"[{clean(summary, MAX_SUMMARY)}]",
-    ))
+    ]
+    if mode:
+        cols.append(f"[MODE: {clean(mode, MODE_FIELD).upper()}]")
+    cols.append(f"[{clean(skill)}]")
+    cols.append(f"[{clean(summary, MAX_SUMMARY)}]")
+    return SEPARATOR.join(cols)
 
 
-def entry(status: str, agent: str, skill: str, summary: str, extra: dict | None = None) -> dict:
+def entry(status: str, agent: str, skill: str, summary: str, extra: dict | None = None,
+          mode: str | None = None) -> dict:
     """Entri JSONL untuk write_log, sudah aman."""
     data = {
         "status": clean(status, MAX_FIELD).upper(),
         "agent": clean(agent),
         "skill": clean(skill),
         "summary": clean(summary, MAX_SUMMARY),
-        "line": format_line(status, agent, skill, summary),
+        "line": format_line(status, agent, skill, summary, mode=mode),
     }
+    if mode:
+        data["mode"] = clean(mode, MODE_FIELD).upper()
     if isinstance(extra, dict):
         for k, v in extra.items():
             key = clean(k, 24)
@@ -73,9 +85,10 @@ def entry(status: str, agent: str, skill: str, summary: str, extra: dict | None 
 
 
 def write_status(status: str, agent: str, skill: str, summary: str,
-                 log_name: str = "hermes", extra: dict | None = None) -> str:
+                 log_name: str = "hermes", extra: dict | None = None,
+                 mode: str | None = None) -> str:
     """Tulis satu baris standar ke logs/<log_name>.log. Kembalikan barisnya."""
-    data = entry(status, agent, skill, summary, extra)
+    data = entry(status, agent, skill, summary, extra, mode=mode)
     write_log(log_name, data)
     return data["line"]
 
@@ -83,11 +96,18 @@ def write_status(status: str, agent: str, skill: str, summary: str,
 def parse_line(line: str) -> dict:
     """Baca kembali satu baris standar. Dipakai oleh uji dan alat diagnosa."""
     parts = [p.strip() for p in str(line).split(SEPARATOR.strip())]
+    mode = ""
+    if len(parts) == 5 and parts[2].startswith("[MODE:"):
+        mode = parts[2][1:-1].split(":", 1)[1].strip()
+        del parts[2]
     if len(parts) != 4 or not all(p.startswith("[") and p.endswith("]") for p in parts):
         return {}
-    return {
+    out = {
         "status": parts[0][1:-1],
         "agent": parts[1][1:-1],
         "skill": parts[2][1:-1],
         "summary": parts[3][1:-1],
     }
+    if mode:
+        out["mode"] = mode
+    return out

@@ -1,0 +1,2 @@
+@echo off
+"C:\Users\Lenovo_10FL\AppData\Local\Programs\Python\Python315\python.exe" "C:\Users\Lenovo_10FL\cortex-ai-engine\scripts\cortex_dashboard.py" >> "C:\Users\Lenovo_10FL\cortex-ai-engine\logs\dashboard_task.log" 2>&1

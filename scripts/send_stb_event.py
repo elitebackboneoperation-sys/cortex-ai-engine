@@ -27,6 +27,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Kirim 1 event uji dari STB")
     parser.add_argument("--camera-id", default="cam-xiaomi-check")
     parser.add_argument("--event", default="motion_detected", choices=["motion_detected", "internal_check"])
+    parser.add_argument("--site-id", default=os.environ.get("CORTEX_SITE_ID", "SITE-MINI-PC"),
+                        help="ID lokasi klien untuk STB")
     args = parser.parse_args()
 
     token = os.environ.get("CORTEX_INGEST_TOKEN", "").strip()
@@ -38,7 +40,8 @@ def main() -> int:
     remote = (
         "read -r CORTEX_INGEST_TOKEN; export CORTEX_INGEST_TOKEN; "
         "cd /root/cortex-ai-engine && python3 edge_ingest_client.py "
-        f"--target-url http://192.168.1.124:8787/ingest --camera-id {args.camera_id} --event {args.event}"
+        f"--target-url http://100.108.104.80:8787/ingest --site-id {args.site_id} "
+        f"--camera-id {args.camera_id} --event {args.event}"
     )
     result = subprocess.run(
         ["ssh", "-i", str(KEY), "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",

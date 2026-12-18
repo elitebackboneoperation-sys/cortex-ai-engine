@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "note": "Arsitektur routing multi-agent 7 agen (3 belakang layar + 4 lapangan) dan jalur komunikasi WhatsApp (3 nomor). Konfigurasi non-sensitif: referensi nama env var, bukan nilai sebenarnya. Nilai nomor/token diisi pemilik di .env.",
+  "approval_queue": {
+    "path": "logs/pending_approval.jsonl",
+    "dashboard_panel": "/api/pending",
+    "rules": [
+      "Setiap aksi yang memanggil API eksternal wajib masuk antrean, bukan dieksekusi langsung.",
+      "Setiap perubahan konfigurasi sensitif wajib masuk antrean.",
+      "Setiap perintah mencurigakan wajib masuk antrean.",
+      "Aksi yang masuk antrean tidak boleh diblokir diam-diam; status pending_approval harus terlihat di panel Approval Queue dashboard.",
+      "Pemilik menyetujui (approve) atau menolak (reject) lewat dashboard atau Telegram."
+    ]
+  },
+  "agents": [
+    {
+      "id": "paula",
+      "name": "Agent Paula",
+      "role": "direct_owner_advisor_and_chief_director",
+      "layer": "back_office",
+      "engine": "Gemini 4 Hydrogen / Grok",
+      "voice_policy": {
+        "text_only": true,
+        "voice_response": false
+      },
+      "responsibilities": [
+        "Direct owner advisor: arah strategis dan prioritas.",
+        "Chief director: putusan akhir dan review hasil.",
+        "Arbitrase prioritas antar-agent."
+      ]
+    },
+    {
+      "id": "hydro",
+      "name": "Agent Hydro",
+      "role": "web_code_escalation_and_front_design",
+      "layer": "back_office",
+      "engine": "Claude Sonnet 5 / Opus",
+      "voice_policy": {
+        "text_only": true,
+        "voice_response": false
+      },
+      "responsibilities": [
+        "Perancang eskalasi kode web dan front design.",
+        "Integrasi widget PTZ 360 dan UI dashboard.",
+        "Review UI/UX dan refactor frontend."
+      ]
+    },
+    {
+      "id": "buffy",
+      "name": "Agent Buffy",
+      "role": "file_structure_and_local_integrator",
+      "layer": "back_office",
+      "engine": "Claude Sonnet 5",
+      "voice_policy": {
+        "text_only": true,
+        "voice_response": false
+      },
+      "responsibilities": [
+        "Perapi struktur file dan integrasi lokal.",
+        "Sinkronisasi konfigurasi dan wiring modul.",
+        "Pemeliharaan struktur repo."
+      ]
+    },
+    {
+      "id": "osso",
+      "name": "Agent Osso",
+      "role": "personal_assistant_and_hermes_router",
+      "engine": "Hermes Agent Framework + DeepSeek, failover Ollama lokal qwen2.5:1.5b",
+      "endpoints": {
+        "hermes_gateway": "http://127.0.0.1:9120",
+        "ollama_fallback": "http://127.0.0.1:11434"
+      },
+      "voice_policy": {
+        "owner_only": true,
+        "respond_to_owner_voice": true,
+        "reject_non_owner_voice": true,
+        "note": "Hanya merespons suara pemilik (owner). Input suara selain pemilik ditolak (VOICE_REJECTED_NON_OWNER)."
+      },
+      "responsibilities": [
+        "Asisten pribadi utama untuk perintah harian pemilik.",
+        "Router awal lalu lintas di Hermes (Mini PC & STB Armbian).",
+        "Memuat heavy skills on-demand dari skills/."
+      ],
+      "layer": "field"
+    },
+    {
+      "id": "bell",
+      "name": "Agent Bell",
+      "role": "central_manager_and_customer_service",
+      "engine": "Gemini 4 Hydrogen / Grok",
+      "voice_policy": {
+        "owner_only": false,
+        "respond_to_owner_voice": false,
+        "reject_non_owner_voice": true,
+        "text_only": true,
+        "note": "Wajib membalas dalam mode teks. Dilarang merespons dengan suara (voice response disabled)."
+      },
+      "responsibilities": [
+        "Central manager: kendali dan pengaruh alur kerja 4 agen.",
+        "Otak keputusan: analisis risiko, persetujuan eskalasi.",
+        "Customer service klien EBO (Elite Backbone Operations) via teks (WA Official API / Telegram).",
+        "Guardrail check: patuh core/guard.py (fail-closed, approval eksplisit)."
+      ],
+      "layer": "field"
+    },
+    {
+      "id": "gina",
+      "name": "Agent Gina",
+      "role": "coding_executor_and_emergency_repair",
+      "engine": "Claude Code CLI (Sonnet 5 / Opus) + token optimizers",
+      "voice_policy": {
+        "text_only": true,
+        "voice_response": false
+      },
+      "responsibilities": [
+        "Eksekutor coding: bangun/modifikasi modul Python/Bash.",
+        "Debugging darurat dan refactoring lintas file saat crash/error.",
+        "Pemeliharaan skrip lokal (event_consumer.py, core/guard.py, FFmpeg/RTSP, bot WA/Telegram).",
+        "Wajib tampilkan plan sebelum mengubah file."
+      ],
+      "layer": "field"
+    },
+    {
+      "id": "oyyo",
+      "name": "Agent Oyyo",
+      "role": "operational_worker_and_failover_runner",
+      "engine": "Gemini Flash / Grok Fast / Ollama qwen2.5:1.5b (offline fallback)",
+      "voice_policy": {
+        "text_only": true,
+        "voice_response": false
+      },
+      "responsibilities": [
+        "Monitor alert real-time dari CortexCam port 8787 (ingest) dan 8790 (dashboard).",
+        "Pengecekan log per 30 menit, parsing log mentah MikroTik/Ruijie/Armbian.",
+        "Ping health check dan notifikasi sistem/CCTV.",
+        "Failover runner: ambil alih tugas jika model utama rate-limit/timeout/offline."
+      ],
+      "monitored_ports": [
+        8787,
+        8790
+      ],
+      "layer": "field"
+    }
+  ],
+  "whatsapp_numbers": [
+    {
+      "slot": 1,
+      "label": "Pribadi",
+      "agent": "osso",
+      "channel_type": "whatsapp_mcp",
+      "channel_key": "pribadi",
+      "purpose": "Perintah harian pemilik (voice + teks). Terhubung langsung ke Agent Osso.",
+      "voice_allowed": true,
+      "voice_owner_only": true,
+      "approval_required": true,
+      "env_vars": {
+        "enabled": "WHATSAPP_MCP_ENABLED",
+        "session": "WHATSAPP_MCP_SESSION",
+        "owner_number": "WHATSAPP_MCP_OWNER_NUMBER",
+        "bridge_url": "WHATSAPP_MCP_BRIDGE_URL"
+      },
+      "notes": "Nonaktif sampai QR/kredensial WhatsApp MCP siap. Nomor diisi pemilik di .env."
+    },
+    {
+      "slot": 2,
+      "label": "Operasional Harian",
+      "agent": "oyyo",
+      "channel_type": "whatsapp_mcp",
+      "channel_key": "agent_kerja",
+      "purpose": "Koordinasi internal antar-agent serta notifikasi sistem dan CCTV dari Agent Oyyo.",
+      "voice_allowed": false,
+      "voice_owner_only": true,
+      "approval_required": false,
+      "env_vars": {
+        "enabled": "WHATSAPP_MCP_ENABLED",
+        "session": "WHATSAPP_MCP_SESSION",
+        "bridge_url": "WHATSAPP_MCP_BRIDGE_URL"
+      },
+      "coordination_agents": [
+        "paula",
+        "hydro",
+        "buffy",
+        "osso",
+        "bell",
+        "gina",
+        "oyyo"
+      ],
+      "notes": "Jalur WhatsApp MCP. Eksternal actions tetap tunduk external_actions.json (default false)."
+    },
+    {
+      "slot": 3,
+      "label": "Klien",
+      "agent": "bell",
+      "channel_type": "official_api",
+      "channel_key": "klien_api_resmi",
+      "purpose": "Jalur WhatsApp Official API, ditangani khusus oleh Agent Bell (CS klien EBO).",
+      "voice_allowed": false,
+      "text_only": true,
+      "approval_required": true,
+      "env_vars": {
+        "enabled": "BELL_API_ENABLED",
+        "base_url": "BELL_API_BASE_URL",
+        "api_key": "BELL_API_KEY",
+        "client_name": "BELL_CLIENT_NAME"
+      },
+      "client": "Elite Backbone Operations",
+      "notes": "Nonaktif sampai kredensial API resmi klien diterima. Semua pesan wajib pending_approval dulu."
+    }
+  ],
+  "guardrail": {
+    "fail_closed": true,
+    "voice_non_owner_rejected": true,
+    "external_api_requires_approval": true,
+    "sensitive_config_change_requires_approval": true,
+    "suspicious_command_requires_approval": true,
+    "silent_block_forbidden": true,
+    "approval_queue_path": "logs/pending_approval.jsonl",
+    "dashboard_endpoint": "/api/pending"
+  }
+}

@@ -1,0 +1,1 @@
+Agent Osso berjalan di STB sejak 18-12-2026 23:41. Jangan jalankan agent_osso_bridge.py di Mini PC (bentrok token). Untuk kembali: KEMBALIKAN_OSSO_KE_MINIPC.bat di laptop.

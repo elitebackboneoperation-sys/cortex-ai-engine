@@ -3,7 +3,18 @@
     "target_url": "http://192.168.1.124:8787/ingest",
     "bind_host": "0.0.0.0",
     "port": 8787,
-    "token_env": "CORTEX_INGEST_TOKEN"
+    "token_env": "CORTEX_INGEST_TOKEN",
+    "require_site_id": true,
+    "sites": {
+      "SITE-MINI-PC": {
+        "label": "Mini PC pusat (uji internal)",
+        "token_env": "CORTEX_INGEST_TOKEN"
+      },
+      "SITE-001": {
+        "label": "Lokasi klien pilot 1",
+        "token_env": "CORTEX_INGEST_TOKEN_SITE_001"
+      }
+    }
   },
   "rtsp": {
     "camera_id": "xiaomi_h264",

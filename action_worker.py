@@ -19,10 +19,11 @@ Kill switch (core/external_config.py), fail-closed:
 - Aksi internal (spec.external=False) tidak terpengaruh kill switch.
 - process_entry() tanpa cfg memakai DISABLED (default aman).
 
-- HANDLERS berisi record_internal_notice dan forward_to_osso. notify_owner TIDAK terdaftar.
+- HANDLERS berisi record_internal_notice saja. notify_owner TIDAK terdaftar.
 - Aksi tidak dikenal diperlakukan sebagai berdampak tinggi dan eksternal (paling ketat).
 - Antrean TIDAK diubah (read-only). Semua hasil dicatat lewat write_log("action_worker").
 """
+
 import argparse
 import json
 from dataclasses import dataclass
@@ -31,7 +32,8 @@ from typing import Callable
 
 from core.external_config import DEFAULT_EXTERNAL_CONFIG, DISABLED, ExternalConfig, load_external_config
 from core.guard import APPROVED, BLOCKED_NEEDS_APPROVAL, DRY_RUN, decide
-from core.handlers_internal import record_internal_notice, forward_to_osso
+from core.handlers_internal import record_internal_notice
+from core.voice_reply import process_voice_command
 from core.logging_utils import write_log
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -47,18 +49,17 @@ class HandlerSpec:
 # Spesifikasi aksi yang dikenal. Aksi lain dianggap paling ketat (approval + eksternal).
 SPECS: dict[str, HandlerSpec] = {
     "record_internal_notice": HandlerSpec(requires_approval=False, external=False),
+    "process_voice_command": HandlerSpec(requires_approval=False, external=False),
     "notify_owner": HandlerSpec(requires_approval=True, external=True),
-    "forward_to_osso": HandlerSpec(requires_approval=False, external=False),
 }
 STRICT_SPEC = HandlerSpec(requires_approval=True, external=True)
 
 # Handler aksi. Tiap handler: fungsi(entry) -> None atau "ALREADY_DONE".
 # record_internal_notice: internal-only (tanpa jaringan), idempoten. Didaftarkan atas persetujuan user.
-# forward_to_osso: teruskan perintah suara Ebo ke Ollama lokal (zero-cost), idempoten.
 # Handler eksternal (notify_owner) TIDAK didaftarkan: belum ada persetujuan dan integrasinya.
 HANDLERS: dict[str, Callable[[dict], object]] = {
     "record_internal_notice": record_internal_notice,
-    "forward_to_osso": forward_to_osso,
+    "process_voice_command": process_voice_command,
 }
 
 
