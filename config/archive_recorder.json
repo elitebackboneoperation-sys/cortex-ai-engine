@@ -1,0 +1,18 @@
+{
+  "recordings_root": "recordings",
+  "segment_seconds": 600,
+  "retention_days": 14,
+  "min_free_disk_ratio": 0.15,
+  "cleanup_interval_seconds": 3600,
+  "restart_delay_seconds": 5,
+  "cameras": {
+    "xiaomi_cam1": {
+      "substream": "rtsp://127.0.0.1:8554/xiaomi_cam1_sub",
+      "fallback": "rtsp://127.0.0.1:8554/xiaomi_cam1"
+    },
+    "xiaomi_cam2": {
+      "substream": "rtsp://127.0.0.1:8554/xiaomi_cam2_sub",
+      "fallback": "rtsp://127.0.0.1:8554/xiaomi_cam2"
+    }
+  }
+}

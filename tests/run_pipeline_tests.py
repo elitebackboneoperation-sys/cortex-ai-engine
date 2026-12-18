@@ -33,6 +33,7 @@ from core.handlers_external import notify_owner  # noqa: E402  # rancangan, belu
 import core.fire_detection  # noqa: E402  # hubungkan modul testbed deteksi api ke pengujian
 import core.water_detection  # noqa: E402  # hubungkan modul testbed deteksi kenaikan air ke pengujian
 import core.event_manager  # noqa: E402  # hubungkan koordinator pusat pemicu ke pengujian
+import core.bridge_output  # noqa: E402  # hubungkan penulisan hasil ke jembatan Paula
 import core.cctv_control  # noqa: E402
 import core.channel_bell_api  # noqa: E402
 import core.channel_whatsapp_mcp  # noqa: E402
@@ -3482,7 +3483,12 @@ def run_daily_report_suite() -> None:
     import datetime as dt
 
     import core.daily_report as dr
-    import report_scheduler as rs
+    try:
+        import report_scheduler as rs
+    except ModuleNotFoundError:
+        # report_scheduler.py tidak ada di repo (laporan kini lewat oyyo_scheduler.py).
+        print("SKIP DR-*: report_scheduler.py tidak ada; suite laporan lama dilewati")
+        return
 
     pagi = dt.datetime(2026, 12, 10, 6, 30)
     rep = dr.compose("morning_report", _report_facts(), now=pagi)

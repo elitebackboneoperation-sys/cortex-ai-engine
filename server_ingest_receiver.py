@@ -1,9 +1,13 @@
 """Mini PC Ingest Receiver.
 
-Menerima event (motion, internal_check, voice_command) dari Edge/Laptop HYPE,
-menyimpan ke logs/ingested_events.jsonl, lalu (khusus voice_command) otomatis
-memproses pipeline consumer+worker di background. Menyediakan endpoint
-GET /voice_reply?event_id=... untuk mengambil balasan AI.
+Menerima event (motion, internal_check, voice_command) dari Edge STB / laptop,
+menyimpan ke logs/ingested_events.jsonl, lalu (khusus voice_command) memproses
+pipeline consumer+worker di background. Endpoint GET /voice_reply?event_id=...
+
+Autentikasi:
+- Header X-Ingest-Token (dibandingkan waktu konstan).
+- site_id wajib bila config 'require_site_id' true; site tak dikenal ditolak 403.
+- Token khusus per site bila config 'sites' punya token_env yang terisi.
 """
 import argparse
 import datetime
@@ -17,7 +21,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from core.ingest_auth import TOKEN_HEADER, is_authorized, load_ingest_token
+from core.ingest_auth import (
+    TOKEN_HEADER,
+    is_authorized,
+    known_sites,
+    load_ingest_token,
+    load_site_tokens,
+    require_site_id,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 RECEIVED_LOG = BASE_DIR / "logs" / "ingested_events.jsonl"
@@ -25,7 +36,6 @@ OSO_LOG = BASE_DIR / "logs" / "osso_voice.log"
 ENDPOINTS_PATH = BASE_DIR / "config" / "endpoints.json"
 MAX_BODY_BYTES = 64 * 1024
 
-# Satu lock agar pipeline auto-trigger tidak tumpang tindih.
 _PIPELINE_LOCK = threading.Lock()
 
 
@@ -49,7 +59,6 @@ NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
 
 def _run_pipeline() -> None:
-    """Jalankan consumer + worker secara berurutan (best-effort)."""
     with _PIPELINE_LOCK:
         try:
             subprocess.run(
@@ -144,12 +153,8 @@ class IngestHandler(BaseHTTPRequestHandler):
             self.end_headers()
             return
 
-        expected = self.server.ingest_token
-        if not expected:
+        if not self.server.ingest_token:
             self._send_json(503, {"error": "token not configured"})
-            return
-        if not is_authorized(expected, self.headers.get(TOKEN_HEADER)):
-            self._send_json(401, {"error": "unauthorized"})
             return
 
         try:
@@ -166,16 +171,32 @@ class IngestHandler(BaseHTTPRequestHandler):
         except json.JSONDecodeError:
             self._send_json(400, {"error": "invalid json"})
             return
-
         if not isinstance(payload, dict):
             self._send_json(400, {"error": "payload must be object"})
             return
 
-        # Normalisasi: type -> event, agar consumer memetakan aksi.
+        # Identifikasi lokasi klien (site_id).
+        site_raw = payload.get("site_id")
+        site_id = site_raw.strip() if isinstance(site_raw, str) else ""
+        if not site_id and require_site_id():
+            self._send_json(400, {"error": "missing site_id"})
+            return
+        sites = known_sites()
+        if sites and site_id not in sites:
+            self._send_json(403, {"error": "unknown site_id"})
+            return
+
+        # Token global, atau token khusus site ini bila sudah dikonfigurasi.
+        expected = load_site_tokens().get(site_id, self.server.ingest_token)
+        if not is_authorized(expected, self.headers.get(TOKEN_HEADER)):
+            self._send_json(401, {"error": "unauthorized"})
+            return
+
+        payload["site_id"] = site_id
+
         if "event" not in payload and "type" in payload:
             payload["event"] = payload["type"]
 
-        # Pastikan event_id tercatat untuk pengambilan balasan.
         event_id = payload.get("event_id")
         if not event_id:
             event_id = uuid.uuid4().hex[:16]
@@ -187,11 +208,10 @@ class IngestHandler(BaseHTTPRequestHandler):
         with RECEIVED_LOG.open("a", encoding="utf-8") as f:
             f.write(json.dumps(payload, ensure_ascii=False) + "\n")
 
-        is_voice = (payload.get("type") or payload.get("event")) == "voice_command"
-        if is_voice:
+        if (payload.get("type") or payload.get("event")) == "voice_command":
             _auto_trigger_if_voice(payload)
 
-        self._send_json(200, {"ok": True, "status": "sent", "event_id": event_id})
+        self._send_json(200, {"ok": True, "status": "sent", "event_id": event_id, "site_id": site_id})
 
     def log_message(self, format: str, *args) -> None:
         return
@@ -200,15 +220,18 @@ class IngestHandler(BaseHTTPRequestHandler):
 def main() -> None:
     parser = argparse.ArgumentParser(description="Mini PC Ingest Receiver")
     ingest_cfg = load_ingest_config()
-    parser.add_argument("--host", default=ingest_cfg["bind_host"], help="Bind host (default dari config/endpoints.json)")
-    parser.add_argument("--port", type=int, default=ingest_cfg["port"], help="Bind port (default dari config/endpoints.json)")
+    parser.add_argument("--host", default=ingest_cfg["bind_host"], help="Bind host (default config/endpoints.json)")
+    parser.add_argument("--port", type=int, default=ingest_cfg["port"], help="Bind port (default config/endpoints.json)")
     args = parser.parse_args()
 
     server = ThreadingHTTPServer((args.host, args.port), IngestHandler)
     server.ingest_token = load_ingest_token()
     if not server.ingest_token:
-        print("PERINGATAN: token belum dikonfigurasi (set CORTEX_INGEST_TOKEN). Semua request akan ditolak (503).")
-    print(f"CortexCam Receiver aktif di http://{args.host}:{args.port}/ingest (Ctrl+C untuk berhenti)")
+        print("PERINGATAN: token belum dikonfigurasi (set CORTEX_INGEST_TOKEN). Semua request ditolak (503).")
+    strict = require_site_id()
+    sites = sorted(known_sites())
+    print(f"CortexCam Receiver aktif di http://{args.host}:{args.port}/ingest")
+    print(f"site_id wajib: {'YA' if strict else 'TIDAK'} | site terdaftar: {', '.join(sites) if sites else '-'}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EBO Command Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">EBO</span>
+      <span class="brand-name">Command Center</span>
+    </div>
+    <div class="clock-block">
+      <div id="clockTime" class="clock-time">--:--:--</div>
+      <div id="clockDate" class="clock-date">---</div>
+    </div>
+    <div class="weather-block" id="weatherBlock">
+      <span class="label">Denpasar</span>
+      <span id="weatherText" class="value">memuat...</span>
+    </div>
+    <div class="metrics-block">
+      <div class="metric"><span class="label">CPU</span><span id="cpuVal" class="value">--%</span></div>
+      <div class="metric"><span class="label">RAM Free</span><span id="ramVal" class="value">-- GB</span></div>
+    </div>
+    <div id="tailscaleBadge" class="badge badge-warn">Tailscale: cek...</div>
+  </header>
+
+  <main class="main">
+    <section class="cards-area">
+      <a class="card card-youtube" href="https://www.youtube.com" target="_blank" rel="noopener" tabindex="0">
+        <div class="card-icon">YT</div>
+        <div class="card-title">YouTube</div>
+        <div class="card-sub">Tonton video & streaming</div>
+      </a>
+      <a class="card card-stremio" href="https://web.stremio.com" target="_blank" rel="noopener" tabindex="0">
+        <div class="card-icon">ST</div>
+        <div class="card-title">Stremio</div>
+        <div class="card-sub">Film, serial & add-on</div>
+      </a>
+    </section>
+
+    <aside class="osso-panel">
+      <div class="osso-title">AGENT OSSO</div>
+      <div id="holoWrap" class="holo-wrap state-standby">
+        <div class="holo-ring"></div>
+        <img id="holoImg" class="holo-img" src="icons/agent-osso-holo.png" alt="Agent Osso"
+             onerror="this.style.display='none'; document.getElementById('holoFallback').style.display='flex';" />
+        <div id="holoFallback" class="holo-fallback">OSSO</div>
+        <div class="holo-waves">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div id="ossoStatus" class="osso-status">Standby</div>
+      <div id="ossoMessage" class="osso-message">Menunggu perintah dari HP...</div>
+      <div class="activity-title">Log Aktivitas</div>
+      <ul id="activityLog" class="activity-log"></ul>
+    </aside>
+  </main>
+
+  <footer class="net-health">
+    <span class="net-title">NETWORK HEALTH</span>
+    <div class="net-items">
+      <div class="net-item"><span class="net-name">Pi-hole</span><span id="stPihole" class="net-status status-unknown">--</span></div>
+      <div class="net-item"><span class="net-name">Uptime Kuma</span><span id="stKuma" class="net-status status-unknown">--</span></div>
+      <div class="net-item"><span class="net-name">Portainer</span><span id="stPortainer" class="net-status status-unknown">--</span></div>
+      <div class="net-item"><span class="net-name">Vaultwarden</span><span id="stVault" class="net-status status-unknown">--</span></div>
+    </div>
+  </footer>
+
+  <button id="audioEnableBtn" class="audio-btn" type="button">Aktifkan Suara TV</button>
+
+  <script src="app.js"></script>
+</body>
+</html>

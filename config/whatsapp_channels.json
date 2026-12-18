@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "description": "Pemetaan 3 nomor WhatsApp CortexCam. Token dan nomor tidak disimpan di sini; hanya nama variabel .env.",
+  "channels": {
+    "owner_personal": {
+      "id": "owner_personal",
+      "label": "Pribadi Owner",
+      "agent": "osso",
+      "transport": "whatsapp_mcp",
+      "env": {
+        "enabled": "WHATSAPP_MCP_ENABLED",
+        "session": "WHATSAPP_MCP_SESSION",
+        "number": "WHATSAPP_MCP_OWNER_NUMBER",
+        "bridge_url": "WHATSAPP_MCP_BRIDGE_URL"
+      },
+      "media_allowed": true,
+      "text_and_voice": true,
+      "requires_approval": false,
+      "internal": false
+    },
+    "internal_ops": {
+      "id": "internal_ops",
+      "label": "Operasional Harian",
+      "agent": "internal",
+      "transport": "whatsapp_mcp",
+      "env": {
+        "enabled": "WHATSAPP_OPS_ENABLED",
+        "session": "WHATSAPP_OPS_SESSION",
+        "number": "WHATSAPP_OPS_NUMBER",
+        "bridge_url": "WHATSAPP_OPS_BRIDGE_URL"
+      },
+      "media_allowed": false,
+      "text_and_voice": false,
+      "requires_approval": false,
+      "internal": true,
+      "coordination": true,
+      "allowed_agents": ["osso", "bell", "gina", "oyyo"]
+    },
+    "client_ebo": {
+      "id": "client_ebo",
+      "label": "Klien EBO",
+      "agent": "bell",
+      "transport": "whatsapp_cloud_api",
+      "env": {
+        "enabled": "WHATSAPP_CLIENT_ENABLED",
+        "base_url": "WHATSAPP_CLIENT_BASE_URL",
+        "token": "WHATSAPP_CLIENT_TOKEN",
+        "phone_number_id": "WHATSAPP_CLIENT_PHONE_NUMBER_ID",
+        "number": "WHATSAPP_CLIENT_NUMBER",
+        "verify_token": "WHATSAPP_CLIENT_VERIFY_TOKEN"
+      },
+      "media_allowed": false,
+      "text_only": true,
+      "requires_approval": true,
+      "failover_model": "qwen2.5:1.5b",
+      "failover_endpoint": "http://127.0.0.1:11434"
+    }
+  },
+  "routing": {
+    "by_origin_number": true,
+    "default_channel": null,
+    "unknown_origin_action": "reject"
+  },
+  "guardrails": {
+    "client_text_only": true,
+    "client_block_voice": true,
+    "client_approval_required": true,
+    "failover_on_cloud_limit": true
+  }
+}

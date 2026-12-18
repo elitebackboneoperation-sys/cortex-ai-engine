@@ -1,14 +1,14 @@
-"""Inventaris modul (module manifest) core\\. Baca murni.
+r"""Inventaris modul (module manifest) core\. Baca murni.
 
-Mendata setiap modul .py di core\\ dengan:
+Mendata setiap modul .py di core\ dengan:
 - peran (role) dari tabel ROLE_MAP
 - expect_in_worker: status integrasi yang DIKLAIM. Dicocokkan dengan impor sebenarnya di
   action_worker.py (dibaca sebagai teks; file tidak diubah).
 - in_worker: hasil pemindaian impor sebenarnya.
-- in_tests: apakah modul diimpor di tests\\run_pipeline_tests.py.
+- in_tests: apakah modul diimpor di tests\run_pipeline_tests.py.
 
 Pemeriksaan drift:
-- UNMAPPED       : modul ada di core\\ tetapi belum punya peran di ROLE_MAP.
+- UNMAPPED       : modul ada di core\ tetapi belum punya peran di ROLE_MAP.
 - STALE_ROLE     : peran ada di ROLE_MAP tetapi berkasnya tidak ada.
 - STATUS_MISMATCH: status yang diklaim tidak cocok dengan impor sebenarnya.
 
@@ -67,19 +67,74 @@ ROLE_MAP = {
     "daily_report": ("penyusun laporan pagi & rekap malam (baca)", False),
     "media_clip": ("pemotong klip & frame ffmpeg, dijaga report_policy (belum dipakai worker)", False),
     "fire_detection": ("testbed deteksi api berbasis Pillow (rencana, belum dipakai worker)", False),
-    "water_detection": ("testbed deteksi kenaikan air berbasis Pillow/FFmpeg (rencana, belum dipakai worker)", False),
-    "event_manager": ("koordinator pusat pemicu api/air/pengamanan (rencana, belum dipakai worker)", False),
     "report_policy": ("kebijakan laporan klien: klip, frame, jadwal, obrolan (baca)", False),
     "log_format": ("format log standar Hermes (baca, tanpa jaringan)", False),
     "cctv_control": ("kontrol jadwal privasi CCTV via suara & Telegram", False),
     "agent_adapter": ("isolasi memori & antrean persetujuan dua kanal agen", False),
     "channel_whatsapp_mcp": ("kanal WhatsApp MCP pribadi Osso (nonaktif sampai kredensial)", False),
     "channel_bell_api": ("kanal API resmi teks klien Bell (nonaktif sampai kredensial)", False),
+    "bridge_output": ("jembatan output Buffy -> Paula (tulis outbox)", False),
+    "event_manager": ("koordinator pemicu (baca)", False),
+    "hazard_filter": ("filter bahaya api & air + alert darurat Owner", False),
+    "hybrid_recorder": ("recorder hybrid 24/7 + approval klip", False),
+    "oyyo_bridge": ("jembatan Owner Telegram <-> Buffy", False),
+    "oyyo_camera_health": ("heartbeat kesehatan kamera Oyyo", False),
+    "oyyo_chat": ("chat interaktif Oyyo (routing Haiku -> Groq -> Grok)", False),
+    "oyyo_delete_guard": ("blokir hapus rekaman + antrean Owner", False),
+    "oyyo_media": ("foto/klip & rekaman lampau", False),
+    "oyyo_owner_password": ("hash password bot Owner", False),
+    "oyyo_pdf": ("ekspor laporan tabel ke PDF", False),
+    "oyyo_privacy": ("pause/resume rekaman klien", False),
+    "oyyo_quota": ("kuota obrolan bebas lama (diganti qa_quota_guard)", False),
+    "oyyo_reports": ("laporan rutin & sapaan mingguan", False),
+    "oyyo_scope": ("penjaga ruang lingkup & anti-SARA", False),
+    "oyyo_stt": ("speech-to-text Groq Whisper", False),
+    "oyyo_telemetry": ("snapshot telemetri live (baca)", False),
+    "oyyo_tts": ("text-to-speech edge-tts (hanya /voice)", False),
+    "oyyo_user_prefs": ("preferensi bahasa & mode per chat", False),
+    "oyyo_voice": ("suara dua arah khusus Owner", False),
+    "oyyo_web": ("pencarian web/YouTube & validasi tautan", False),
+    "ptz_control": ("kontrol PTZ 360 & pause/sleep", False),
+    "qa_quota_guard": ("quota guard Owner vs Klien, reset 00:00 WITA", False),
+    "session_memory": ("memori 10-20 turn per sesi", False),
+    "telegram_access": ("izin chat_id, site & rate-limit klien", False),
+    "telegram_client": ("klien Bot API Telegram (urllib)", False),
+    "voice_reply": ("handler voice_command Osso (worker)", True),
+    "water_detection": ("deteksi kenaikan air (baca)", False),
+    "whatsapp_alerts": ("helper alert WhatsApp dry-run-safe", False),
+    "whatsapp_router": ("router WhatsApp 3 nomor", False),
 }
 
 
 def _imported(text: str, name: str) -> bool:
     return f"from core.{name} import" in text or f"import core.{name}" in text
+
+
+_FROM_CORE_RE = re.compile(r"from core import \(([^)]*)\)|from core import ([^\n]+)")
+
+
+def _imported_any(text: str, name: str) -> bool:
+    """Seperti _imported, plus bentuk `from core import a, b` / `from core import (a, b)`."""
+    if _imported(text, name):
+        return True
+    for grp_a, grp_b in _FROM_CORE_RE.findall(text or ""):
+        names = re.split(r"[\s,]+", (grp_a or grp_b).split("#", 1)[0])
+        if name in names:
+            return True
+    return False
+
+
+def _entry_text(root: Path) -> str:
+    """Teks titik masuk aplikasi di luar worker: skrip root, scripts/, web_dashboard/, tests/."""
+    parts = []
+    for pattern in ("*.py", "scripts/*.py", "web_dashboard/*.py", "tests/*.py",
+                    "agent_osso_bridge/*.py", "agents/*.py"):
+        for path in sorted(root.glob(pattern)):
+            try:
+                parts.append(path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError):
+                continue
+    return "\n".join(parts)
 
 
 def _registered(text: str, action: str, handler: str) -> bool:
@@ -98,6 +153,7 @@ def build_manifest(core_dir: Path, worker_path: Path, tests_path: Path,
     receiver_text = "\n".join(_read(Path(p)) for p in receiver_paths)
     files = sorted(p for p in core_dir.glob("*.py") if p.is_file())
     names = [p.stem for p in files]
+    entry_text = _entry_text(Path(core_dir).resolve().parent)
 
     modules = []
     for p in files:
@@ -114,6 +170,7 @@ def build_manifest(core_dir: Path, worker_path: Path, tests_path: Path,
             "in_worker": _imported(worker_text, name),
             "in_receiver": _imported(receiver_text, name),
             "in_tests": _imported(tests_text, name),
+            "in_entry": _imported_any(entry_text, name),
         })
 
     issues = []

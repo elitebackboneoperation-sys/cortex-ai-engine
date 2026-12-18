@@ -1,0 +1,6 @@
+# Agent Osso Voice Bridge - dependensi
+# Server HTTP memakai modul standar Python (http.server), tidak butuh Flask.
+# STT (Groq Whisper) dan Grok (xAI) memakai urllib, tidak butuh paket tambahan.
+# Opsional:
+edge-tts>=7.0.0      # TTS (aktifkan TTS_ENABLED=true)
+paramiko>=3.4.0      # metrics STB via SSH (opsional; bisa pakai STB_METRICS_URL)

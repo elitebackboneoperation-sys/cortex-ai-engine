@@ -41,15 +41,28 @@ def _resolve(ffmpeg, name="ffmpeg"):
 
 
 def clip_command(ffmpeg, source, out_path, seconds):
-    """Perintah ffmpeg untuk satu klip. Tanpa shell, tanpa teks bebas."""
+    """Perintah ffmpeg untuk satu klip MP4 dengan audio AAC.
+
+    Video di-encode libx264/yuv420p agar Telegram memutar sebagai video penuh.
+    Audio asli kamera dipakai bila ada; bila tidak ada, disuntik audio hening
+    (anullsrc) agar berkas tetap memiliki track audio AAC.
+    """
     return [
         ffmpeg, "-hide_banner", "-loglevel", "error",
         "-rtsp_transport", "tcp",
+        "-use_wallclock_as_timestamps", "1",
         "-i", str(source),
+        "-f", "lavfi",
+        "-i", "anullsrc=channel_layout=mono:sample_rate=44100",
         "-t", str(int(seconds)),
         "-map", "0:v:0",
-        "-c", "copy",
-        "-an",
+        "-map", "0:a?",
+        "-map", "1:a",
+        "-c:v", "libx264",
+        "-preset", "veryfast",
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac",
+        "-b:a", "64k",
         "-movflags", "+faststart",
         "-y", str(out_path),
     ]

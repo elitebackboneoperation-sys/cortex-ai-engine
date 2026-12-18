@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "site": {
+    "client_name": "NAMA_KLIEN",
+    "site_id": "SITE-001",
+    "location": "ALAMAT_LOKASI",
+    "timezone": "Asia/Jakarta",
+    "contact_person": "NAMA_PIC",
+    "contact_phone": "NOMOR_PIC"
+  },
+  "access": {
+    "dashboard_pin_env": "CORTEX_PANEL_PIN",
+    "allowed_hosts": ["127.0.0.1"],
+    "tailscale_only": true,
+    "owner_data_included": false
+  },
+  "cameras": [
+    {
+      "id": "cam_01",
+      "label": "Kamera 1",
+      "protocol": "rtsp",
+      "rtsp_url_env": "CAM1_RTSP_URL",
+      "onvif_host_env": "CAM1_ONVIF_HOST",
+      "ptz": false,
+      "privacy_schedule": {
+        "enabled": false,
+        "disable_start": "22:00",
+        "disable_end": "06:00"
+      }
+    },
+    {
+      "id": "cam_02",
+      "label": "Kamera 2",
+      "protocol": "miio",
+      "ip_env": "CAM2_MIIO_IP",
+      "token_env": "CAM2_MIIO_TOKEN",
+      "ptz": true,
+      "privacy_schedule": {
+        "enabled": false,
+        "disable_start": "22:00",
+        "disable_end": "06:00"
+      }
+    }
+  ],
+  "privacy": {
+    "per_camera_user": true,
+    "default_disable_start": "22:00",
+    "default_disable_end": "06:00"
+  },
+  "ai": {
+    "offline_first": true,
+    "local_model": "qwen2.5:1.5b",
+    "ollama_url": "http://127.0.0.1:11434",
+    "cloud_enabled": false
+  },
+  "storage": {
+    "min_free_percent": 15,
+    "snapshot_retention_days": 30,
+    "clip_retention_days": 14,
+    "log_max_mb": 50
+  },
+  "notes": "Template site klien. Isi env vars di .env.client; jangan commit kredensial."
+}

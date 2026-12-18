@@ -1,0 +1,6 @@
+{
+  "ingest": {
+    "target_url": "http://100.108.104.80:8787/ingest",
+    "token_env": "CORTEX_INGEST_TOKEN"
+  }
+}

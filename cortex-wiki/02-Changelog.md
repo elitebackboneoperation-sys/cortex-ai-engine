@@ -1,0 +1,5 @@
+# Changelog
+
+- **17-12-2026:** Inisialisasi vault cortex-wiki/ dengan struktur \raw/, wiki/, dan output/ (pola LLM Wiki).
+
+- **17-12-2026 (RTSP self-healing):** Audit `xiaomi_cam2` RTSP_OFFLINE pada 12:23 WITA. Penyebab akar: drop sementara stream RTSP dari STB `192.168.1.130:8554/ebo` (go2rtc producer tetap terdaftar, frame sempat timeout) sementara archive recorder thread kamera tetap hidup; tidak ada restart seluruh sistem. Perubahan: `core/oyyo_camera_health.py` ditambah mekanisme auto-recovery per kamera: retry reconnect bertahap (3x, jeda 15/30/60 detik), restart/reload stream spesifik kamera via go2rtc (best-effort PUT `/api/streams`) dengan cooldown minimal 5 menit per kamera dan maksimal 3 restart per 30 menit; alert OFFLINE hanya dikirim jika recovery gagal; pesan pemulihan `ONLINE / RECOVERED` dengan durasi downtime. Validasi: `python -m py_compile core/oyyo_camera_health.py tests/test_oyyo_telegram.py` OK; simulasi RTSP_OFFLINE (retry + cooldown + recovery) lulus; `tests/test_oyyo_telegram.py` 107/107 lulus; `CortexCam-OyyoTelegram` dan `CortexCam-ArchiveRecorder` tetap berjalan. Tanpa password RTSP, token bot, atau API key.

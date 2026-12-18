@@ -1,0 +1,17 @@
+[Unit]
+Description=CortexCam edge ingest client (event STB -> Mini PC 8787)
+After=network-online.target cortexcam-go2rtc.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/cortexcam/.env
+WorkingDirectory=/opt/cortexcam/app
+ExecStart=/usr/bin/python3 /opt/cortexcam/app/edge_ingest_client.py --daemon --interval 15 --max-backoff 300 --heartbeat 300
+Restart=always
+RestartSec=10
+TimeoutStopSec=15
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

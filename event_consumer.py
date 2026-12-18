@@ -12,6 +12,7 @@ Aturan:
 - Semua hasil dicatat lewat core.logging_utils.write_log("event_consumer", ...).
 - Modul ini TIDAK menjalankan aksi apa pun. Eksekusi ada di action_worker.py.
 """
+
 import argparse
 import datetime
 import json
@@ -29,12 +30,10 @@ DEFAULT_QUEUE = BASE_DIR / "logs" / "action_queue.jsonl"
 # Pemetaan event -> aksi.
 #   motion_detected : notifikasi ke pemilik (eksternal, butuh persetujuan)
 #   internal_check  : catatan internal saja (tanpa jaringan, tanpa persetujuan)
-#   voice_command   : teruskan perintah suara Ebo ke Osso/Ollama lokal (tanpa persetujuan,
-#                     karena verifikasi suara sudah dilakukan di Edge Node Laptop HYPE)
 ACTIONS = {
     "motion_detected": {"action": "notify_owner", "requires_approval": True},
     "internal_check": {"action": "record_internal_notice", "requires_approval": False},
-    "voice_command": {"action": "forward_to_osso", "requires_approval": False},
+    "voice_command": {"action": "process_voice_command", "requires_approval": False},
 }
 ALLOWED_EVENTS = tuple(ACTIONS)
 
@@ -83,11 +82,6 @@ def process_line(line: str, execute: bool) -> tuple[dict, str]:
         "event_id": obj.get("event_id"),
         "camera_id": obj.get("camera_id"),
         "event": event,
-        "user": obj.get("user"),
-        "text": obj.get("text"),
-        "voice_lock": obj.get("voice_lock"),
-        "source": obj.get("source"),
-        "timestamp": obj.get("timestamp"),
         "dry_run": not execute,
     }
     spec = ACTIONS.get(event)
@@ -127,11 +121,6 @@ def run(ingest_path: Path, state_path: Path, pending_path: Path, queue_path: Pat
                 "event_id": entry["event_id"],
                 "camera_id": entry["camera_id"],
                 "event": entry["event"],
-                "user": entry.get("user"),
-                "text": entry.get("text"),
-                "voice_lock": entry.get("voice_lock"),
-                "source": entry.get("source"),
-                "timestamp": entry.get("timestamp"),
                 "action": entry["action"],
                 "status": "QUEUED_FOR_ACTION",
                 "queued_at": datetime.datetime.now().isoformat(),

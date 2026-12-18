@@ -176,9 +176,10 @@ def _telegram(method: str, fields: dict, files: list) -> dict:
 
 
 def _send_photo(jpeg: bytes, caption: str) -> dict:
+    caption = str(caption or "").replace("**", "").replace("###", "")[:900]
     return _telegram(
         "sendPhoto",
-        {"chat_id": TELEGRAM_CHAT_ID, "caption": caption[:1024]},
+        {"chat_id": TELEGRAM_CHAT_ID, "caption": caption},
         [("photo", "snapshot.jpg", jpeg, "image/jpeg")],
     )
 
@@ -298,7 +299,6 @@ def _vision_check(jpeg: bytes, camera: str) -> tuple:
 
 
 def _caption(camera: str, changed: float, cfg: dict) -> str:
-    stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     pct = round(changed * 100, 1)
     if changed >= 0.12:
         desc = "Gerakan besar memenuhi area pandang"
@@ -307,9 +307,24 @@ def _caption(camera: str, changed: float, cfg: dict) -> str:
     else:
         desc = "Aktivitas bergerak terdeteksi"
     frames = int(cfg.get("confirm_frames", CONFIRM_FRAMES))
-    return (f"{desc}. Kamera {camera}, waktu {stamp}. "
-            f"Perubahan {pct}% area frame dan terkonfirmasi {frames} frame berturut-turut; "
-            f"mohon cek rekaman sekitar waktu ini.")
+    try:
+        if str(BASE_DIR) not in sys.path:
+            sys.path.insert(0, str(BASE_DIR))
+        from core import hazard_filter
+        confidence = min(99, max(1, round(changed * 100)))
+        return hazard_filter.build_emergency_message({
+            "kind": "suspicious_motion",
+            "camera": camera,
+            "site_id": cfg.get("site_id") or "SITE-MINI-PC",
+            "label": desc,
+            "confidence": confidence,
+            "frames": frames,
+        })[:900]
+    except Exception:
+        stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        return (f"Gerakan mencurigakan. Kamera {camera}, waktu {stamp}. "
+                f"Perubahan {pct}% area frame dan terkonfirmasi {frames} frame; "
+                f"balas klip {camera} untuk minta video 15 detik.")[:900]
 
 
 def _schedule_disables(camera: str, now=None) -> bool:
@@ -344,6 +359,10 @@ def _active_streams() -> set:
 def _poll_commands(max_seconds: float = 1.0) -> None:
     """Tangani /alert_on dan /alert_off dari chat Ebo yang terkunci."""
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
+        return
+    # getUpdates di token yang sama dengan Agent Oyyo "mencuri" pesan Owner dari
+    # poller Oyyo (offset ikut maju). Default MATI; pakai /mute & /unmute di Oyyo.
+    if os.environ.get("WATCHER_TELEGRAM_COMMANDS", "false").strip().lower() != "true":
         return
     state = _state()
     offset = int(state.get("tg_offset", 0) or 0)
@@ -384,9 +403,9 @@ def _poll_commands(max_seconds: float = 1.0) -> None:
         if text.startswith("/alert_cooldown"):
             parts = text.split()
             if len(parts) >= 2 and parts[1].isdigit():
-                minutes = max(1, int(parts[1]))
+                minutes = max(3, int(parts[1]))
                 cfg = _load_config()
-                cfg["cooldown_seconds"] = minutes * 60
+                cfg["cooldown_seconds"] = max(180, minutes * 60)
                 _save_config(cfg)
                 _send_text(f"Cooldown alert diatur ke {minutes} menit.")
                 _log(f"telegram_alert_cooldown {minutes}m")
@@ -448,7 +467,7 @@ def run_once(test: bool = False) -> dict:
         if hit and cfg.get("enabled", True) and \
                 changed >= float(cfg.get("min_changed_fraction", MIN_CHANGED_FRACTION)):
             last = float(cooldowns.get(camera, 0) or 0)
-            if now - last >= float(cfg.get("cooldown_seconds", 43200)):
+            if now - last >= max(180.0, float(cfg.get("cooldown_seconds", 43200))):
                 buf = io.BytesIO()
                 img.save(buf, format="JPEG", quality=80)
                 jpeg = buf.getvalue()
@@ -553,7 +572,7 @@ def main() -> int:
             if (hit and streaks[camera] >= need and cfg.get("enabled", True) and
                     changed >= float(cfg.get("min_changed_fraction", MIN_CHANGED_FRACTION))):
                 last = float(cooldowns.get(camera, 0) or 0)
-                if now - last >= float(cfg.get("cooldown_seconds", 43200)):
+                if now - last >= max(180.0, float(cfg.get("cooldown_seconds", 43200))):
                     buf = io.BytesIO()
                     img.save(buf, format="JPEG", quality=80)
                     jpeg = buf.getvalue()

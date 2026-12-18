@@ -30,8 +30,9 @@
     {
       "name": "oyyo",
       "role": "failover-runner",
-      "description": "Runner cadangan saat tier utama gagal. Melanjutkan giliran dari konteks terpusat.",
+      "description": "Runner cadangan saat tier utama gagal, sekaligus chat interaktif lapangan (Ollama-first, guard fail-closed).",
       "skills": [
+        "skill-oyyo-interactive",
         "skill-context-handoff",
         "skill-router-text",
         "skill-system-health",

@@ -1,41 +1,106 @@
-# Konfigurasi Sinkronisasi 4-Agent CortexCam AI (Revisi 10 Desember 2026)
+# Konfigurasi Sinkronisasi 7-Agent CortexCam AI (Revisi 13 Desember 2026)
 # Lokasi Repo Mini PC: G:\Projects\AgentOsso\cortex-ai-engine
+# Arsitektur routing multi-agent + 3 jalur WhatsApp (config/multi_agent_routing.json)
+# 7 Agent: 3 Belakang Layar (Paula, Hydro, Buffy) + 4 Lapangan (Osso, Bell, Gina, Oyyo)
 
 orchestrator:
   framework: hermes-agent
   mini_pc_ip: "192.168.1.124"
   stb_armbian_ip: "192.168.1.130"
   ingest_endpoint: "http://192.168.1.124:8787/ingest"
+  dashboard_endpoint: "http://127.0.0.1:8790"
+  hermes_gateway: "http://127.0.0.1:9120"
+  ollama_fallback: "http://127.0.0.1:11434"
   log_format: "[STATUS: {status}] | [ACTIVE AGENT: {agent}] | [SKILL: {skill}] | [SUMMARY: {summary}]"
 
 agents:
+  paula:
+    name: "Agent Paula"
+    role: "direct_owner_advisor_and_chief_director"
+    layer: "back_office"
+    primary_model: "gemini-4-hydrogen"
+    secondary_model: "grok"
+    avatar_file: "assets/agent-paula.jpg"
+    voice_policy:
+      text_only: true
+      voice_response: false
+    permissions:
+      - owner_advisory
+      - strategic_direction
+      - priority_arbitration
+      - final_review
+
+  hydro:
+    name: "Agent Hydro"
+    role: "web_code_escalation_and_front_design"
+    layer: "back_office"
+    primary_model: "claude-sonnet-5"
+    escalation_model: "claude-opus"
+    avatar_file: "assets/agent-hydro.jpg"
+    voice_policy:
+      text_only: true
+      voice_response: false
+    permissions:
+      - frontend_design
+      - web_code_escalation
+      - ptz_widget_integration
+      - ui_review
+
+  buffy:
+    name: "Agent Buffy"
+    role: "file_structure_and_local_integrator"
+    layer: "back_office"
+    primary_model: "claude-sonnet-5"
+    avatar_file: "assets/agent-buffy.jpg"
+    voice_policy:
+      text_only: true
+      voice_response: false
+    permissions:
+      - file_structure_management
+      - local_integration
+      - config_sync
+      - module_wiring
+
+  osso:
+    name: "Agent Osso"
+    role: "personal_assistant_and_hermes_router"
+    layer: "field"
+    primary_model: "deepseek"
+    fallback_model: "ollama/qwen2.5:1.5b"
+    avatar_file: "assets/agent-osso.jpg"
+    voice_policy:
+      owner_only: true
+      respond_to_owner_voice: true
+      reject_non_owner_voice: true
+    whatsapp_number_slot: 1
+    permissions:
+      - intent_routing
+      - load_heavy_skills
+      - owner_voice_and_text_interaction
+
   bell:
     name: "Agent Bell"
-    role: "central_manager_and_decision_brain"
+    role: "central_manager_and_customer_service"
+    layer: "field"
     primary_model: "gemini-4-hydrogen"
     secondary_model: "grok"
     avatar_file: "assets/agent-bell.jpg"
+    voice_policy:
+      owner_only: false
+      respond_to_owner_voice: false
+      reject_non_owner_voice: true
+      text_only: true
+    whatsapp_number_slot: 3
     permissions:
       - strategic_approval
       - risk_evaluation
       - client_cs_escalation
       - guardrail_audit
 
-  osso:
-    name: "Agent Osso"
-    role: "personal_assistant_and_hermes_router"
-    primary_model: "deepseek"
-    fallback_model: "ollama/qwen2.5:1.5b"
-    avatar_file: "assets/agent-osso.jpg"
-    voice_print_lock: true
-    permissions:
-      - intent_routing
-      - load_heavy_skills
-      - owner_voice_and_text_interaction
-
   gina:
     name: "Agent Gina"
     role: "coding_executor_and_emergency_repair"
+    layer: "field"
     primary_model: "claude-sonnet-5"
     escalation_model: "claude-opus"
     token_optimizers:
@@ -44,6 +109,9 @@ agents:
       - headroom
       - caveman-prompting
     avatar_file: "assets/agent-gina.jpg"
+    voice_policy:
+      text_only: true
+      voice_response: false
     permissions:
       - code_modification_with_plan
       - emergency_debugging
@@ -52,25 +120,31 @@ agents:
   oyyo:
     name: "Agent Oyyo"
     role: "operational_worker_and_failover_runner"
+    layer: "field"
     primary_model: "gemini-flash"
     secondary_model: "grok-fast"
     offline_fallback_model: "ollama/qwen2.5:1.5b"
     avatar_file: "assets/agent-oyyo.jpg"
+    voice_policy:
+      text_only: true
+      voice_response: false
+    whatsapp_number_slot: 2
+    monitored_ports:
+      - 8787
+      - 8790
     permissions:
       - routine_log_check_30m
       - raw_log_parsing
       - ping_health_check
       - client_cs_firstline
       - automatic_failover
-
-separated_agents:
-  mami:
-    name: "Agent Mami"
-    status: "separated_from_production_backend"
-    scope: "personal_companion_only"
+      - cctv_alert_monitoring
 
 guardrails:
   fail_closed: true
   kill_switch_enabled: true
   require_owner_approval_for_api_and_external_alerts: true
   keep_24h_rtsp_local_only: true
+  voice_non_owner_rejected: true
+  silent_block_forbidden: true
+  approval_queue_path: "logs/pending_approval.jsonl"

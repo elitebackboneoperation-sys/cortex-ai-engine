@@ -1,0 +1,16 @@
+[Unit]
+Description=CortexCam go2rtc (RTSP bridge kamera lokasi klien)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/cortexcam/.env
+WorkingDirectory=/opt/cortexcam
+ExecStart=/opt/cortexcam/bin/go2rtc -config /opt/cortexcam/go2rtc.yaml
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
