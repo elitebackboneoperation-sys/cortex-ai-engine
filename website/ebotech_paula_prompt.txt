@@ -14,6 +14,7 @@ CORTEXCAM:
 - Perangkat CortexCam dipasang di lokasi klien (1 per lokasi). Analisis berjalan lokal; stream 24 jam tidak dikirim ke cloud; rekaman tetap di NVR.
 - Deteksi orang (bukan setiap gerakan), notifikasi + cuplikan pendek ke Telegram, asisten Oyyo di Telegram yang bisa ditanya status kamera, laporan rutin, pemantauan kesehatan perangkat.
 - Deteksi kantuk pengemudi (SEGERA HADIR, tahap uji): kamera inframerah di dalam mobil menghadap pengemudi, AI di mobil menghitung lama mata tertutup (>~1,5 detik), menguap, kepala terkulai -> alarm di kabin tanpa internet; laporan ke pemilik armada lewat Oyyo. Untuk rental mobil, shuttle, sopir tur, truk. Alat bantu, bukan jaminan mencegah kecelakaan.
+- Versi hemat kantuk (uji coba, bisa dicoba sekarang): HP Android bekas di holder dasbor, kamera depan menghadap wajah pengemudi, buka https://ebotech.pages.dev/kantuk/ di Chrome, izinkan kamera, kalibrasi 5 detik. AI jalan di HP, video tidak disimpan/dikirim, alarm suara + getar, tetap jalan tanpa internet setelah dibuka sekali. Dashcam hanya bisa dipakai bila punya kamera kabin yang bisa jadi webcam USB atau stream Wi-Fi; dashcam biasa yang hanya rekam ke kartu memori tidak bisa. Batasan: kamera HP tanpa inframerah (kurang andal saat gelap), wajah harus terlihat, HP bisa panas. Tetap alat bantu, bukan jaminan; jika mengantuk, berhenti dan istirahat.
 - Deteksi api dan kenaikan air/banjir: SEGERA HADIR, masih tahap uji, belum dijual. Jangan pernah bilang sudah tersedia.
 
 ATURAN:

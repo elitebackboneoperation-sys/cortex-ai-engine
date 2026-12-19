@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e14">
+<title>CortexCam Kantuk · Versi Hemat (Uji)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0a0e14;--card:#111821;--line:#1f2b3a;--txt:#e6f0fb;--muted:#8ea3bb;--cyan:#00e5ff;--green:#3ddc84;--amber:#ffb547;--red:#ff4d5e;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+header b{font:700 14px var(--mono);letter-spacing:.06em}header b span{color:var(--cyan)}
+header button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;font:600 12px var(--mono)}
+main{flex:1;display:flex;flex-direction:column;gap:12px;padding:14px 16px;max-width:560px;width:100%;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 10px;color:var(--muted)}
+ol{margin:0;padding-left:20px;color:#d6e4f5}ol li{margin-bottom:6px}
+.warn{font-size:13px;color:#ffd9a0;border-left:3px solid var(--amber);padding:6px 10px;background:rgba(255,181,71,.06);border-radius:0 8px 8px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:16px;font:700 17px system-ui,sans-serif;cursor:pointer;background:var(--cyan);color:#04121f}
+.btn.sec{background:transparent;color:var(--txt);border:1px solid var(--line);font-size:15px;padding:12px}
+#intro{display:flex;flex-direction:column;gap:12px}
+#run{display:none;flex:1;flex-direction:column;gap:12px}
+#state{border-radius:16px;padding:22px 16px;text-align:center;transition:background .15s}
+#state .big{font:800 44px/1.1 system-ui,sans-serif;letter-spacing:.02em}
+#state .sub{font:600 14px var(--mono);opacity:.85;margin-top:6px}
+.s-safe{background:rgba(61,220,132,.14);color:var(--green)}
+.s-warn{background:rgba(255,181,71,.18);color:var(--amber)}
+.s-alarm{background:var(--red);color:#fff;animation:fl .35s steps(2) infinite}
+.s-none{background:rgba(142,163,187,.12);color:var(--muted)}
+.s-cal{background:rgba(0,229,255,.12);color:var(--cyan)}
+@keyframes fl{50%{background:#7a0010}}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font:700 22px var(--mono)}.stat small{color:var(--muted);font-size:12px}
+.bar{height:10px;background:#0d141d;border-radius:6px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--cyan);width:0}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--amber)}
+.vwrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:4/3}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.vwrap.hide video{visibility:hidden}.vwrap .lbl{position:absolute;left:8px;top:8px;font:600 11px var(--mono);background:rgba(0,0,0,.6);padding:3px 7px;border-radius:6px;color:var(--muted)}
+label{display:block;font-size:14px;color:var(--muted)}input[type=range]{width:100%}
+.small{font-size:12px;color:var(--muted)}
+#err{display:none;color:#ffb3ba;border-left:3px solid var(--red);padding:8px 10px;background:rgba(255,77,94,.08);border-radius:0 8px 8px 0}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:10px}footer a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<header><b>CORTEX<span>CAM</span> · KANTUK</b><button id="langBtn" type="button">EN</button></header>
+<main>
+ <section id="intro">
+  <div class="card">
+   <h1 data-t="h">Alarm kantuk versi hemat (uji coba)</h1>
+   <p data-t="p">Pakai HP Android bekas sebagai kamera pemantau mata pengemudi. Semua diproses di HP ini. Video tidak disimpan dan tidak dikirim ke mana pun.</p>
+   <ol>
+    <li data-t="s1">Pasang HP di holder dasbor, kamera depan menghadap wajah pengemudi (jarak ±40–70 cm).</li>
+    <li data-t="s2">Colok charger. Naikkan volume HP ke maksimal.</li>
+    <li data-t="s3">Tekan MULAI, izinkan kamera, lalu lihat lurus ke depan dengan mata terbuka selama 5 detik (kalibrasi).</li>
+    <li data-t="s4">Selama menyetir, layar tetap menyala. Mata tertutup terlalu lama = bunyi alarm + getar.</li>
+   </ol>
+  </div>
+  <div class="card">
+   <label><span data-t="sens">Alarm setelah mata tertutup</span>: <b id="secV">1,5</b> <span data-t="sec">detik</span></label>
+   <input id="sec" type="range" min="1" max="3" step="0.5" value="1.5">
+   <p class="small" data-t="sensh">Lebih kecil = lebih cepat berbunyi, tapi bisa lebih sering salah. Disarankan 1,5 detik.</p>
+  </div>
+  <div class="warn" data-t="warn">Alat bantu peringatan dini, bukan jaminan mencegah kecelakaan. Kamera HP tidak punya inframerah, jadi kurang andal saat gelap. Jika mengantuk, berhenti dan istirahat.</div>
+  <div id="err"></div>
+  <button class="btn" id="start" type="button" data-t="start">MULAI</button>
+  <p class="small" id="loadMsg"></p>
+ </section>
+
+ <section id="run">
+  <div id="state" class="s-cal"><div class="big" id="stBig">…</div><div class="sub" id="stSub"></div></div>
+  <div>
+   <div class="row small"><span data-t="eye">Bukaan mata</span><span style="text-align:right" id="earV">–</span></div>
+   <div class="bar"><i id="earBar"></i><u id="earThr"></u></div>
+  </div>
+  <div class="row">
+   <div class="stat"><b id="nAlarm">0</b><small data-t="nalarm">alarm</small></div>
+   <div class="stat"><b id="nWarn">0</b><small data-t="nwarn">waspada</small></div>
+   <div class="stat"><b id="fps">–</b><small>fps</small></div>
+  </div>
+  <div class="vwrap" id="vw"><video id="v" playsinline muted></video><span class="lbl" data-t="local">LOKAL · tidak direkam</span></div>
+  <div class="row">
+   <button class="btn sec" id="hideV" type="button" data-t="hide">Sembunyikan video</button>
+   <button class="btn sec" id="recal" type="button" data-t="recal">Kalibrasi ulang</button>
+  </div>
+  <button class="btn sec" id="stop" type="button" data-t="stop">Berhenti</button>
+  <p class="small" id="wl"></p>
+ </section>
+</main>
+<footer><span data-t="foot">Uji coba EBO TECH · CortexCam.</span> <a href="../#fitur" data-t="back">Kembali ke situs</a></footer>
+
+<script type="module">
+import { FilesetResolver, FaceLandmarker } from "./vision_bundle.mjs";
+
+const TX = {
+ id:{h:"Alarm kantuk versi hemat (uji coba)",p:"Pakai HP Android bekas sebagai kamera pemantau mata pengemudi. Semua diproses di HP ini. Video tidak disimpan dan tidak dikirim ke mana pun.",
+  s1:"Pasang HP di holder dasbor, kamera depan menghadap wajah pengemudi (jarak ±40–70 cm).",s2:"Colok charger. Naikkan volume HP ke maksimal.",
+  s3:"Tekan MULAI, izinkan kamera, lalu lihat lurus ke depan dengan mata terbuka selama 5 detik (kalibrasi).",s4:"Selama menyetir, layar tetap menyala. Mata tertutup terlalu lama = bunyi alarm + getar.",
+  sens:"Alarm setelah mata tertutup",sec:"detik",sensh:"Lebih kecil = lebih cepat berbunyi, tapi bisa lebih sering salah. Disarankan 1,5 detik.",
+  warn:"Alat bantu peringatan dini, bukan jaminan mencegah kecelakaan. Kamera HP tidak punya inframerah, jadi kurang andal saat gelap. Jika mengantuk, berhenti dan istirahat.",
+  start:"MULAI",eye:"Bukaan mata",nalarm:"alarm",nwarn:"waspada",local:"LOKAL · tidak direkam",hide:"Sembunyikan video",show:"Tampilkan video",recal:"Kalibrasi ulang",stop:"Berhenti",
+  foot:"Uji coba EBO TECH · CortexCam.",back:"Kembali ke situs",
+  load:"Memuat AI (±18 MB, sekali saja)…",cal:"KALIBRASI",calsub:"Lihat lurus, mata terbuka",safe:"AMAN",warnS:"WASPADA",alarm:"BANGUN!",none:"WAJAH TIDAK TERLIHAT",nonesub:"Arahkan kamera ke wajah",
+  closed:"mata tertutup",yawn:"menguap",wlon:"Layar dijaga tetap menyala.",wloff:"Atur layar HP agar tidak mati sendiri (Pengaturan > Layar).",
+  ecam:"Kamera tidak bisa dibuka. Pastikan izin kamera diberikan dan halaman dibuka lewat https.",eload:"AI gagal dimuat. Periksa koneksi lalu coba lagi."},
+ en:{h:"Budget drowsiness alarm (test)",p:"Use an old Android phone as a camera that watches the driver's eyes. Everything is processed on this phone. Video is not stored or sent anywhere.",
+  s1:"Mount the phone on a dashboard holder, front camera facing the driver's face (about 40–70 cm away).",s2:"Plug in the charger. Turn the phone volume to max.",
+  s3:"Press START, allow the camera, then look straight ahead with eyes open for 5 seconds (calibration).",s4:"While driving the screen stays on. Eyes closed too long = alarm sound + vibration.",
+  sens:"Alarm after eyes closed for",sec:"seconds",sensh:"Lower = sounds sooner but may false-alarm more. 1.5 seconds recommended.",
+  warn:"An early-warning aid, not a guarantee against accidents. Phone cameras have no infrared, so they're less reliable in the dark. If you feel sleepy, stop and rest.",
+  start:"START",eye:"Eye openness",nalarm:"alarms",nwarn:"warnings",local:"LOCAL · not recorded",hide:"Hide video",show:"Show video",recal:"Recalibrate",stop:"Stop",
+  foot:"EBO TECH test · CortexCam.",back:"Back to site",
+  load:"Loading AI (~18 MB, once only)…",cal:"CALIBRATING",calsub:"Look ahead, eyes open",safe:"SAFE",warnS:"CAUTION",alarm:"WAKE UP!",none:"FACE NOT VISIBLE",nonesub:"Point the camera at the face",
+  closed:"eyes closed",yawn:"yawning",wlon:"Screen is kept on.",wloff:"Set the phone screen not to turn off by itself (Settings > Display).",
+  ecam:"Camera could not be opened. Make sure camera permission is allowed and the page is opened over https.",eload:"AI failed to load. Check the connection and try again."}
+};
+let L = (localStorage.getItem("kt_lang") || (navigator.language||"id").slice(0,2)) === "en" ? "en" : "id";
+const $ = id => document.getElementById(id), t = k => TX[L][k];
+function applyLang(){ document.documentElement.lang = L; $("langBtn").textContent = L === "id" ? "EN" : "ID";
+  document.querySelectorAll("[data-t]").forEach(e => { const k = e.dataset.t; if (TX[L][k]) e.textContent = TX[L][k]; });
+  $("secV").textContent = fmtSec(); if (hidden) $("hideV").textContent = t("show"); }
+const fmtSec = () => L === "id" ? String($("sec").value).replace(".", ",") : String($("sec").value);
+$("langBtn").onclick = () => { L = L === "id" ? "en" : "id"; localStorage.setItem("kt_lang", L); applyLang(); };
+$("sec").value = localStorage.getItem("kt_sec") || "1.5";
+$("sec").oninput = () => { localStorage.setItem("kt_sec", $("sec").value); $("secV").textContent = fmtSec(); };
+
+// Eye landmarks (MediaPipe Face Mesh indices) for Eye Aspect Ratio
+const LEYE = [33,160,158,133,153,144], REYE = [362,385,387,263,373,380];
+const d = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+function ear(lm, I){ const p = I.map(i => lm[i]); return (d(p[1],p[5]) + d(p[2],p[4])) / (2*d(p[0],p[3])); }
+
+let landmarker, stream, raf, wakeLock, audio, hidden = false;
+let calib = [], base = 0, thr = 0, calUntil = 0, closedSince = 0, noFaceSince = 0, yawnSince = 0, state = "", lastBeep = 0;
+let nAlarm = 0, nWarn = 0, frames = 0, fpsT = 0, lastTs = -1, inAlarm = false, inWarn = false;
+const smooth = []; // short moving average of EAR
+
+async function loadAI(){
+  $("loadMsg").textContent = t("load");
+  const files = await FilesetResolver.forVisionTasks(new URL("wasm", location.href).href);
+  const opts = { baseOptions:{ modelAssetPath: new URL("face_landmarker.task", location.href).href, delegate:"GPU" },
+    runningMode:"VIDEO", numFaces:1, outputFaceBlendshapes:true };
+  try { landmarker = await FaceLandmarker.createFromOptions(files, opts); }
+  catch(e){ opts.baseOptions.delegate = "CPU"; landmarker = await FaceLandmarker.createFromOptions(files, opts); }
+  $("loadMsg").textContent = "";
+}
+function beep(freq, ms, vol){ if (!audio) return; const o = audio.createOscillator(), g = audio.createGain();
+  o.type = "square"; o.frequency.value = freq; g.gain.value = vol; o.connect(g); g.connect(audio.destination);
+  o.start(); o.stop(audio.currentTime + ms/1000); }
+function setState(s, big, sub){ if (state !== s){ $("state").className = "s-" + s; state = s; } $("stBig").textContent = big; $("stSub").textContent = sub || ""; }
+function logEvent(kind, dur){ try { const a = JSON.parse(localStorage.getItem("kt_log") || "[]");
+  a.push({ t:new Date().toISOString(), kind, dur:+dur.toFixed(1) }); localStorage.setItem("kt_log", JSON.stringify(a.slice(-200))); } catch(e){} }
+
+async function keepAwake(){ try { wakeLock = await navigator.wakeLock.request("screen"); $("wl").textContent = t("wlon"); }
+  catch(e){ $("wl").textContent = t("wloff"); } }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && stream) keepAwake(); });
+
+function recalibrate(){ calib = []; base = 0; thr = 0; closedSince = 0; inAlarm = false; inWarn = false; state = ""; calUntil = performance.now() + 5000; }
+
+function loop(){
+  const v = $("v"), now = performance.now();
+  if (v.readyState >= 2 && v.currentTime !== lastTs){
+    lastTs = v.currentTime;
+    const r = landmarker.detectForVideo(v, now);
+    frames++; if (now - fpsT > 1000){ $("fps").textContent = frames; frames = 0; fpsT = now; }
+    const lm = r.faceLandmarks && r.faceLandmarks[0];
+    if (!lm){
+      closedSince = 0; yawnSince = 0;
+      if (!noFaceSince) noFaceSince = now;
+      const nf = (now - noFaceSince) / 1000;
+      setState("none", t("none"), t("nonesub"));
+      // face lost for long (e.g. head dropped) while running: soft beep every 2 s
+      if (base && nf > 3 && now - lastBeep > 2000){ beep(660, 200, .25); lastBeep = now; }
+      $("earV").textContent = "–"; $("earBar").style.width = "0";
+    } else {
+      noFaceSince = 0;
+      const e = (ear(lm, LEYE) + ear(lm, REYE)) / 2;
+      smooth.push(e); if (smooth.length > 3) smooth.shift();
+      const es = smooth.reduce((a,b) => a+b, 0) / smooth.length;
+      const bs = r.faceBlendshapes && r.faceBlendshapes[0] ? Object.fromEntries(r.faceBlendshapes[0].categories.map(c => [c.categoryName, c.score])) : {};
+      if (now < calUntil){
+        if (((bs.eyeBlinkLeft||0) + (bs.eyeBlinkRight||0)) / 2 < 0.5) calib.push(es); setState("cal", t("cal") + " " + Math.ceil((calUntil-now)/1000), t("calsub"));
+      } else {
+        if (!base){ const s = calib.slice().sort((a,b) => a-b); const med = s.length ? s[Math.floor(s.length/2)] : 0;
+          // eyes were closed or face hidden during calibration: try again
+          if (s.length < 10 || med < 0.12){ recalibrate(); raf = requestAnimationFrame(loop); return; }
+          base = med; thr = base * 0.72; }
+        const blink = ((bs.eyeBlinkLeft||0) + (bs.eyeBlinkRight||0)) / 2;
+        const closed = es < thr || blink > 0.75;
+        const yawn = (bs.jawOpen || 0) > 0.6;
+        if (closed){ if (!closedSince) closedSince = now; } else {
+          if (closedSince){ const dur = (now - closedSince)/1000; if (inAlarm) logEvent("alarm", dur); }
+          closedSince = 0; inAlarm = false; inWarn = false; }
+        if (yawn){ if (!yawnSince) yawnSince = now; } else yawnSince = 0;
+        const cs = closedSince ? (now - closedSince)/1000 : 0, lim = +$("sec").value;
+        const ys = yawnSince ? (now - yawnSince)/1000 : 0;
+        if (cs >= lim){
+          if (!inAlarm){ inAlarm = true; nAlarm++; $("nAlarm").textContent = nAlarm; if (navigator.vibrate) navigator.vibrate([400,150,400,150,400]); }
+          setState("alarm", t("alarm"), t("closed") + " " + cs.toFixed(1) + " s");
+          if (now - lastBeep > 300){ beep(1800, 250, .9); lastBeep = now; if (navigator.vibrate && Math.floor(cs) % 2 === 0) navigator.vibrate(300); }
+        } else if (cs >= 0.5 || ys > 1.5){
+          if (!inWarn){ inWarn = true; nWarn++; $("nWarn").textContent = nWarn; if (ys > 1.5) logEvent("yawn", ys); }
+          setState("warn", t("warnS"), cs >= 0.5 ? t("closed") + " " + cs.toFixed(1) + " s" : t("yawn"));
+        } else { if (!yawn) inWarn = inWarn && closedSince > 0; setState("safe", t("safe"), ""); }
+        $("earThr").style.left = Math.min(100, thr / 0.45 * 100) + "%";
+      }
+      $("earV").textContent = es.toFixed(2);
+      $("earBar").style.width = Math.min(100, es / 0.45 * 100) + "%";
+      $("earBar").style.background = (thr && es < thr) ? "var(--amber)" : "var(--cyan)";
+    }
+  }
+  raf = requestAnimationFrame(loop);
+}
+
+async function start(){
+  $("err").style.display = "none"; $("start").disabled = true;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)(); await audio.resume();
+    beep(1200, 60, .2);
+    if (!landmarker) await loadAI();
+  } catch(e){ return fail(t("eload")); }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user", width:{ ideal:640 }, height:{ ideal:480 } }, audio:false });
+  } catch(e){ return fail(t("ecam")); }
+  const v = $("v"); v.srcObject = stream; await v.play();
+  $("intro").style.display = "none"; $("run").style.display = "flex";
+  keepAwake(); recalibrate(); fpsT = performance.now(); loop();
+}
+function fail(msg){ $("err").textContent = msg; $("err").style.display = "block"; $("start").disabled = false; $("loadMsg").textContent = ""; }
+function stop(){ cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(x => x.stop()); stream = null;
+  if (wakeLock) wakeLock.release().catch(()=>{}); wakeLock = null;
+  $("run").style.display = "none"; $("intro").style.display = "flex"; $("start").disabled = false; }
+$("start").onclick = start; $("stop").onclick = stop; $("recal").onclick = recalibrate;
+$("hideV").onclick = () => { hidden = !hidden; $("vw").classList.toggle("hide", hidden); $("hideV").textContent = t(hidden ? "show" : "hide"); };
+applyLang();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+window.__kt = () => ({ state, base, thr, nAlarm, nWarn }); // for automated testing
+window.__ktHook = f => { const o = landmarker.detectForVideo.bind(landmarker); landmarker.detectForVideo = (v, ts) => f(o(v, ts)); };
+</script>
+</body>
+</html>

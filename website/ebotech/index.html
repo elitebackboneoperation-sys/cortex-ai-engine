@@ -315,6 +315,8 @@ input[type=range].lv{width:100%;accent-color:var(--cyan);height:28px;cursor:poin
 .fx-info .for{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .fx-info .for span{font:500 12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--muted)}
 .fx-info .warn{font-size:13px;color:#ffd9a0;border-left:3px solid var(--amber);padding:6px 10px;background:rgba(255,181,71,.06);border-radius:0 8px 8px 0;margin-top:10px}
+.fx-info .hemat{grid-column:1/-1;border:1px dashed var(--cyan);border-radius:12px;padding:14px 16px;background:rgba(0,229,255,.04)}
+.fx-info .hemat ul{margin:0 0 12px;padding-left:18px;color:#d6e4f5;font-size:14px}.fx-info .hemat li{margin-bottom:6px}
 @media(max-width:980px){.fx{grid-template-columns:1fr}.fx-tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}.fx-tabs button{flex:none}.fx-info{grid-template-columns:1fr}}
 /* sim animations */
 @keyframes fxWalk{from{transform:translateX(-140px)}to{transform:translateX(560px)}}
@@ -900,7 +902,7 @@ id:{
   ["Berapa biayanya?","Tergantung jumlah titik, kondisi lokasi, dan perangkat. Gunakan Blueprint Builder untuk perkiraan awal, lalu kirim ke kami lewat WhatsApp. Penawaran resmi diberikan setelah survei."],
   ["Apakah EBO TECH bisa menyediakan internet?","Kami membantu memilih dan mengoordinasikan penyedia internet yang tersedia di lokasi Anda, lalu memasang router dan jaringan di dalamnya dengan benar."],
   ["Merek apa yang dipakai?","Kami memasang merek seperti Hikvision, Dahua, EZVIZ, Ruijie/Reyee, dan kabel Belden, disesuaikan dengan kebutuhan dan anggaran."],
-  ["Kapan deteksi api, banjir, dan kantuk pengemudi tersedia?","Ketiganya sedang dalam tahap uji. Kami akan mengumumkannya setelah teruji di lapangan. Hubungi kami jika lokasi Anda rawan banjir agar masuk daftar prioritas."],
+  ["Kapan deteksi api, banjir, dan kantuk pengemudi tersedia?","Ketiganya sedang dalam tahap uji. Kami akan mengumumkannya setelah teruji di lapangan. Untuk kantuk pengemudi, versi uji hemat sudah bisa dicoba di HP Android bekas (lihat bagian Fitur). Hubungi kami jika lokasi Anda rawan banjir agar masuk daftar prioritas."],
   ["Area mana yang dilayani?","Bali. Untuk lokasi di luar area biasa kami, hubungi dulu lewat WhatsApp."],
   ["Apa itu Paula dan Oyyo?","Paula adalah asisten AI di website ini untuk menjawab pertanyaan awal. Oyyo adalah asisten CortexCam di Telegram untuk klien yang sudah terpasang."]
  ],
@@ -1004,7 +1006,7 @@ en:{
   ["How much does it cost?","It depends on the number of points, site conditions, and devices. Use the Blueprint Builder for an initial estimate, then send it to us on WhatsApp. A formal quote follows the survey."],
   ["Can EBO TECH provide internet?","We help you choose and coordinate the internet providers available at your location, then set up the router and the network inside properly."],
   ["Which brands do you use?","We install brands like Hikvision, Dahua, EZVIZ, Ruijie/Reyee, and Belden cabling, matched to your needs and budget."],
-  ["When will fire, flood and driver drowsiness detection be available?","All three are in testing. We'll announce them once field-tested. Contact us if your site is flood-prone to join the priority list."],
+  ["When will fire, flood and driver drowsiness detection be available?","All three are in testing. We'll announce them once field-tested. For driver drowsiness, a budget test version already runs on an old Android phone (see Features). Contact us if your site is flood-prone to join the priority list."],
   ["Which areas do you serve?","Bali. For locations outside our usual area, message us on WhatsApp first."],
   ["What are Paula and Oyyo?","Paula is the AI assistant on this website for first questions. Oyyo is CortexCam's Telegram assistant for installed clients."]
  ],
@@ -1148,10 +1150,12 @@ const FX = [
  {k:"kantuk", ico:"😴", ok:0,
   id:{n:"Deteksi kantuk pengemudi", use:"Untuk mobil rental, shuttle bandara, sopir tur, dan truk: alarm berbunyi saat pengemudi mulai tertidur.",
       how:["Kamera inframerah kecil menghadap pengemudi, tetap bekerja di malam hari.","AI di dalam mobil membaca kelopak mata dan menghitung berapa lama mata tertutup.","Mata tertutup lebih dari ±1,5 detik, menguap, atau kepala terkulai memicu alarm di kabin, tanpa perlu internet.","Laporan kejadian dikirim ke pemilik armada lewat Oyyo."],
-      for:["Rental mobil","Shuttle bandara","Sopir tur","Truk"], warn:"Alat bantu peringatan dini, bukan jaminan mencegah kecelakaan."},
+      for:["Rental mobil","Shuttle bandara","Sopir tur","Truk"], warn:"Alat bantu peringatan dini, bukan jaminan mencegah kecelakaan.",
+      hemat:{h:"Versi hemat: HP Android bekas atau dashcam", p:["HP Android bekas: buka halaman uji kantuk di Chrome, izinkan kamera depan, pasang HP di holder menghadap wajah pengemudi, dan tetap dicas. Alarm suara + getar, tanpa alat tambahan, tanpa internet setelah halaman terbuka sekali.","Dashcam: pilih yang punya kamera kabin (menghadap dalam) dan bisa jadi webcam USB atau mengirim video lewat Wi-Fi ke HP/perangkat kecil. Dashcam biasa yang hanya merekam ke kartu memori tidak bisa membaca mata.","Batasan: kamera HP tidak punya inframerah, jadi kurang andal di malam gelap; wajah harus terlihat jelas; HP bisa panas di dasbor."], cta:"Coba di HP sekarang"}},
   en:{n:"Driver drowsiness detection", use:"For rental cars, airport shuttles, tour drivers and trucks: an alarm sounds when the driver starts to fall asleep.",
       how:["A small infrared camera faces the driver and keeps working at night.","AI inside the car reads the eyelids and times how long the eyes stay closed.","Eyes closed for more than about 1.5 seconds, yawning or a nodding head trigger an in-cabin alarm, no internet needed.","An event report goes to the fleet owner through Oyyo."],
-      for:["Car rental","Airport shuttle","Tour drivers","Trucks"], warn:"An early-warning aid, not a guarantee against accidents."}}
+      for:["Car rental","Airport shuttle","Tour drivers","Trucks"], warn:"An early-warning aid, not a guarantee against accidents.",
+      hemat:{h:"Budget option: an old Android phone or a dashcam", p:["Old Android phone: open the drowsiness test page in Chrome, allow the front camera, mount the phone facing the driver's face and keep it charging. Sound + vibration alarm, no extra hardware, no internet once the page has loaded.","Dashcam: choose one with a cabin (inward-facing) camera that can act as a USB webcam or stream video over Wi-Fi to a phone or small device. A plain dashcam that only records to a memory card can't read the eyes.","Limits: phone cameras have no infrared, so they are less reliable in the dark; the face must be clearly visible; phones can overheat on the dashboard."], cta:"Try it on your phone"}}}
 ];
 const FXT = {id:{tag:"// fitur cortexcam",h:"Lihat cara kerja setiap fitur.",p:"Pilih fitur di bawah. Simulasi menunjukkan apa yang dilihat sistem, lalu dijelaskan kegunaan dan cara kerjanya langkah demi langkah.",
   ok:"TERSEDIA",soon:"SEGERA HADIR",use:"Kegunaan",how:"Cara kerja",for:"Cocok untuk",sim:"simulasi",
@@ -1269,7 +1273,7 @@ function fxRender(){
   $("#fxSim").innerHTML = SIM[f.k](x);
   $("#fxInfo").innerHTML = `<div><span class="st ${f.ok?"":"s"}">${f.ok?x.ok:x.soon}</span><h3>${esc(d.n)}</h3><h4>${esc(x.use)}</h4><p>${esc(d.use)}</p>
     <h4>${esc(x.for)}</h4><div class="for">${d.for.map(s=>`<span>${esc(s)}</span>`).join("")}</div>${d.warn?`<div class="warn">${esc(d.warn)}</div>`:""}</div>
-    <div><h4>${esc(x.how)}</h4><ol>${d.how.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`;
+    <div><h4>${esc(x.how)}</h4><ol>${d.how.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>${d.hemat?`<div class="hemat"><h4>💡 ${esc(d.hemat.h)}</h4><ul>${d.hemat.p.map(s=>`<li>${esc(s)}</li>`).join("")}</ul><a class="btn p" href="kantuk/" target="_blank" rel="noopener">📱 ${esc(d.hemat.cta)}</a></div>`:""}`;
   if(f.k === "kantuk") fxDriver(); else cancelAnimationFrame(fxRaf);
 }
 $("#fxTabs").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; fxCur = +b.dataset.i; fxRender(); });
