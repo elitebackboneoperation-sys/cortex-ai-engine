@@ -1,3 +1,0 @@
-Taruh foto proyek di folder ini (jpg, lebar ~1200px), lalu tambahkan entri di
-index.html bagian "const REFERENSI = [ ... ]" (contoh ada di sana).
-Jangan cantumkan nama/alamat klien tanpa izin klien.
