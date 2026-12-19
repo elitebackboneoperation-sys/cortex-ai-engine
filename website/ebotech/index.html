@@ -676,7 +676,7 @@ footer .log{font:12px var(--mono);color:#6f86a3}
 const WA_NUMBER = "6281338594464";            // 0813-3859-4464
 const EMAIL = "elitebackboneoperation@gmail.com";
 /* Server chat Paula EBO TECH di Mini PC (proses sendiri, terpisah dari Pet Sitter). */
-const PAULA_SERVER = "https://desktop-omba5hb.tail3e1495.ts.net:10000";
+const PAULA_SERVER = "https://desktop-omba5hb.tail3e1495.ts.net:8443/ebotech";
 
 /* REFERENSI KLIEN: tambahkan proyek di sini. Taruh foto di folder referensi/.
    Contoh:
@@ -1151,7 +1151,7 @@ $("#leadForm").addEventListener("submit", e => {
 
 $("#yr").textContent = new Date().getFullYear();
 function PAULA_API(p){
-  return (/\.ts\.net$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && location.port === "10000" ? p : PAULA_SERVER + p;
+  return (/\.ts\.net$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && false ? p : PAULA_SERVER + p;
 }
 </script>
 <script>
