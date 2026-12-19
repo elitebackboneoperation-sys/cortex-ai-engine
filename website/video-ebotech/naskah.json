@@ -1,0 +1,80 @@
+{
+ "voice": "id-ID-GadisNeural",
+ "rate": "-4%",
+ "gap": 0.3,
+ "tail": 2.2,
+ "segments": [
+  {
+   "scene": "hook",
+   "head": [
+    "Rekam 24 jam.",
+    "Siapa yang menonton?"
+   ],
+   "text": "Kamera CCTV Anda merekam dua puluh empat jam. Tapi, siapa yang menontonnya?"
+  },
+  {
+   "scene": "brand",
+   "head": [
+    "CCTV biasa",
+    "jadi CCTV pintar"
+   ],
+   "text": "Kenalkan EBO TECH dengan CortexCam. CCTV biasa, jadi CCTV pintar."
+  },
+  {
+   "scene": "lokal",
+   "head": [
+    "AI di lokasi Anda",
+    "Video tidak ke cloud"
+   ],
+   "text": "AI bekerja langsung di lokasi Anda. Video tidak dikirim ke cloud, privasi tetap aman."
+  },
+  {
+   "scene": "orang",
+   "head": [
+    "Orang atau hewan?",
+    "AI tahu bedanya"
+   ],
+   "text": "AI membedakan orang dan hewan, jadi notifikasi lebih tepat."
+  },
+  {
+   "scene": "oyyo",
+   "head": [
+    "Peringatan + cuplikan",
+    "langsung ke Telegram"
+   ],
+   "text": "Peringatan dan cuplikan video langsung masuk ke Telegram, lewat asisten Oyyo."
+  },
+  {
+   "scene": "sehat",
+   "head": [
+    "Kamera mati?",
+    "Anda tahu lebih dulu"
+   ],
+   "text": "Kamera mati atau internet putus? Anda diberi tahu lebih dulu."
+  },
+  {
+   "scene": "nvr",
+   "head": [
+    "Pakai NVR",
+    "yang sudah ada"
+   ],
+   "text": "Umumnya bisa memakai NVR dan kamera yang sudah ada. Tidak perlu ganti semua."
+  },
+  {
+   "scene": "tim",
+   "head": [
+    "CCTV · Wi-Fi · Internet",
+    "satu tim"
+   ],
+   "text": "CCTV, Wi-Fi, dan internet, satu tim. Dari rancangan sampai perawatan."
+  },
+  {
+   "scene": "akhir",
+   "head": [
+    "EBO TECH",
+    "Lebih dari sekadar merekam"
+   ],
+   "text": "EBO TECH, Bali. Lebih dari sekadar merekam. Hubungi kami lewat WhatsApp."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+Video perkenalan EBO TECH 45 detik (Instagram Reels 1080x1920, 30 fps)
+
+File:
+- naskah.json  : naskah narasi per adegan (ubah kalimat di sini bila perlu)
+- tts.py       : buat suara narator (edge-tts, id-ID-GadisNeural) + timeline.json (waktu tiap kata)
+- anim.html    : animasi; teks bawah mengikuti suara kata per kata
+- render.js    : gabungkan animasi + suara -> EBO_TECH_Reel_45s.mp4
+
+Cara buat ulang (Windows):
+  python -m venv .venv && .venv\Scripts\pip install edge-tts imageio-ffmpeg
+  set FFMPEG=<path ffmpeg dari imageio_ffmpeg.get_ffmpeg_exe()>
+  .venv\Scripts\python tts.py
+  npm i playwright && npx playwright install chromium
+  node render.js
+
+Musik latar sengaja tidak dimasukkan (hak cipta). Saat posting, tambahkan musik dari pustaka Instagram dengan volume kecil.
