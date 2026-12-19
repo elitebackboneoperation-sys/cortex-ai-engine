@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EBO TECH · CCTV, Jaringan & CortexCam AI · Bali</title>
+<meta name="description" content="EBO TECH (Elite Backbone Operations), Bali: pemasangan CCTV, desain jaringan & access point (Ruijie), bantuan konektivitas internet, dan CortexCam: upgrade CCTV biasa menjadi CCTV pintar dengan AI lokal dan asisten Telegram.">
+<meta property="og:title" content="EBO TECH · The backbone behind your property">
+<meta property="og:description" content="CCTV, jaringan, internet, dan CortexCam AI lokal untuk villa, hotel, rumah, dan kantor di Bali.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07111f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111f'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%233fd0ff'/%3E%3Cpath d='M32 8v12M32 44v12M8 32h12M44 32h12' stroke='%23ffb547' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07111f; --bg2:#0b1a2e; --card:#0e2038; --line:rgba(120,190,255,.14);
+  --ink:#e9f2ff; --muted:#9db2cc; --cyan:#3fd0ff; --amber:#ffb547; --green:#3dffa8; --red:#ff5a6a;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace; --sans:"Space Grotesk",system-ui,Segoe UI,Roboto,sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 85%)}
+a{color:var(--cyan)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);
+  border:1px solid rgba(255,181,71,.35);padding:7px 11px;border-radius:999px;background:rgba(255,181,71,.06)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1,h2,h3{line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.6vw,66px);font-weight:700}
+h2{font-size:clamp(28px,3.8vw,44px)}
+h3{font-size:20px}
+.grad{background:linear-gradient(90deg,var(--cyan),#8be9ff 40%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:96px 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head p{color:var(--muted);font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font:600 15px var(--sans);
+  padding:14px 22px;border-radius:12px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--cyan);color:#04121f;box-shadow:0 10px 30px -10px var(--cyan)}
+.btn.a{background:var(--amber);color:#1d1200;box-shadow:0 10px 30px -10px var(--amber)}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.g:hover{border-color:var(--cyan)}
+.card{background:linear-gradient(180deg,rgba(20,44,76,.75),rgba(10,24,44,.75));border:1px solid var(--line);border-radius:var(--r);padding:26px;backdrop-filter:blur(6px)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+.soon{display:inline-block;font:600 11px var(--mono);color:#1d1200;background:var(--amber);padding:3px 8px;border-radius:6px;letter-spacing:.06em;vertical-align:middle}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:40;background:rgba(7,17,31,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px var(--sans);color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.logo svg{width:30px;height:30px}
+.logo small{display:block;font:500 10px var(--mono);color:var(--muted);letter-spacing:.14em}
+.navlinks{display:flex;gap:4px;margin-left:auto}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+.navlinks a:hover{color:var(--ink);background:rgba(63,208,255,.08)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 12px var(--mono);padding:8px 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--cyan);color:#04121f}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer}
+@media(max-width:980px){
+  .navlinks{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:#081627;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .navlinks.open{display:flex}
+  .burger{display:block;margin-left:auto}
+  nav .navwa{display:none}
+}
+
+/* HERO */
+.hero{padding:70px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:560px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+.ticker{font:13px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(4,12,24,.6);min-height:66px}
+.ticker b{color:var(--green);font-weight:600}
+.topo{position:relative}
+.topo svg{width:100%;height:auto;filter:drop-shadow(0 0 30px rgba(63,208,255,.15))}
+.topo .lnk{stroke:rgba(63,208,255,.45);stroke-width:1.6;fill:none;stroke-dasharray:5 6;animation:flow 1.4s linear infinite}
+.topo .lnk.w{stroke:rgba(255,181,71,.5)}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.topo .node rect,.topo .node circle{fill:#0d2240;stroke:var(--cyan);stroke-width:1.4}
+.topo .node.brain rect{stroke:var(--amber);fill:#2a1d07}
+.topo .node text{fill:var(--ink);font:600 11px var(--mono);text-anchor:middle}
+.topo .node .sub{fill:var(--muted);font-weight:400;font-size:9px}
+.topo .node{cursor:pointer;transition:opacity .2s}
+.topo .node:hover rect,.topo .node:hover circle,.topo .node.on rect,.topo .node.on circle{stroke-width:2.6;filter:drop-shadow(0 0 8px var(--cyan))}
+.topo .pk{fill:var(--cyan)} .topo .pk.a{fill:var(--amber)} .topo .pk.g{fill:var(--green)}
+.topo-tip{margin-top:10px;font:13px var(--mono);color:var(--muted);min-height:42px}
+.topo-tip b{color:var(--cyan)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+/* SERVICES */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc .card{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.svc .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(63,208,255,.1);border:1px solid rgba(63,208,255,.3);margin-bottom:16px}
+.svc .ico svg{width:28px;height:28px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc .card.hl{border-color:rgba(255,181,71,.5)}
+.svc .card.hl .ico{background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.4)} .svc .card.hl .ico svg{stroke:var(--amber)}
+.svc ul{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:14.5px}
+.svc li{margin:4px 0}
+.svc .num{position:absolute;right:16px;top:12px;font:700 46px var(--mono);color:rgba(120,190,255,.07)}
+@media(max-width:1020px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.svc{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;counter-reset:st}
+.flow div{position:relative;padding:18px 14px 0;border-top:2px dashed rgba(63,208,255,.35)}
+.flow div::before{counter-increment:st;content:"0" counter(st);position:absolute;top:-15px;left:12px;background:var(--bg);color:var(--amber);font:700 13px var(--mono);padding:4px 8px;border:1px solid rgba(255,181,71,.45);border-radius:8px}
+.flow b{display:block;margin-top:6px}
+.flow span{color:var(--muted);font-size:14px}
+@media(max-width:800px){.flow{grid-template-columns:1fr 1fr;row-gap:30px}}
+
+/* SMART-O-METER */
+.som{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.screen{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#050b14;aspect-ratio:16/10}
+.screen svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.screen .osd{position:absolute;font:600 12px var(--mono);color:#fff;text-shadow:0 1px 3px #000}
+.screen .rec{top:10px;left:12px}.screen .rec i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px;animation:blink 1s infinite}
+.screen .ts{top:10px;right:12px}
+.screen .camname{bottom:10px;left:12px;color:#cfe}
+.screen .ill{bottom:10px;right:12px;color:#ffd27a;font-weight:400;font-size:11px}
+.screen .noise{position:absolute;inset:0;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .4s steps(2) infinite}
+@keyframes grain{50%{transform:translate(-6px,4px)}}
+.layer{position:absolute;opacity:0;transition:opacity .45s, transform .45s;pointer-events:none}
+.layer.on{opacity:1}
+.ly-phone{right:14px;top:40px;width:118px;border-radius:14px;border:2px solid #9cf;background:rgba(10,20,40,.85);padding:8px;font:11px var(--mono);color:#cde}
+.ly-motion{left:16%;top:30%;border:2px dashed #ffde59;color:#ffde59;font:700 11px var(--mono);padding:26px 34px}
+.ly-motion.on,.ly-motion2.on{animation:mblink .8s infinite}
+@keyframes mblink{50%{border-color:transparent;color:transparent}}
+.ly-motion2{left:62%;top:22%;border:2px dashed #ffde59;color:#ffde59;font:700 11px var(--mono);padding:16px 22px}
+.ly-count{left:12px;top:40px;background:rgba(255,222,89,.95);color:#222;font:700 11px var(--mono);padding:5px 8px;border-radius:6px}
+.ly-person{left:41%;top:34%;width:15%;height:52%;border:2px solid var(--green);box-shadow:0 0 14px rgba(61,255,168,.5)}
+.ly-person span{position:absolute;top:-22px;left:-2px;background:var(--green);color:#03140b;font:700 10.5px var(--mono);padding:3px 6px;white-space:nowrap}
+.ly-toast{right:12px;top:40px;width:min(270px,48%);background:#fff;color:#111;border-radius:12px;padding:9px 11px;font:12.5px/1.4 var(--sans);box-shadow:0 12px 30px rgba(0,0,0,.5);transform:translateY(-10px)}
+.ly-toast.on{transform:none}
+.ly-toast b{display:flex;align-items:center;gap:6px;font-size:12px;color:#2a7bd6}
+.ly-toast b img{width:20px;height:20px;border-radius:50%;object-fit:cover}
+.ly-fire{left:72%;top:46%;font-size:34px;filter:drop-shadow(0 0 12px #ff6a00);animation:flick .5s infinite alternate}
+@keyframes flick{to{transform:scale(1.12) rotate(-4deg)}}
+.ly-water{left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(63,160,255,.55),rgba(20,80,180,.75));border-top:2px solid #8fd3ff}
+.ly-water span{position:absolute;right:12px;top:-26px;background:#1d6fe0;color:#fff;font:700 10.5px var(--mono);padding:3px 7px;border-radius:4px}
+.ly-soon{left:12px;top:40px;background:var(--amber);color:#1d1200;font:700 11px var(--mono);padding:5px 8px;border-radius:6px}
+.levels{display:flex;justify-content:space-between;margin:20px 2px 6px;font:600 11px var(--mono);color:var(--muted)}
+.levels span{cursor:pointer;text-align:center;flex:1}
+.levels span.on{color:var(--cyan)}
+input[type=range].lv{width:100%;accent-color:var(--cyan);height:28px;cursor:pointer}
+.lvinfo h3{font-size:26px}
+.lvinfo .lvtag{font:700 12px var(--mono);color:var(--amber);letter-spacing:.1em}
+.lvinfo ul{padding:0;list-style:none;margin:16px 0}
+.lvinfo li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line);color:var(--muted)}
+.lvinfo li::before{content:"›";position:absolute;left:8px;color:var(--cyan);font-weight:700}
+.lvinfo .need{font:13px var(--mono);color:var(--muted);background:rgba(4,12,24,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.meter{height:10px;border-radius:99px;background:rgba(120,190,255,.12);overflow:hidden;margin:6px 0 18px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--amber),var(--green));transition:width .5s}
+@media(max-width:900px){.som{grid-template-columns:1fr}}
+
+/* WHY */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vs .card h3{display:flex;align-items:center;gap:10px}
+.vsrow{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1px solid var(--line)}
+.vsrow>div{padding:14px 14px;font-size:15px}
+.vsrow>div:first-child{color:var(--ink);font-weight:600}
+.vsrow>div:nth-child(2){color:var(--muted)}
+.vsrow>div:nth-child(3){color:#d9fff0;background:rgba(61,255,168,.05)}
+.vshead>div{font:700 12px var(--mono)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)!important}
+.vstable{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:rgba(10,24,44,.7)}
+@media(max-width:700px){.vsrow{grid-template-columns:1fr}.vsrow>div:first-child{background:rgba(63,208,255,.06)}.vsrow>div:nth-child(2)::before{content:attr(data-l);display:block;font:700 10px var(--mono);color:var(--amber)}.vsrow>div:nth-child(3)::before{content:attr(data-l);display:block;font:700 10px var(--mono);color:var(--green)}.vshead{display:none!important}}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pillars .card b{color:var(--cyan);font:700 13px var(--mono);letter-spacing:.08em}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}}
+
+/* PRIVACY */
+.priv{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.priv svg{width:100%}
+@media(max-width:900px){.priv{grid-template-columns:1fr}}
+
+/* PHONE DEMO */
+.demo{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
+.phone{width:310px;max-width:100%;margin:0 auto;border-radius:38px;border:10px solid #111c2c;background:#0e1621;box-shadow:0 30px 80px -20px rgba(63,208,255,.35);overflow:hidden}
+.phone .bar{display:flex;align-items:center;gap:10px;background:#17212b;padding:12px 14px;color:#fff}
+.phone .bar img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#2b5278}
+.phone .bar small{display:block;color:#7f91a4;font-size:11px}
+.phone .msgs{height:420px;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;
+  background:#0e1621 radial-gradient(circle at 20% 20%,rgba(63,208,255,.06),transparent 50%)}
+.tm{max-width:84%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.4;color:#fff;animation:pop .35s ease-out}
+.tm.b{background:#182533;align-self:flex-start;border-bottom-left-radius:4px}
+.tm.u{background:#2b5278;align-self:flex-end;border-bottom-right-radius:4px}
+.tm .snap{height:84px;border-radius:8px;margin:6px 0;background:linear-gradient(135deg,#1b2a3c,#0c1520);position:relative;overflow:hidden}
+.tm .snap::after{content:"";position:absolute;left:42%;top:18%;width:16%;height:70%;border:2px solid var(--green)}
+.tm small{display:block;text-align:right;color:#7f91a4;font-size:10px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.demo .feat{display:grid;gap:14px}
+.demo .feat>div{display:flex;gap:14px;align-items:flex-start}
+.demo .feat em{flex:none;font-style:normal;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(63,208,255,.1);border:1px solid rgba(63,208,255,.3)}
+.demo .feat p{margin:2px 0 0;color:var(--muted);font-size:15px}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+
+/* BUILDER */
+.bld{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px}
+.bld label{display:block;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.bld select,.bld input[type=number],.f input,.f select,.f textarea{width:100%;background:#071426;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font:15px var(--sans)}
+.bld select:focus,.bld input:focus,.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:#071426;border:1px solid var(--line);color:var(--muted);padding:9px 12px;border-radius:10px;cursor:pointer;font:500 14px var(--sans)}
+.seg button[aria-pressed=true]{border-color:var(--cyan);color:var(--ink);background:rgba(63,208,255,.12)}
+.bp{background:#0a2a52;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:20px 20px;border-radius:16px;border:1px solid rgba(140,200,255,.35);padding:14px;position:relative}
+.bp svg{width:100%;height:auto}
+.bp .stamp{position:absolute;right:14px;top:12px;font:600 10px var(--mono);color:#bfe0ff;border:1px solid #bfe0ff;padding:6px 8px;line-height:1.4;text-align:right;background:rgba(10,42,82,.85)}
+.bom{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.bom div{background:rgba(4,12,24,.6);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.bom b{display:block;font:700 26px var(--mono);color:var(--cyan)}
+.bom span{font-size:12.5px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.bld{grid-template-columns:1fr}.bom{grid-template-columns:1fr 1fr}}
+
+/* FOUNDER */
+.fd{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px;align-items:start}
+.fd .ph{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.fd .ph img{width:100%;filter:grayscale(1) contrast(1.05)}
+.fd .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,17,31,.95)),repeating-linear-gradient(0deg,rgba(63,208,255,.06) 0 2px,transparent 2px 4px);mix-blend-mode:normal}
+.fd .ph .id{position:absolute;left:18px;right:18px;bottom:16px;z-index:2}
+.fd .ph .id b{font-size:24px;display:block}
+.fd .ph .id span{font:600 12px var(--mono);color:var(--amber);letter-spacing:.1em}
+.fd .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fd .badges span{font:500 12.5px var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted)}
+.term{background:#030a14;border:1px solid var(--line);border-radius:16px;overflow:hidden;font:13.5px/1.55 var(--mono)}
+.term .tb{display:flex;gap:6px;padding:10px 12px;background:#0b1626;border-bottom:1px solid var(--line);align-items:center}
+.term .tb i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
+.term .tb span{margin-left:8px;color:var(--muted);font-size:12px}
+.term .out{padding:14px 16px;height:230px;overflow:auto;color:#cfe3ff;white-space:pre-wrap}
+.term .out .c{color:var(--green)} .term .out .y{color:var(--amber)} .term .out .m{color:var(--muted)}
+.term form{display:flex;gap:8px;border-top:1px solid var(--line);padding:10px 14px;align-items:center}
+.term form span{color:var(--green)}
+.term input{flex:1;background:none;border:0;color:#fff;font:inherit;outline:none}
+.term .hints{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.term .hints button{background:#0b1626;border:1px solid var(--line);color:var(--muted);font:12px var(--mono);border-radius:6px;padding:4px 8px;cursor:pointer}
+.tl{margin-top:26px;position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--amber),var(--cyan),transparent)}
+.tl .it{position:relative;margin-bottom:20px}
+.tl .it::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.tl .it.now::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 12px var(--amber)}
+.tl .yr{font:600 12px var(--mono);color:var(--amber)}
+.tl b{display:block}
+.tl p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.award{display:flex;gap:14px;align-items:center;border:1px solid rgba(255,181,71,.45);background:rgba(255,181,71,.07);border-radius:14px;padding:14px 16px;margin-top:6px}
+.award em{font-style:normal;font-size:28px}
+.award b{color:var(--amber)}
+@media(max-width:900px){.fd{grid-template-columns:1fr}.fd .ph{max-width:420px}}
+
+/* REFERENCES */
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ref{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.ref .img{aspect-ratio:4/3;background:#06101d;position:relative;overflow:hidden}
+.ref .img img{width:100%;height:100%;object-fit:cover}
+.ref .body{padding:16px 18px}
+.ref .body span{font:600 11px var(--mono);color:var(--amber);letter-spacing:.08em;text-transform:uppercase}
+.ref .body p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.ref.slot .img{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#081628 0 12px,#0a1a30 12px 24px)}
+.ref.slot .img div{text-align:center;font:600 12px var(--mono);color:var(--muted)}
+.ref.slot .img svg{width:44px;height:44px;stroke:var(--cyan);fill:none;stroke-width:1.5;margin:0 auto 8px;opacity:.7}
+@media(max-width:900px){.refs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.refs{grid-template-columns:1fr}}
+.brands{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+.brands span{font:700 15px var(--sans);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:rgba(4,12,24,.5)}
+.brands small{color:var(--muted);font:12px var(--mono);margin-right:6px}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(10,24,44,.6)}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--cyan);font:700 20px var(--mono);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin:10px 0 0}
+@media(max-width:800px){.faq{grid-template-columns:1fr}}
+
+/* CONTACT */
+.ct{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px}
+.ct .ways a{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:rgba(10,24,44,.6);transition:border-color .15s}
+.ct .ways a:hover{border-color:var(--cyan)}
+.ct .ways em{font-style:normal;font-size:24px}
+.ct .ways small{display:block;color:var(--muted);font:13px var(--mono)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f .full{grid-column:1/-1}
+.f label{font:600 12px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+.f textarea{min-height:110px;resize:vertical}
+.okmsg{display:none;margin-top:12px;color:var(--green);font:14px var(--mono)}
+@media(max-width:800px){.ct,.f{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer .log{font:12px var(--mono);color:#6f86a3}
+
+/* CHAT */
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--amber);color:#1d1200;border:0;border-radius:999px;padding:8px 18px 8px 8px;font:700 15px var(--sans);cursor:pointer;box-shadow:0 12px 34px -8px rgba(255,181,71,.7)}
+.chat-fab img,.chat-fab .av{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #1d1200;background:#ffd08a;display:grid;place-items:center}
+.chat-fab::after{content:"";position:absolute;right:6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid var(--amber)}
+.chat{position:fixed;right:20px;bottom:86px;z-index:61;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 110px);display:none;flex-direction:column;background:#0a1729;border:1px solid rgba(255,181,71,.4);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.chat.open{display:flex}
+.chat-h{display:flex;gap:10px;align-items:center;padding:12px 14px;background:linear-gradient(90deg,#1d1404,#0a1729);border-bottom:1px solid var(--line)}
+.chat-h img,.chat-h .av{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#ffd08a;display:grid;place-items:center;color:#1d1200}
+.chat-h b{display:block}.chat-h small{color:var(--muted);font-size:12px}
+.chat-h button{margin-left:auto;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+.chat-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:#13263f;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--cyan);color:#04121f;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.typing{color:var(--muted);font-style:italic}
+.chat-act{display:flex;gap:8px;flex-wrap:wrap}
+.chat-act a{font-size:12.5px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--ink)}
+.chat-act a.w{border-color:#25d366}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.chat-chips button{background:none;border:1px solid rgba(63,208,255,.4);color:var(--cyan);border-radius:999px;padding:6px 10px;font:13px var(--sans);cursor:pointer}
+.chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat input{flex:1;background:#071426;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:14px var(--sans)}
+.chat form button{background:var(--amber);border:0;border-radius:10px;padding:0 14px;font:700 14px var(--sans);cursor:pointer}
+.chat form button:disabled{opacity:.6}
+.chat-foot{font-size:11px;color:var(--muted);padding:0 12px 10px;text-align:center}
+@media(max-width:600px){#chatFabLbl{display:none}.chat-fab{padding:6px}.chat{right:12px;bottom:76px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="EBO TECH">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0e2038" stroke="#3fd0ff" stroke-opacity=".4"/><circle cx="32" cy="32" r="9" fill="#3fd0ff"/><path d="M32 8v12M32 44v12M8 32h12M44 32h12" stroke="#ffb547" stroke-width="5" stroke-linecap="round"/></svg>
+      <span>EBO TECH<small>ELITE BACKBONE OPERATIONS</small></span>
+    </a>
+    <div class="navlinks" id="navlinks">
+      <a href="#layanan" data-i18n="nav1"></a>
+      <a href="#smart" data-i18n="nav2"></a>
+      <a href="#cortexcam" data-i18n="nav3"></a>
+      <a href="#blueprint" data-i18n="nav4"></a>
+      <a href="#founder" data-i18n="nav5"></a>
+      <a href="#referensi" data-i18n="nav6"></a>
+      <a href="#kontak" data-i18n="nav7"></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn a navwa" id="navWa" href="#" target="_blank" rel="noopener" style="padding:9px 14px;font-size:14px">WhatsApp</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="tag"><i></i><span data-i18n="hero_tag"></span></span>
+      <h1 style="margin-top:18px"><span data-i18n="hero_h1a"></span> <span class="grad" data-i18n="hero_h1b"></span></h1>
+      <p class="lead" data-i18n="hero_lead"></p>
+      <div class="ctas">
+        <a class="btn p" href="#blueprint" data-i18n="hero_cta1"></a>
+        <button class="btn g" type="button" id="heroAsk" data-i18n="hero_cta2"></button>
+      </div>
+      <div class="ticker" id="ticker" aria-live="polite"></div>
+    </div>
+    <div class="topo reveal" aria-label="Topologi interaktif">
+      <svg viewBox="0 0 600 440" role="img">
+        <defs>
+          <path id="p1" d="M80 60 L230 60"/>
+          <path id="p2" d="M230 60 L300 160"/>
+          <path id="p3" d="M300 160 L140 260"/>
+          <path id="p4" d="M300 160 L300 270"/>
+          <path id="p5" d="M300 160 L460 260"/>
+          <path id="p6" d="M300 270 L300 370"/>
+          <path id="p7" d="M300 370 L500 370"/>
+          <path id="p8" d="M500 370 L520 80"/>
+          <path id="p9" d="M140 260 L80 360"/>
+          <path id="p10" d="M460 260 L520 170"/>
+        </defs>
+        <g>
+          <use href="#p1" class="lnk"/><use href="#p2" class="lnk"/><use href="#p3" class="lnk"/><use href="#p4" class="lnk"/><use href="#p5" class="lnk"/>
+          <use href="#p6" class="lnk w"/><use href="#p7" class="lnk w"/><use href="#p8" class="lnk w"/><use href="#p9" class="lnk"/><use href="#p10" class="lnk"/>
+          <circle r="4" class="pk"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+          <circle r="4" class="pk"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+          <circle r="4" class="pk"><animateMotion dur="2.4s" begin=".3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p3"/></animateMotion></circle>
+          <circle r="4" class="pk"><animateMotion dur="2.6s" begin="1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p5"/></animateMotion></circle>
+          <circle r="4" class="pk"><animateMotion dur="2s" begin=".2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p9"/></animateMotion></circle>
+          <circle r="4" class="pk a"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+          <circle r="4" class="pk a"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+          <circle r="5" class="pk g"><animateMotion dur="2.4s" begin="1.1s" repeatCount="indefinite"><mpath href="#p8"/></animateMotion></circle>
+        </g>
+        <g class="node" data-n="isp" transform="translate(80 60)"><circle r="30"/><text y="-2">ISP</text><text y="12" class="sub">fiber</text></g>
+        <g class="node" data-n="router" transform="translate(230 60)"><rect x="-44" y="-22" width="88" height="44" rx="10"/><text y="-2">ROUTER</text><text y="12" class="sub">gateway</text></g>
+        <g class="node" data-n="switch" transform="translate(300 160)"><rect x="-52" y="-22" width="104" height="44" rx="10"/><text y="-2">PoE SWITCH</text><text y="12" class="sub">core</text></g>
+        <g class="node" data-n="ap" transform="translate(140 260)"><circle r="28"/><text y="-2">AP</text><text y="12" class="sub">Wi-Fi</text></g>
+        <g class="node" data-n="ap" transform="translate(460 260)"><circle r="28"/><text y="-2">AP</text><text y="12" class="sub">Wi-Fi</text></g>
+        <g class="node" data-n="cam" transform="translate(80 360)"><rect x="-36" y="-20" width="72" height="40" rx="10"/><text y="-2">CAM 01</text><text y="12" class="sub">IP / analog</text></g>
+        <g class="node" data-n="cam" transform="translate(520 170)"><rect x="-36" y="-20" width="72" height="40" rx="10"/><text y="-2">CAM 02</text><text y="12" class="sub">outdoor</text></g>
+        <g class="node" data-n="nvr" transform="translate(300 270)"><rect x="-44" y="-22" width="88" height="44" rx="10"/><text y="-2">NVR/DVR</text><text y="12" class="sub">rekam 24 jam</text></g>
+        <g class="node brain" data-n="brain" transform="translate(300 370)"><rect x="-62" y="-26" width="124" height="52" rx="12"/><text y="-4" style="fill:#ffb547">CORTEXCAM</text><text y="12" class="sub">AI lokal · edge</text></g>
+        <g class="node" data-n="oyyo" transform="translate(520 80)"><rect x="-40" y="-26" width="80" height="52" rx="12"/><text y="-4">OYYO</text><text y="12" class="sub">Telegram</text></g>
+        <text x="420" y="395" style="fill:#ffb547;font:600 10px 'JetBrains Mono'" id="localTag">● LOCAL ONLY</text>
+      </svg>
+      <div class="topo-tip" id="topoTip"></div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section id="layanan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="svc_tag"></span>
+      <h2 style="margin-top:14px" data-i18n="svc_h"></h2>
+      <p data-i18n="svc_p"></p>
+    </div>
+    <div class="svc">
+      <article class="card reveal"><span class="num">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h13l3 3v4H3z"/><path d="M19 10l2-1v6l-2-1"/><path d="M7 14v4h4"/></svg></div>
+        <h3 data-i18n="s1h"></h3><p data-i18n="s1p" style="color:var(--muted)"></p><ul data-i18n-list="s1l"></ul></article>
+      <article class="card reveal"><span class="num">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2"/><path d="M2 8.5a15 15 0 0 1 20 0"/></svg></div>
+        <h3 data-i18n="s2h"></h3><p data-i18n="s2p" style="color:var(--muted)"></p><ul data-i18n-list="s2l"></ul></article>
+      <article class="card reveal"><span class="num">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+        <h3 data-i18n="s3h"></h3><p data-i18n="s3p" style="color:var(--muted)"></p><ul data-i18n-list="s3l"></ul></article>
+      <article class="card hl reveal"><span class="num">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3>CortexCam AI</h3><p data-i18n="s4p" style="color:var(--muted)"></p><ul data-i18n-list="s4l"></ul></article>
+    </div>
+    <div class="flow reveal" data-i18n-flow="flow"></div>
+  </div>
+</section>
+
+<!-- SMART-O-METER -->
+<section id="smart" style="background:linear-gradient(180deg,transparent,rgba(11,26,46,.7),transparent)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="som_tag"></span>
+      <h2 style="margin-top:14px" data-i18n="som_h"></h2>
+      <p data-i18n="som_p"></p>
+    </div>
+    <div class="som reveal">
+      <div>
+        <div class="screen" id="screen">
+          <svg class="scene" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b2e"/><stop offset="1" stop-color="#1b2d3f"/></linearGradient></defs>
+            <rect width="640" height="400" fill="url(#sky)"/>
+            <rect y="280" width="640" height="120" fill="#22303a"/>
+            <path d="M0 300 L640 290" stroke="#3a4a55" stroke-width="2"/>
+            <rect x="70" y="120" width="190" height="160" fill="#2c3b48" stroke="#4a5d6c"/>
+            <path d="M55 125 L165 60 L275 125" fill="#34495a" stroke="#4a5d6c"/>
+            <rect x="140" y="200" width="46" height="80" fill="#1b2630"/>
+            <rect x="95" y="150" width="34" height="30" fill="#e8c46a" opacity=".55"/>
+            <rect x="205" y="150" width="34" height="30" fill="#e8c46a" opacity=".35"/>
+            <g stroke="#5a6b78" stroke-width="4"><path d="M300 290 V200 M330 290 V200 M360 290 V200 M390 290 V200 M420 290 V200 M450 290 V200 M300 215 H450 M300 270 H450"/></g>
+            <circle cx="560" cy="160" r="48" fill="#1f3a2a"/><circle cx="530" cy="190" r="36" fill="#244531"/><rect x="552" y="200" width="10" height="90" fill="#3a2c20"/>
+            <g id="personFig" fill="#0a0f14"><circle cx="318" cy="182" r="13"/><path d="M302 200 h32 l6 60 h-10 l-3 40 h-8 l-3-38 l-3 38 h-8 l-3-40 h-10 z"/></g>
+            <g fill="#0a0f14" opacity=".9"><ellipse cx="505" cy="292" rx="16" ry="7"/><circle cx="520" cy="284" r="6"/></g>
+          </svg>
+          <div class="noise" id="noise"></div>
+          <div class="osd rec"><i></i>REC</div>
+          <div class="osd ts mono" id="osdTime"></div>
+          <div class="osd camname">CAM 02 · GERBANG</div>
+          <div class="osd ill" data-i18n="ill"></div>
+          <div class="layer ly-phone" data-lv="1"><div style="color:#9cf;margin-bottom:4px">📱 Live view</div><div style="height:48px;border-radius:6px;background:linear-gradient(135deg,#223,#334)"></div><div style="margin-top:4px">4 cam · online</div></div>
+          <div class="layer ly-count" data-lv="2" data-i18n="ly_count"></div>
+          <div class="layer ly-motion" data-lv="2">MOTION</div>
+          <div class="layer ly-motion2" data-lv="2">MOTION</div>
+          <div class="layer ly-person" data-lv="3,4"><span data-i18n="ly_person"></span></div>
+          <div class="layer ly-toast" data-lv="3"><b><img src="oyyo.jpg" alt="" onerror="this.remove()">Oyyo · CortexCam</b><span data-i18n="ly_toast"></span></div>
+          <div class="layer ly-water" data-lv="4"><span data-i18n="ly_water"></span></div>
+          <div class="layer ly-fire" data-lv="4">🔥</div>
+          <div class="layer ly-soon" data-lv="4" data-i18n="ly_soon"></div>
+        </div>
+        <div class="levels" id="lvNames"></div>
+        <input class="lv" id="lv" type="range" min="0" max="4" value="0" step="1" aria-label="Level">
+      </div>
+      <div class="lvinfo card" id="lvInfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CORTEXCAM -->
+<section id="cortexcam">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="why_tag"></span>
+      <h2 style="margin-top:14px" data-i18n="why_h"></h2>
+      <p data-i18n="why_p"></p>
+    </div>
+    <div class="vstable reveal" id="vsTable"></div>
+    <div class="pillars" id="pillars"></div>
+
+    <div class="priv" style="margin-top:70px">
+      <div class="reveal">
+        <span class="tag" data-i18n="priv_tag"></span>
+        <h2 style="margin-top:14px" data-i18n="priv_h"></h2>
+        <p style="color:var(--muted);font-size:17px" data-i18n="priv_p"></p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 520 300" font-family="JetBrains Mono" font-size="11">
+          <rect x="10" y="20" width="300" height="260" rx="16" fill="rgba(61,255,168,.05)" stroke="#3dffa8" stroke-dasharray="6 6"/>
+          <text x="24" y="42" fill="#3dffa8" font-weight="600" data-i18n="pv_zone"></text>
+          <rect x="30" y="70" width="90" height="44" rx="10" fill="#0d2240" stroke="#3fd0ff"/><text x="75" y="96" fill="#e9f2ff" text-anchor="middle">CCTV</text>
+          <rect x="30" y="200" width="90" height="44" rx="10" fill="#0d2240" stroke="#3fd0ff"/><text x="75" y="220" fill="#e9f2ff" text-anchor="middle">NVR</text><text x="75" y="234" fill="#9db2cc" text-anchor="middle" font-size="9" data-i18n="pv_24"></text>
+          <rect x="170" y="125" width="120" height="60" rx="12" fill="#2a1d07" stroke="#ffb547"/><text x="230" y="150" fill="#ffb547" text-anchor="middle" font-weight="600">CORTEXCAM</text><text x="230" y="166" fill="#9db2cc" text-anchor="middle" font-size="9" data-i18n="pv_ai"></text>
+          <path d="M75 114 V200" stroke="#3fd0ff" stroke-width="1.6" stroke-dasharray="5 5" class="lnkp"/>
+          <path d="M120 222 L170 165" stroke="#3fd0ff" stroke-width="1.6" stroke-dasharray="5 5"/>
+          <path d="M290 155 L400 155" stroke="#ffb547" stroke-width="2"/>
+          <rect x="400" y="125" width="105" height="60" rx="12" fill="#0d2240" stroke="#3fd0ff"/><text x="452" y="150" fill="#e9f2ff" text-anchor="middle">Telegram</text><text x="452" y="166" fill="#9db2cc" text-anchor="middle" font-size="9" data-i18n="pv_you"></text>
+          <text x="345" y="145" fill="#ffb547" text-anchor="middle" font-size="9" data-i18n="pv_alert"></text>
+          <path d="M330 230 L460 230" stroke="#ff5a6a" stroke-width="2"/><path d="M330 220 L350 240 M350 220 L330 240" stroke="#ff5a6a" stroke-width="2"/>
+          <text x="395" y="222" fill="#ff5a6a" text-anchor="middle" font-size="9" data-i18n="pv_no"></text>
+          <text x="395" y="252" fill="#9db2cc" text-anchor="middle" font-size="9">cloud</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OYYO DEMO -->
+<section id="oyyo" style="background:linear-gradient(180deg,transparent,rgba(11,26,46,.7),transparent)">
+  <div class="wrap demo">
+    <div class="phone reveal" aria-label="Demo Telegram Oyyo">
+      <div class="bar"><img src="oyyo.jpg" alt="Oyyo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🐱',style:'font-size:26px'}))"><div><b>Agent Oyyo</b><small data-i18n="tg_status"></small></div></div>
+      <div class="msgs" id="tgMsgs"></div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="demo_tag"></span>
+      <h2 style="margin-top:14px" data-i18n="demo_h"></h2>
+      <p style="color:var(--muted);font-size:17px" data-i18n="demo_p"></p>
+      <div class="feat" id="demoFeat"></div>
+      <p class="note" data-i18n="demo_note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- BLUEPRINT BUILDER -->
+<section id="blueprint">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="bp_tag"></span>
+      <h2 style="margin-top:14px" data-i18n="bp_h"></h2>
+      <p data-i18n="bp_p"></p>
+    </div>
+    <div class="bld reveal">
+      <div class="card">
+        <label data-i18n="bp_type"></label>
+        <div class="seg" id="bType"></div>
+        <label for="bFloors" data-i18n="bp_floors"></label>
+        <input id="bFloors" type="number" min="1" max="6" value="1">
+        <label for="bRooms" data-i18n="bp_rooms"></label>
+        <input id="bRooms" type="number" min="1" max="80" value="4">
+        <label data-i18n="bp_out"></label>
+        <div class="seg" id="bOut"></div>
+        <label data-i18n="bp_extra"></label>
+        <div class="seg" id="bExtra"></div>
+      </div>
+      <div>
+        <div class="bp"><svg id="bpSvg" viewBox="0 0 640 360"></svg><div class="stamp" id="bpStamp"></div></div>
+        <div class="bom" id="bom"></div>
+        <p class="note" data-i18n="bp_note"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <a class="btn a" id="bpWa" href="#" target="_blank" rel="noopener" data-i18n="bp_send"></a>
+          <button class="btn g" type="button" id="bpAsk" data-i18n="bp_ask"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder" style="background:linear-gradient(180deg,transparent,rgba(11,26,46,.7),transparent)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="fd_tag"></span>
+      <h2 style="margin-top:14px" data-i18n="fd_h"></h2>
+      <p data-i18n="fd_p"></p>
+    </div>
+    <div class="fd">
+      <div class="reveal">
+        <div class="ph"><img src="founder.jpg" alt="Libriyan Kelvin" width="520" height="896">
+          <div class="id"><b>Libriyan Kelvin</b><span data-i18n="fd_role"></span></div></div>
+        <div class="badges" id="fdBadges"></div>
+      </div>
+      <div class="reveal">
+        <div class="term">
+          <div class="tb"><i></i><i></i><i></i><span>ebo@backbone:~</span></div>
+          <div class="out" id="termOut" aria-live="polite"></div>
+          <div class="hints" id="termHints"></div>
+          <form id="termForm"><span>$</span><input id="termIn" autocomplete="off" spellcheck="false" aria-label="terminal"></form>
+        </div>
+        <div class="tl" id="timeline"></div>
+        <div class="award"><em>🏆</em><div><b>The Best Account Manager</b><br><span style="color:var(--muted);font-size:14.5px" data-i18n="award"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="referensi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="ref_tag"></span>
+      <h2 style="margin-top:14px" data-i18n="ref_h"></h2>
+      <p data-i18n="ref_p"></p>
+    </div>
+    <div class="refs reveal" id="refs"></div>
+    <div class="brands reveal"><small data-i18n="brands"></small><span>HIKVISION</span><span>DAHUA</span><span>EZVIZ</span><span>RUIJIE · REYEE</span><span>BELDEN</span></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="tag">FAQ</span><h2 style="margin-top:14px" data-i18n="faq_h"></h2></div>
+    <div class="faq reveal" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontak">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="ct_tag"></span>
+      <h2 style="margin-top:14px" data-i18n="ct_h"></h2>
+      <p data-i18n="ct_p"></p>
+    </div>
+    <div class="ct">
+      <div class="ways reveal">
+        <a id="ctWa" href="#" target="_blank" rel="noopener"><em>💬</em><div><b>WhatsApp</b><small>0813-3859-4464</small></div></a>
+        <a id="ctMail" href="#"><em>✉️</em><div><b>Email</b><small id="ctMailTxt"></small></div></a>
+        <a href="#" id="ctOsso"><em>🤖</em><div><b data-i18n="ct_osso"></b><small data-i18n="ct_osso2"></small></div></a>
+        <p class="note" data-i18n="ct_area"></p>
+      </div>
+      <form class="card f reveal" id="leadForm">
+        <div><label for="lfName" data-i18n="lf_name"></label><input id="lfName" required maxlength="80" autocomplete="name"></div>
+        <div><label for="lfWa" data-i18n="lf_wa"></label><input id="lfWa" required maxlength="30" inputmode="tel" autocomplete="tel"></div>
+        <div><label for="lfSvc" data-i18n="lf_svc"></label><select id="lfSvc"></select></div>
+        <div><label for="lfLoc" data-i18n="lf_loc"></label><input id="lfLoc" maxlength="80"></div>
+        <div class="full"><label for="lfMsg" data-i18n="lf_msg"></label><textarea id="lfMsg" maxlength="1000"></textarea></div>
+        <div class="full"><button class="btn p" type="submit" data-i18n="lf_send"></button><div class="okmsg" id="lfOk" data-i18n="lf_ok"></div></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>EBO TECH</b> · Elite Backbone Operations · Bali<br><span data-i18n="ft"></span></div>
+    <div class="log mono" id="ftLog"></div>
+    <div>© <span id="yr"></span> EBO TECH</div>
+  </div>
+</footer>
+
+<!-- OSSO CHAT -->
+<button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chat">
+  <img src="osso.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'🐈'}))"><span id="chatFabLbl"></span>
+</button>
+<div class="chat" id="chat" role="dialog" aria-label="Osso">
+  <div class="chat-h">
+    <img src="osso.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'🐈'}))">
+    <div><b id="chatTitle"></b><small id="chatSub"></small></div>
+    <button id="chatClose" aria-label="Tutup">×</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form id="chatForm"><input id="chatInput" maxlength="600" autocomplete="off"><button id="chatSend" type="submit"></button></form>
+  <div class="chat-foot" id="chatFoot"></div>
+</div>
+
+<script>
+/* ===================== DATA YANG MUDAH DIUBAH / EASY-TO-EDIT DATA ===================== */
+const WA_NUMBER = "6281338594464";            // 0813-3859-4464
+const EMAIL = "elitebackboneoperation@gmail.com";
+/* Server Osso di Mini PC (Tailscale Funnel, sama dengan Gina Pet Sitter). */
+const OSSO_SERVER = "https://desktop-omba5hb.tail3e1495.ts.net:8443";
+
+/* REFERENSI KLIEN: tambahkan proyek di sini. Taruh foto di folder referensi/.
+   Contoh:
+   { foto:"referensi/villa-canggu-1.jpg", jenis:{id:"Villa · Canggu",en:"Villa · Canggu"},
+     judul:{id:"8 CCTV + CortexCam",en:"8 CCTV + CortexCam"},
+     ket:{id:"Jaringan mesh 3 AP Ruijie, NVR 1 TB, notifikasi Telegram.",en:"3 Ruijie mesh APs, 1 TB NVR, Telegram alerts."} },
+   Jangan cantumkan nama/alamat klien tanpa izin klien. */
+const REFERENSI = [];
+
+/* ===================== I18N ===================== */
+const T = {
+id:{
+ nav1:"Layanan",nav2:"Smart-o-Meter",nav3:"CortexCam",nav4:"Blueprint",nav5:"Founder",nav6:"Proyek",nav7:"Kontak",
+ hero_tag:"Bali · CCTV · Jaringan · AI lokal",
+ hero_h1a:"Kami membangun",hero_h1b:"tulang punggung digital properti Anda.",
+ hero_lead:"Satu tim untuk CCTV, Wi-Fi & access point, koneksi internet, sampai CortexCam: AI yang mengubah CCTV biasa menjadi penjaga yang bisa melapor lewat Telegram. Untuk villa, hotel, rumah, kos, dan kantor di Bali.",
+ hero_cta1:"Rancang blueprint saya →",hero_cta2:"Tanya Osso (AI)",
+ svc_tag:"// layanan",svc_h:"Dari kabel pertama sampai notifikasi pertama.",
+ svc_p:"Kamera canggih tidak berguna di atas jaringan yang rapuh. Karena itu kami mengerjakan semuanya sebagai satu sistem, dengan satu penanggung jawab.",
+ s1h:"Pemasangan CCTV",s1p:"Survei titik rawan, pemilihan kamera, instalasi rapi, dan akses dari HP.",
+ s1l:["Kamera IP & analog, indoor/outdoor","NVR/DVR dengan rekam 24 jam","Penataan kabel & titik pandang","Akses live view di HP"],
+ s2h:"Jaringan & Access Point",s2p:"Blueprint topologi sebelum satu kabel pun ditarik, lalu Wi-Fi yang menjangkau seluruh area.",
+ s2l:["Blueprint topologi & denah AP","Access point Ruijie / Reyee & mesh","Switch PoE, rak, VLAN tamu","Penataan ulang jaringan yang berantakan"],
+ s3h:"Konektivitas Internet",s3p:"Kami bantu memilih dan mengoordinasikan penyedia internet yang tersedia di lokasi Anda, lalu menyambungkannya dengan benar.",
+ s3l:["Cek ketersediaan provider di lokasi","Koordinasi pemasangan dengan ISP","Router, failover, & pembagian bandwidth","Pengalaman langsung di dunia ISP"],
+ s4p:"Upgrade CCTV yang sudah ada menjadi pintar: deteksi orang, notifikasi Telegram, dan asisten Oyyo.",
+ s4l:["Bekerja dengan NVR/DVR yang ada*","AI berjalan lokal di lokasi","Notifikasi & laporan via Telegram","Deteksi api & banjir: segera hadir"],
+ flow:[["Survei","Cek lokasi, kebutuhan, dan risiko."],["Blueprint","Topologi, titik kamera, dan AP di atas kertas."],["Instalasi","Kabel rapi, perangkat terpasang."],["Uji & serah terima","Tes bersama Anda, akses diserahkan."],["Pantau","Kesehatan perangkat dipantau, CortexCam aktif."]],
+ som_tag:"// smart-o-meter",som_h:"Geser: dari CCTV biasa ke CCTV pintar.",
+ som_p:"Banyak CCTV hanya merekam, lalu baru ditonton setelah kejadian. Geser tuasnya dan lihat apa yang berubah di setiap tingkat.",
+ ill:"ilustrasi",ly_count:"⚠ 37 notifikasi hari ini",ly_person:"ORANG · zona gerbang",ly_toast:"Orang terdeteksi di Gerbang. Cuplikan terlampir.",ly_water:"LEVEL AIR ▲ siaga 2",ly_soon:"SEGERA HADIR",
+ lv:[
+  {n:"L0 · Rekam",t:"CCTV biasa: merekam saja",s:12,d:["Merekam 24 jam ke DVR/NVR","Dicek manual setelah ada kejadian","Tidak ada yang memberi tahu Anda saat itu juga"],need:"Titik awal sebagian besar properti."},
+  {n:"L1 · Lihat",t:"Bisa dilihat dari HP",s:30,d:["Live view dari aplikasi","Masih harus Anda yang menonton","Tetap pasif"],need:"Butuh internet stabil & port/aplikasi yang benar."},
+  {n:"L2 · Gerak",t:"Deteksi gerakan bawaan",s:45,d:["Notifikasi setiap ada gerakan","Daun, bayangan, kucing ikut memicu","Notifikasi terlalu banyak, akhirnya diabaikan"],need:"Fitur bawaan kamera/NVR biasa."},
+  {n:"L3 · CortexCam",t:"CCTV pintar dengan CortexCam",s:82,d:["Fokus pada orang, bukan setiap gerakan","Notifikasi + cuplikan ke Telegram Anda","Tanya Oyyo kapan saja: status kamera, kejadian","Video 24 jam tetap di lokasi"],need:"Perangkat CortexCam di lokasi + NVR/DVR yang mendukung stream (dicek saat survei)."},
+  {n:"L4 · Waspada",t:"Api & kenaikan air",s:100,d:["Kandidat api / asap dari kamera","Pantau kenaikan air di zona bertingkat (jalan → halaman → kritis)","Peringatan dini untuk villa & rumah di area rawan banjir"],need:"SEGERA HADIR: modul sedang dalam tahap uji, belum dijual."}
+ ],
+ why_tag:"// mengapa cortexcam",why_h:"Bukan kamera baru. Otak baru untuk kamera Anda.",
+ why_p:"CortexCam lahir dari kebutuhan nyata di lapangan: pemilik villa dan rumah di Bali yang sudah punya CCTV, tetapi tidak pernah tahu ada kejadian sampai semuanya terlambat.",
+ vsh:["","CCTV biasa (umumnya)","CortexCam"],
+ vs:[
+  ["Saat ada orang masuk","Terekam, dilihat belakangan","Notifikasi ke Telegram saat itu juga"],
+  ["Notifikasi","Setiap gerakan, banyak alarm palsu","Fokus pada orang, alarm lebih bersih"],
+  ["Kamera lama","Sering disarankan ganti semua","Dirancang memakai CCTV/NVR yang sudah ada*"],
+  ["Video 24 jam","Kadang diunggah ke cloud pihak ketiga","Tetap di lokasi Anda, diproses lokal"],
+  ["Bertanya ke sistem","Buka aplikasi, cari sendiri","Chat dengan Oyyo di Telegram"],
+  ["Jika kamera mati","Baru ketahuan saat dibutuhkan","Kesehatan perangkat dipantau"],
+  ["Yang memasang","Vendor kamera saja","Tim jaringan + CCTV + AI dalam satu tanggung jawab"]
+ ],
+ vsnote:"* Kompatibilitas NVR/DVR dicek saat survei.",
+ pillars:[["01 · EDGE","Satu otak per lokasi","Setiap lokasi klien punya perangkat CortexCam sendiri. Analisis terjadi di sana, bukan di server orang lain."],["02 · OYYO","Asisten, bukan sekadar alarm","Oyyo menjawab di Telegram: kirim notifikasi, laporan, dan menjawab pertanyaan tentang kamera Anda."],["03 · BACKBONE","Dibangun orang jaringan","CCTV pintar hanya sebaik jaringannya. Kami merancang jaringan dan kamera sebagai satu sistem."]],
+ priv_tag:"// privasi",priv_h:"Video Anda tidak pergi ke mana-mana.",
+ priv_p:"Stream CCTV 24 jam diproses di perangkat lokal di lokasi Anda. Rekaman tetap di NVR Anda. Yang keluar hanya notifikasi kejadian dan cuplikan pendek ke Telegram Anda sendiri.",
+ pv_zone:"LOKASI ANDA (lokal)",pv_24:"rekam 24 jam",pv_ai:"AI lokal",pv_you:"Anda",pv_alert:"notifikasi",pv_no:"stream 24 jam",
+ tg_status:"bot · CortexCam",demo_tag:"// agent oyyo",demo_h:"Kenalkan Oyyo, penjaga yang bisa diajak chat.",
+ demo_p:"Oyyo adalah asisten CortexCam di Telegram. Ia mengirim notifikasi, menyusun laporan, dan menjawab pertanyaan Anda tentang kamera dalam bahasa sehari-hari.",
+ feat:[["🔔","Notifikasi yang berarti","Ada orang di zona penting? Anda diberi tahu, lengkap dengan cuplikan."],["💬","Tanya langsung","\"Kamera mana yang offline?\" Cukup tanya di chat."],["📋","Laporan rutin","Ringkasan kondisi sistem tanpa perlu membuka aplikasi CCTV."],["🔐","Akses terkendali","Pemilik dan klien punya hak dan batas masing-masing."]],
+ demo_note:"Percakapan di samping adalah ilustrasi.",
+ tg:[["u","Oyyo, semua kamera aman?"],["b","Semua 6 kamera online ✅ NVR merekam normal. Tidak ada kejadian penting sejak pukul 18.00."],["b","🚨 Orang terdeteksi di zona Gerbang, 02:14.",1],["u","Kirim cuplikannya"],["b","Ini cuplikan 10 detik dari CAM 02. Rekaman lengkap tetap aman di NVR lokasi."]],
+ bp_tag:"// blueprint builder",bp_h:"Rancang topologi Anda dalam 30 detik.",
+ bp_p:"Pilih jenis properti dan ukurannya. Kami gambarkan perkiraan awal jaringan dan CCTV, lalu kirimkan ke kami untuk didiskusikan.",
+ bp_type:"Jenis properti",bp_floors:"Jumlah lantai",bp_rooms:"Jumlah kamar / ruangan",bp_out:"Area luar (taman, kolam, parkir)",bp_extra:"Tambahan",
+ types:{rumah:"Rumah",villa:"Villa",kos:"Kos / Guesthouse",hotel:"Hotel / Resort",kantor:"Kantor / Toko"},
+ outs:{kecil:"Kecil",sedang:"Sedang",luas:"Luas"},
+ extras:{cortex:"CortexCam AI",inet:"Bantu internet",vlan:"Wi-Fi tamu terpisah"},
+ bom:["Access point","Kamera","Port PoE","Perangkat CortexCam"],
+ bp_note:"Ini perkiraan awal untuk bahan diskusi, bukan penawaran harga. Desain final ditentukan setelah survei lokasi.",
+ bp_send:"Kirim blueprint ini via WhatsApp",bp_ask:"Diskusikan dengan Osso",
+ bp_wa:"Halo EBO TECH, saya mau konsultasi. Perkiraan dari Blueprint Builder di website:",
+ fd_tag:"// founder",fd_h:"Di balik backbone: orang yang mengerti klien dan jaringan.",
+ fd_p:"EBO TECH didirikan oleh seseorang yang bertahun-tahun berada di sisi klien proyek ISP dan system integrator, lalu memutuskan membangun solusinya sendiri.",
+ fd_role:"FOUNDER · EBO TECH",
+ badges:["Account Management","Proyek ISP","System Integrator","E-procurement","Villa · Hotel · Kantor","Bahasa Inggris","Psikologi"],
+ tl:[
+  ["Kini","Founder, EBO TECH","Membangun layanan CCTV, jaringan, dan CortexCam AI untuk properti di Bali.",1],
+  ["Agu 2023 – Jul 2024","Account Manager · PT Gloustech Info","System integrator yang menyatukan berbagai sistem teknologi dan software untuk perusahaan milik negara, termasuk dukungan berkelanjutan."],
+  ["Jan – Agu 2023","Account Manager · PT iLogo Infralogy","Mengelola proyek IT sebagai system integrator untuk proyek komersial dan enterprise, termasuk administrasi e-procurement."],
+  ["Jul 2019 – Des 2021","Account Manager · Nusanet (ISP), Bali","Menangani klien korporat dan kebutuhan proyek: villa, hotel, kantor, dan instansi pemerintah."],
+  ["Jan 2018 – Jul 2019","Reservasi tamu · Hotel Puri Ganesh, Bali","Melayani tamu lokal dan mancanegara: pemahaman langsung tentang kebutuhan bisnis hospitality."],
+  ["Feb 2015 – Feb 2016","Staff Trainer · Asuransi Sinarmas, Jakarta","Melatih karyawan baru, menyiapkan materi dan koordinasi di lapangan."],
+  ["2007 – 2013","S1 Psikologi · Universitas Kristen Satya Wacana","Dasar memahami manusia: kebutuhan klien selalu lebih dari sekadar spesifikasi perangkat."]
+ ],
+ award:"PT Media Antar Nusa (Nusanet Solution Provider) · 2020–2021",
+ ref_tag:"// proyek",ref_h:"Hasil kerja di lapangan.",
+ ref_p:"Dokumentasi pemasangan dan pengerjaan sedang kami kurasi. Foto proyek akan tampil di sini, tentu dengan izin pemilik properti.",
+ ref_slot:"Dokumentasi segera tayang",ref_slot2:["CCTV · Residence","Jaringan · Villa","CortexCam · Properti"],
+ brands:"MEREK YANG KAMI PASANG:",
+ faq_h:"Pertanyaan yang sering muncul.",
+ faq:[
+  ["Apakah saya harus mengganti CCTV lama?","Tidak selalu. CortexCam dirancang untuk memakai CCTV dan NVR/DVR yang sudah ada selama perangkatnya bisa mengeluarkan stream video. Kami cek saat survei, dan memberi tahu dengan jujur jika ada yang perlu diganti."],
+  ["Apakah video saya dikirim ke cloud?","Tidak. Stream 24 jam diproses di perangkat lokal di lokasi Anda dan rekaman tetap di NVR. Yang dikirim hanya notifikasi kejadian dan cuplikan pendek ke Telegram Anda."],
+  ["Berapa biayanya?","Tergantung jumlah titik, kondisi lokasi, dan perangkat. Gunakan Blueprint Builder untuk perkiraan awal, lalu kirim ke kami lewat WhatsApp. Penawaran resmi diberikan setelah survei."],
+  ["Apakah EBO TECH bisa menyediakan internet?","Kami membantu memilih dan mengoordinasikan penyedia internet yang tersedia di lokasi Anda, lalu memasang router dan jaringan di dalamnya dengan benar."],
+  ["Merek apa yang dipakai?","Kami memasang merek seperti Hikvision, Dahua, EZVIZ, Ruijie/Reyee, dan kabel Belden, disesuaikan dengan kebutuhan dan anggaran."],
+  ["Kapan deteksi api & banjir tersedia?","Modulnya sedang dalam tahap uji. Kami akan mengumumkannya setelah teruji di lapangan. Hubungi kami jika lokasi Anda rawan banjir agar masuk daftar prioritas."],
+  ["Area mana yang dilayani?","Bali. Untuk lokasi di luar area biasa kami, hubungi dulu lewat WhatsApp."],
+  ["Apa itu Osso dan Oyyo?","Osso adalah asisten AI di website ini untuk menjawab pertanyaan awal. Oyyo adalah asisten CortexCam di Telegram untuk klien yang sudah terpasang."]
+ ],
+ ct_tag:"// kontak",ct_h:"Mulai dari satu pesan.",ct_p:"Ceritakan lokasi dan kebutuhan Anda. Kami balas secepatnya lewat WhatsApp atau email.",
+ ct_osso:"Chat dengan Osso",ct_osso2:"asisten AI · 24 jam",ct_area:"Melayani Bali. Survei dijadwalkan lewat WhatsApp.",
+ lf_name:"Nama",lf_wa:"No. WhatsApp",lf_svc:"Kebutuhan",lf_loc:"Lokasi (area)",lf_msg:"Ceritakan singkat",lf_send:"Kirim & lanjut ke WhatsApp",
+ lf_ok:"✓ Terima kasih! Pesan Anda kami terima. WhatsApp sedang dibuka.",
+ svcs:["Pemasangan CCTV","Jaringan & Access Point","Konektivitas Internet","CortexCam (upgrade CCTV pintar)","Paket lengkap","Lainnya"],
+ lf_wa_intro:"Halo EBO TECH, saya isi formulir di website:",
+ ft:"CCTV · Jaringan · Internet · CortexCam AI",
+ tick:["[OK] backbone online","[OK] cortexcam: inference lokal aktif","[OK] stream 24 jam: tetap di lokasi","[OK] oyyo: siap di Telegram","[..] modul api & banjir: tahap uji"],
+ topo:{isp:"<b>ISP</b>: kami bantu pilih & koordinasikan provider internet di lokasi Anda.",router:"<b>Router</b>: gerbang jaringan, failover, dan pembagian bandwidth.",switch:"<b>PoE Switch</b>: satu kabel untuk data dan daya kamera/AP.",ap:"<b>Access Point</b>: Wi-Fi Ruijie/Reyee dengan denah jangkauan.",cam:"<b>Kamera</b>: IP maupun analog, kamera lama pun bisa diajak pintar.",nvr:"<b>NVR/DVR</b>: rekaman 24 jam tetap di lokasi Anda.",brain:"<b>CortexCam</b>: AI lokal yang membaca kejadian, bukan sekadar gerakan.",oyyo:"<b>Oyyo</b>: asisten Telegram yang melapor dan bisa ditanya."},
+ topo0:"Arahkan kursor / ketuk node untuk melihat perannya.",
+ term_hello:"Ketik 'help' atau pilih perintah di bawah.",
+ chat:{fab:"Tanya Osso",title:"Osso · Asisten EBO TECH",sub:"AI · biasanya membalas dalam hitungan detik",send:"Kirim",ph:"Tulis pertanyaan Anda…",typing:"Osso sedang mengetik…",
+  hello:"Halo! 👋 Saya Osso, asisten AI EBO TECH. Tanyakan soal CCTV, jaringan & Wi-Fi, internet, atau CortexCam. Kalau sudah siap, saya sambungkan ke tim lewat WhatsApp.",
+  chips:["Apa itu CortexCam?","CCTV lama bisa pintar?","Wi-Fi villa saya lemot","Cara minta survei?"],
+  wa:"💬 Lanjut di WhatsApp",em:"✉️ Kirim email",err:"Maaf, Osso sedang tidak tersambung. Silakan hubungi tim kami lewat WhatsApp atau email.",
+  foot:"Asisten AI dapat keliru. Harga & jadwal final dikonfirmasi tim lewat WhatsApp.",waIntro:"Halo EBO TECH, saya baru tanya Osso di website:",subject:"Pertanyaan dari website EBO TECH",you:"Saya",bot:"Osso",bpq:"Saya baru membuat blueprint di website: "}
+},
+en:{
+ nav1:"Services",nav2:"Smart-o-Meter",nav3:"CortexCam",nav4:"Blueprint",nav5:"Founder",nav6:"Projects",nav7:"Contact",
+ hero_tag:"Bali · CCTV · Networks · Local AI",
+ hero_h1a:"We build the",hero_h1b:"digital backbone of your property.",
+ hero_lead:"One team for CCTV, Wi-Fi & access points, internet connectivity, and CortexCam: AI that turns ordinary CCTV into a guard that reports to you on Telegram. For villas, hotels, homes, guesthouses, and offices in Bali.",
+ hero_cta1:"Design my blueprint →",hero_cta2:"Ask Osso (AI)",
+ svc_tag:"// services",svc_h:"From the first cable to the first alert.",
+ svc_p:"Great cameras are useless on a fragile network. That's why we build everything as one system, with one team accountable.",
+ s1h:"CCTV Installation",s1p:"Risk-point survey, camera selection, clean installation, and phone access.",
+ s1l:["IP & analog cameras, indoor/outdoor","NVR/DVR with 24/7 recording","Tidy cabling & proper viewing angles","Live view on your phone"],
+ s2h:"Networks & Access Points",s2p:"A topology blueprint before a single cable is pulled, then Wi-Fi that covers every corner.",
+ s2l:["Topology blueprint & AP floor plan","Ruijie / Reyee access points & mesh","PoE switches, racks, guest VLAN","Clean-up of messy networks"],
+ s3h:"Internet Connectivity",s3p:"We help you choose and coordinate the internet providers available at your location, then connect everything properly.",
+ s3l:["Provider availability check on site","Installation coordination with ISPs","Router, failover & bandwidth control","Hands-on ISP industry experience"],
+ s4p:"Upgrade your existing CCTV into smart CCTV: person detection, Telegram alerts, and the Oyyo assistant.",
+ s4l:["Works with your existing NVR/DVR*","AI runs locally on site","Alerts & reports via Telegram","Fire & flood detection: coming soon"],
+ flow:[["Survey","Site visit, needs, and risks."],["Blueprint","Topology, camera and AP points on paper."],["Install","Clean cabling, devices mounted."],["Test & handover","Tested together, access handed over."],["Monitor","Device health watched, CortexCam on."]],
+ som_tag:"// smart-o-meter",som_h:"Slide it: from ordinary CCTV to smart CCTV.",
+ som_p:"Most CCTV only records, and footage gets watched after something already happened. Move the slider and see what changes at each level.",
+ ill:"illustration",ly_count:"⚠ 37 alerts today",ly_person:"PERSON · gate zone",ly_toast:"Person detected at the Gate. Clip attached.",ly_water:"WATER LEVEL ▲ alert 2",ly_soon:"COMING SOON",
+ lv:[
+  {n:"L0 · Record",t:"Ordinary CCTV: records only",s:12,d:["Records 24/7 to a DVR/NVR","Checked manually after an incident","Nobody tells you when it happens"],need:"Where most properties start."},
+  {n:"L1 · View",t:"Viewable on your phone",s:30,d:["Live view from an app","You still have to watch it yourself","Still passive"],need:"Needs stable internet & correct app/port setup."},
+  {n:"L2 · Motion",t:"Built-in motion detection",s:45,d:["An alert for every movement","Leaves, shadows, cats all trigger it","Too many alerts, so they get ignored"],need:"Standard camera/NVR feature."},
+  {n:"L3 · CortexCam",t:"Smart CCTV with CortexCam",s:82,d:["Focuses on people, not every movement","Alerts + clips sent to your Telegram","Ask Oyyo anytime: camera status, events","24/7 video stays on site"],need:"CortexCam device on site + an NVR/DVR that can provide a stream (checked during survey)."},
+  {n:"L4 · Hazard",t:"Fire & rising water",s:100,d:["Fire / smoke candidates from cameras","Tiered water-level zones (street → yard → critical)","Early warning for villas & homes in flood-prone areas"],need:"COMING SOON: modules are in testing, not yet for sale."}
+ ],
+ why_tag:"// why cortexcam",why_h:"Not a new camera. A new brain for your cameras.",
+ why_p:"CortexCam was born from a real need in the field: villa and home owners in Bali who already had CCTV, yet never knew something happened until it was too late.",
+ vsh:["","Typical CCTV","CortexCam"],
+ vs:[
+  ["Someone walks in","Recorded, seen later","Telegram alert right away"],
+  ["Alerts","Every movement, many false alarms","Focused on people, cleaner alerts"],
+  ["Old cameras","Often told to replace everything","Designed to use existing CCTV/NVR*"],
+  ["24/7 video","Sometimes uploaded to a third-party cloud","Stays on your site, processed locally"],
+  ["Asking the system","Open the app, search yourself","Chat with Oyyo on Telegram"],
+  ["When a camera dies","Found out when you need it","Device health is monitored"],
+  ["Who installs it","A camera vendor only","Network + CCTV + AI team, one point of accountability"]
+ ],
+ vsnote:"* NVR/DVR compatibility is checked during the survey.",
+ pillars:[["01 · EDGE","One brain per site","Every client site gets its own CortexCam device. Analysis happens there, not on somebody else's server."],["02 · OYYO","An assistant, not just an alarm","Oyyo answers on Telegram: sends alerts and reports, and answers questions about your cameras."],["03 · BACKBONE","Built by network people","Smart CCTV is only as good as its network. We design network and cameras as one system."]],
+ priv_tag:"// privacy",priv_h:"Your video doesn't go anywhere.",
+ priv_p:"The 24/7 CCTV stream is processed on a local device at your site. Recordings stay on your NVR. Only event alerts and short clips leave, and only to your own Telegram.",
+ pv_zone:"YOUR SITE (local)",pv_24:"24/7 recording",pv_ai:"local AI",pv_you:"You",pv_alert:"alerts",pv_no:"24/7 stream",
+ tg_status:"bot · CortexCam",demo_tag:"// agent oyyo",demo_h:"Meet Oyyo, the guard you can chat with.",
+ demo_p:"Oyyo is CortexCam's assistant on Telegram. It sends alerts, compiles reports, and answers your questions about your cameras in plain language.",
+ feat:[["🔔","Alerts that matter","Someone in an important zone? You're told, with a clip."],["💬","Just ask","\"Which camera is offline?\" Ask in the chat."],["📋","Regular reports","A system summary without opening the CCTV app."],["🔐","Controlled access","Owners and clients each have their own rights and limits."]],
+ demo_note:"The conversation shown is an illustration.",
+ tg:[["u","Oyyo, are all cameras OK?"],["b","All 6 cameras online ✅ NVR recording normally. No important events since 6 PM."],["b","🚨 Person detected in the Gate zone, 02:14.",1],["u","Send me the clip"],["b","Here's a 10-second clip from CAM 02. The full recording stays safe on the on-site NVR."]],
+ bp_tag:"// blueprint builder",bp_h:"Design your topology in 30 seconds.",
+ bp_p:"Choose your property type and size. We sketch an initial network and CCTV estimate, then you send it to us to discuss.",
+ bp_type:"Property type",bp_floors:"Floors",bp_rooms:"Rooms / spaces",bp_out:"Outdoor area (garden, pool, parking)",bp_extra:"Extras",
+ types:{rumah:"House",villa:"Villa",kos:"Guesthouse",hotel:"Hotel / Resort",kantor:"Office / Shop"},
+ outs:{kecil:"Small",sedang:"Medium",luas:"Large"},
+ extras:{cortex:"CortexCam AI",inet:"Internet help",vlan:"Separate guest Wi-Fi"},
+ bom:["Access points","Cameras","PoE ports","CortexCam device"],
+ bp_note:"This is an initial estimate for discussion, not a price quote. The final design is set after a site survey.",
+ bp_send:"Send this blueprint via WhatsApp",bp_ask:"Discuss with Osso",
+ bp_wa:"Hi EBO TECH, I'd like a consultation. Estimate from the website Blueprint Builder:",
+ fd_tag:"// founder",fd_h:"Behind the backbone: someone who understands clients and networks.",
+ fd_p:"EBO TECH was founded by someone who spent years on the client side of ISP and system-integrator projects, then decided to build the solution from the ground up.",
+ fd_role:"FOUNDER · EBO TECH",
+ badges:["Account Management","ISP projects","System Integrator","E-procurement","Villa · Hotel · Office","English","Psychology"],
+ tl:[
+  ["Now","Founder, EBO TECH","Building CCTV, network, and CortexCam AI services for properties in Bali.",1],
+  ["Aug 2023 – Jul 2024","Account Manager · PT Gloustech Info","System integrator combining technology systems and software for a state-owned company, including ongoing support."],
+  ["Jan – Aug 2023","Account Manager · PT iLogo Infralogy","Managed IT projects as a system integrator for commercial and enterprise clients, including e-procurement administration."],
+  ["Jul 2019 – Dec 2021","Account Manager · Nusanet (ISP), Bali","Handled corporate customers and project needs: villas, hotels, offices, and government."],
+  ["Jan 2018 – Jul 2019","Guest reservations · Puri Ganesh Hotel, Bali","Served local and international guests: first-hand understanding of hospitality needs."],
+  ["Feb 2015 – Feb 2016","Staff Trainer · Asuransi Sinarmas, Jakarta","Trained new employees, prepared training materials and field coordination."],
+  ["2007 – 2013","Bachelor of Psychology · Satya Wacana Christian University","A foundation in understanding people: client needs are always more than device specs."]
+ ],
+ award:"PT Media Antar Nusa (Nusanet Solution Provider) · 2020–2021",
+ ref_tag:"// projects",ref_h:"Work in the field.",
+ ref_p:"We're curating installation and project documentation. Project photos will appear here, with the property owner's permission.",
+ ref_slot:"Documentation coming soon",ref_slot2:["CCTV · Residence","Network · Villa","CortexCam · Property"],
+ brands:"BRANDS WE INSTALL:",
+ faq_h:"Frequently asked questions.",
+ faq:[
+  ["Do I have to replace my old CCTV?","Not always. CortexCam is designed to use your existing CCTV and NVR/DVR as long as they can provide a video stream. We check during the survey and tell you honestly if anything needs replacing."],
+  ["Is my video sent to the cloud?","No. The 24/7 stream is processed on a local device at your site and recordings stay on your NVR. Only event alerts and short clips are sent, to your Telegram."],
+  ["How much does it cost?","It depends on the number of points, site conditions, and devices. Use the Blueprint Builder for an initial estimate, then send it to us on WhatsApp. A formal quote follows the survey."],
+  ["Can EBO TECH provide internet?","We help you choose and coordinate the internet providers available at your location, then set up the router and the network inside properly."],
+  ["Which brands do you use?","We install brands like Hikvision, Dahua, EZVIZ, Ruijie/Reyee, and Belden cabling, matched to your needs and budget."],
+  ["When will fire & flood detection be available?","The modules are in testing. We'll announce them once field-tested. Contact us if your site is flood-prone to join the priority list."],
+  ["Which areas do you serve?","Bali. For locations outside our usual area, message us on WhatsApp first."],
+  ["What are Osso and Oyyo?","Osso is the AI assistant on this website for first questions. Oyyo is CortexCam's Telegram assistant for installed clients."]
+ ],
+ ct_tag:"// contact",ct_h:"It starts with one message.",ct_p:"Tell us about your site and needs. We'll reply as soon as we can on WhatsApp or email.",
+ ct_osso:"Chat with Osso",ct_osso2:"AI assistant · 24/7",ct_area:"Serving Bali. Surveys are scheduled via WhatsApp.",
+ lf_name:"Name",lf_wa:"WhatsApp no.",lf_svc:"Need",lf_loc:"Location (area)",lf_msg:"Tell us briefly",lf_send:"Send & continue on WhatsApp",
+ lf_ok:"✓ Thank you! We received your message. Opening WhatsApp.",
+ svcs:["CCTV installation","Network & Access Points","Internet connectivity","CortexCam (smart CCTV upgrade)","Full package","Other"],
+ lf_wa_intro:"Hi EBO TECH, I filled in the form on your website:",
+ ft:"CCTV · Networks · Internet · CortexCam AI",
+ tick:["[OK] backbone online","[OK] cortexcam: local inference active","[OK] 24/7 stream: stays on site","[OK] oyyo: ready on Telegram","[..] fire & flood modules: in testing"],
+ topo:{isp:"<b>ISP</b>: we help choose & coordinate internet providers at your site.",router:"<b>Router</b>: network gateway, failover, and bandwidth control.",switch:"<b>PoE Switch</b>: one cable for data and power to cameras/APs.",ap:"<b>Access Point</b>: Ruijie/Reyee Wi-Fi with a coverage plan.",cam:"<b>Camera</b>: IP or analog; even old cameras can get smart.",nvr:"<b>NVR/DVR</b>: 24/7 recording stays at your site.",brain:"<b>CortexCam</b>: local AI that reads events, not just motion.",oyyo:"<b>Oyyo</b>: Telegram assistant that reports and answers."},
+ topo0:"Hover / tap a node to see its role.",
+ term_hello:"Type 'help' or pick a command below.",
+ chat:{fab:"Ask Osso",title:"Osso · EBO TECH Assistant",sub:"AI · usually replies in seconds",send:"Send",ph:"Type your question…",typing:"Osso is typing…",
+  hello:"Hi! 👋 I'm Osso, EBO TECH's AI assistant. Ask me about CCTV, networks & Wi-Fi, internet, or CortexCam. When you're ready, I'll connect you to the team on WhatsApp.",
+  chips:["What is CortexCam?","Can old CCTV get smart?","My villa Wi-Fi is slow","How do I book a survey?"],
+  wa:"💬 Continue on WhatsApp",em:"✉️ Send email",err:"Sorry, Osso is not connected right now. Please contact our team on WhatsApp or email.",
+  foot:"AI assistant may make mistakes. Final price & schedule are confirmed by our team on WhatsApp.",waIntro:"Hi EBO TECH, I just asked Osso on your website:",subject:"Question from the EBO TECH website",you:"Me",bot:"Osso",bpq:"I just made a blueprint on your website: "}
+}};
+
+/* ===================== CORE ===================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let L = "id";
+const t = k => T[L][k];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waLink = txt => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
+const renders = [];
+
+function setLang(l, save=true){
+  L = l; document.documentElement.lang = l;
+  if(save){ try{ localStorage.setItem("ebo_lang", l); }catch(_){} }
+  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  $$("[data-i18n]").forEach(el => { const v = t(el.dataset.i18n); if(v !== undefined) el.textContent = v; });
+  $$("[data-i18n-list]").forEach(el => el.innerHTML = t(el.dataset.i18nList).map(x => `<li>${esc(x)}</li>`).join(""));
+  $$("[data-i18n-flow]").forEach(el => el.innerHTML = t("flow").map(([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join(""));
+  renders.forEach(f => f());
+}
+function detectLang(){
+  try{ const s = localStorage.getItem("ebo_lang"); if(s) return s; }catch(_){}
+  return (navigator.language || "id").toLowerCase().startsWith("id") ? "id" : "en";
+}
+$$(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+$("#burger").onclick = () => { const o = $("#navlinks").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); };
+$$("#navlinks a").forEach(a => a.onclick = () => { $("#navlinks").classList.remove("open"); $("#burger").setAttribute("aria-expanded", false); });
+
+/* contact links */
+renders.push(() => {
+  $("#navWa").href = waLink(L==="id" ? "Halo EBO TECH, saya mau tanya." : "Hi EBO TECH, I have a question.");
+  $("#ctWa").href = $("#navWa").href;
+  $("#ctMail").href = `mailto:${EMAIL}?subject=${encodeURIComponent(t("chat").subject)}`;
+  $("#ctMailTxt").textContent = EMAIL;
+  $("#lfSvc").innerHTML = t("svcs").map(s => `<option>${esc(s)}</option>`).join("");
+});
+
+/* ticker */
+(function(){
+  let i = 0, lines = [];
+  function tick(){
+    const all = t("tick");
+    lines.push(all[i % all.length]); if(lines.length > 3) lines.shift(); i++;
+    $("#ticker").innerHTML = lines.map(x => esc(x).replace(/^\[OK\]/, "<b>[OK]</b>").replace(/^\[\.\.\]/, '<b style="color:var(--amber)">[..]</b>')).join("<br>");
+  }
+  renders.push(() => { lines = []; i = 0; tick(); tick(); tick(); });
+  setInterval(tick, 2600);
+})();
+
+/* hero topology */
+(function(){
+  const tip = $("#topoTip");
+  renders.push(() => { tip.textContent = t("topo0"); });
+  $$(".topo .node").forEach(n => {
+    const show = () => { $$(".topo .node").forEach(x => x.classList.remove("on")); n.classList.add("on"); tip.innerHTML = t("topo")[n.dataset.n]; };
+    n.addEventListener("mouseenter", show); n.addEventListener("click", show);
+  });
+})();
+
+/* smart-o-meter */
+(function(){
+  const r = $("#lv");
+  function upd(){
+    const v = +r.value, d = t("lv")[v];
+    $$("#screen .layer").forEach(el => el.classList.toggle("on", el.dataset.lv.split(",").includes(String(v))));
+    $("#noise").style.opacity = v === 0 ? .22 : v < 3 ? .14 : .06;
+    $("#lvNames").innerHTML = t("lv").map((x,i) => `<span data-i="${i}" class="${i===v?"on":""}">${esc(x.n.split(" · ")[0])}</span>`).join("");
+    $("#lvInfo").innerHTML = `<div class="lvtag">${esc(d.n.toUpperCase())}</div><h3>${esc(d.t)}${v===4?' <span class="soon">'+esc(t("ly_soon"))+'</span>':''}</h3>
+      <div class="meter"><i style="width:${d.s}%"></i></div><ul>${d.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="need">${esc(d.need)}</div>`;
+  }
+  r.addEventListener("input", upd);
+  $("#lvNames").addEventListener("click", e => { const s = e.target.closest("span"); if(s){ r.value = s.dataset.i; upd(); } });
+  renders.push(upd);
+  const clock = () => { const d = new Date(); $("#osdTime").textContent = d.toLocaleDateString("en-GB") + " " + d.toLocaleTimeString("en-GB"); };
+  clock(); setInterval(clock, 1000);
+  // auto-demo the slider once when visible
+  let played = false;
+  if("IntersectionObserver" in window){
+    new IntersectionObserver((es, o) => es.forEach(en => {
+      if(en.isIntersecting && !played){ played = true; o.disconnect(); let k = 0;
+        const step = setInterval(() => { if(document.activeElement === r){ clearInterval(step); return; } r.value = ++k; upd(); if(k >= 3) clearInterval(step); }, 1300); }
+    }), {threshold:.5}).observe($("#screen"));
+  }
+})();
+
+/* why table + pillars */
+renders.push(() => {
+  const h = t("vsh");
+  $("#vsTable").innerHTML = `<div class="vsrow vshead"><div>${esc(h[0])}</div><div>${esc(h[1])}</div><div>${esc(h[2])}</div></div>` +
+    t("vs").map(r => `<div class="vsrow"><div>${esc(r[0])}</div><div data-l="${esc(h[1])}">${esc(r[1])}</div><div data-l="${esc(h[2])}">✓ ${esc(r[2])}</div></div>`).join("") +
+    `<div style="padding:10px 14px;font-size:12.5px;color:var(--muted)">${esc(t("vsnote"))}</div>`;
+  $("#pillars").innerHTML = t("pillars").map(p => `<div class="card reveal show"><b>${esc(p[0])}</b><h3 style="margin-top:8px">${esc(p[1])}</h3><p style="color:var(--muted);margin:0">${esc(p[2])}</p></div>`).join("");
+  $("#demoFeat").innerHTML = t("feat").map(f => `<div><em>${f[0]}</em><div><b>${esc(f[1])}</b><p>${esc(f[2])}</p></div></div>`).join("");
+  $("#fdBadges").innerHTML = t("badges").map(b => `<span>${esc(b)}</span>`).join("");
+  $("#timeline").innerHTML = t("tl").map(x => `<div class="it${x[3]?" now":""}"><span class="yr">${esc(x[0])}</span><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div>`).join("");
+  $("#faqList").innerHTML = t("faq").map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
+  $("#ftLog").textContent = "[STATUS: SUCCESS] | [ACTIVE AGENT: OSSO] | [SKILL: WEB] | " + (L==="id" ? "situs online" : "site online");
+});
+
+/* telegram demo loop */
+(function(){
+  let timer, idx = 0;
+  function run(){
+    clearTimeout(timer); const box = $("#tgMsgs"); box.innerHTML = ""; idx = 0;
+    const seq = t("tg");
+    (function next(){
+      if(idx >= seq.length){ timer = setTimeout(run, 5000); return; }
+      const [who, txt, snap] = seq[idx++];
+      const m = document.createElement("div"); m.className = "tm " + who;
+      const now = new Date(); const hh = String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+      m.innerHTML = esc(txt) + (snap || /cuplikan 10|10-second/.test(txt) ? '<div class="snap"></div>' : "") + `<small>${hh}</small>`;
+      box.appendChild(m); while(box.children.length > 5) box.firstChild.remove();
+      timer = setTimeout(next, who === "u" ? 1400 : 2200);
+    })();
+  }
+  renders.push(run);
+})();
+
+/* blueprint builder */
+const B = { type:"villa", out:"sedang", extra:new Set(["cortex"]) };
+function bpCalc(){
+  const floors = Math.min(6, Math.max(1, +$("#bFloors").value || 1));
+  const rooms = Math.min(80, Math.max(1, +$("#bRooms").value || 1));
+  const perAp = {rumah:4, villa:3, kos:4, hotel:3, kantor:5}[B.type];
+  const outAp = {kecil:0, sedang:1, luas:2}[B.out];
+  const ap = Math.max(floors, Math.ceil(rooms / perAp)) + outAp;
+  const outCam = {kecil:2, sedang:3, luas:5}[B.out];
+  const inCam = {rumah:1, villa:1, kos:2, hotel:2, kantor:2}[B.type] * floors + (B.type === "hotel" || B.type === "kos" ? Math.ceil(rooms / 6) : 0);
+  const cams = outCam + inCam;
+  const need = ap + cams + 2;
+  const ports = need <= 8 ? 8 : need <= 16 ? 16 : need <= 24 ? 24 : Math.ceil(need / 24) * 24;
+  return {floors, rooms, ap, cams, ports, cortex: B.extra.has("cortex") ? 1 : 0};
+}
+function bpDraw(){
+  const c = bpCalc(), W = 640, H = 360, svg = $("#bpSvg");
+  const fh = Math.min(80, (H - 70) / c.floors), top = H - 40 - fh * c.floors, bx = 150, bw = 340;
+  let s = `<g stroke="#cfe6ff" stroke-width="1.4" fill="none" font-family="JetBrains Mono" font-size="10">`;
+  // outdoor
+  const ow = {kecil:40, sedang:70, luas:110}[B.out];
+  s += `<rect x="${bx-ow}" y="${H-40}" width="${bw+ow*2}" height="22" stroke-dasharray="4 4" stroke="#8fd3ff"/><text x="${bx+bw/2}" y="${H-25}" text-anchor="middle" fill="#8fd3ff" stroke="none">${L==="id"?"AREA LUAR":"OUTDOOR"}</text>`;
+  // floors
+  for(let f=0; f<c.floors; f++){
+    const y = H - 40 - fh*(f+1);
+    s += `<rect x="${bx}" y="${y}" width="${bw}" height="${fh}"/><text x="${bx+6}" y="${y+13}" fill="#bfe0ff" stroke="none">${L==="id"?"LT":"FL"} ${f+1}</text>`;
+  }
+  // roof line
+  s += `<path d="M${bx-10} ${top} L${bx+bw/2} ${top-22} L${bx+bw+10} ${top}"/>`;
+  // rack
+  s += `<rect x="${bx+bw-46}" y="${H-40-fh+8}" width="36" height="${Math.min(fh-16,44)}" fill="#ffb547" fill-opacity=".2" stroke="#ffb547"/><text x="${bx+bw-28}" y="${H-40-fh+24}" fill="#ffb547" stroke="none" text-anchor="middle" font-size="8">RACK</text>`;
+  if(c.cortex) s += `<text x="${bx+bw-28}" y="${H-40-fh+36}" fill="#ffb547" stroke="none" text-anchor="middle" font-size="8">CX</text>`;
+  // distribute APs (indoor) per floor + outdoor
+  const outAp = {kecil:0, sedang:1, luas:2}[B.out], inAp = c.ap - outAp;
+  for(let i=0;i<inAp;i++){
+    const f = i % c.floors, k = Math.floor(i / c.floors), per = Math.ceil(inAp / c.floors);
+    const x = bx + 40 + (bw - 120) * ((k + .5) / per), y = H - 40 - fh*(f+1) + fh/2;
+    s += `<circle cx="${x}" cy="${y}" r="${Math.min(fh*.7,46)}" stroke="#3fd0ff" stroke-opacity=".35" stroke-dasharray="3 4"/><circle cx="${x}" cy="${y}" r="7" fill="#3fd0ff" stroke="none"/><text x="${x}" y="${y+18}" fill="#3fd0ff" stroke="none" text-anchor="middle" font-size="8">AP</text>`;
+  }
+  for(let i=0;i<outAp;i++){ const x = i ? bx+bw+ow/2 : bx-ow/2, y = H-29; s += `<circle cx="${x}" cy="${y}" r="6" fill="#3fd0ff" stroke="none"/>`; }
+  // cameras: corners + outdoor
+  const camPts = [];
+  for(let i=0;i<c.cams;i++){
+    const outdoorCams = {kecil:2, sedang:3, luas:5}[B.out];
+    if(i < outdoorCams){ camPts.push([bx - ow + 10 + (bw + ow*2 - 20) * (i / Math.max(1,outdoorCams-1)), H-44]); }
+    else { const j = i - outdoorCams, f = j % c.floors; const y = H - 40 - fh*(f+1) + 6; camPts.push([bx + 40 + ((Math.floor(j / c.floors) * 97) % (bw - 100)), y]); }
+  }
+  camPts.forEach(([x,y]) => { s += `<path d="M${x} ${y} l7 -5 l0 10 z" fill="#ff8a65" stroke="#ff8a65"/>`; });
+  // backbone line to ISP
+  s += `<path d="M${bx+bw-10} ${H-40-fh+20} L${W-30} ${Math.max(96,top-10)}" stroke="#ffb547" stroke-dasharray="6 4"/><text x="${W-32}" y="${Math.max(96,top-10)-6}" fill="#ffb547" stroke="none" text-anchor="end">ISP${B.extra.has("inet")?" ✓":""}</text>`;
+  s += `</g>`;
+  // legend
+  s += `<g font-family="JetBrains Mono" font-size="9" fill="#cfe6ff"><circle cx="20" cy="18" r="5" fill="#3fd0ff"/><text x="30" y="21">AP</text><path d="M60 18 l7 -5 l0 10 z" fill="#ff8a65"/><text x="72" y="21">CAM</text><rect x="104" y="12" width="10" height="10" fill="#ffb547" fill-opacity=".3" stroke="#ffb547"/><text x="118" y="21">RACK${c.cortex?" + CORTEXCAM":""}</text></g>`;
+  svg.innerHTML = s;
+  const lbl = t("bom");
+  $("#bom").innerHTML = [[c.ap,lbl[0]],[c.cams,lbl[1]],[c.ports,lbl[2]],[c.cortex,lbl[3]]].map(([n,l]) => `<div><b>${n}</b><span>${esc(l)}</span></div>`).join("");
+  $("#bpStamp").innerHTML = `EBO TECH · BLUEPRINT<br>${esc(t("types")[B.type]).toUpperCase()} · ${c.floors}F · ${c.rooms}R<br>${L==="id"?"DRAF / PERKIRAAN":"DRAFT / ESTIMATE"}`;
+  const ex = [...B.extra].map(k => t("extras")[k]).join(", ") || "-";
+  const summary = `${t("types")[B.type]}, ${c.floors} ${L==="id"?"lantai":"floor(s)"}, ${c.rooms} ${L==="id"?"kamar/ruang":"rooms"}, ${L==="id"?"area luar":"outdoor"}: ${t("outs")[B.out]}. ${lbl[0]}: ${c.ap}, ${lbl[1]}: ${c.cams}, ${lbl[2]}: ${c.ports}. ${L==="id"?"Tambahan":"Extras"}: ${ex}.`;
+  $("#bpWa").href = waLink(`${t("bp_wa")}\n${summary}`);
+  $("#bpWa").dataset.summary = summary;
+}
+function seg(el, map, isMulti, key){
+  el.innerHTML = Object.entries(map).map(([k,v]) => `<button type="button" data-k="${k}" aria-pressed="${isMulti ? B.extra.has(k) : B[key]===k}">${esc(v)}</button>`).join("");
+}
+renders.push(() => { seg($("#bType"), t("types"), false, "type"); seg($("#bOut"), t("outs"), false, "out"); seg($("#bExtra"), t("extras"), true); bpDraw(); });
+$("#bType").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; B.type = b.dataset.k; seg($("#bType"), t("types"), false, "type"); bpDraw(); });
+$("#bOut").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; B.out = b.dataset.k; seg($("#bOut"), t("outs"), false, "out"); bpDraw(); });
+$("#bExtra").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; const k = b.dataset.k; B.extra.has(k) ? B.extra.delete(k) : B.extra.add(k); seg($("#bExtra"), t("extras"), true); bpDraw(); });
+["#bFloors","#bRooms"].forEach(s => $(s).addEventListener("input", bpDraw));
+
+/* founder terminal */
+(function(){
+  const out = $("#termOut"), inp = $("#termIn");
+  const cmds = () => L === "id" ? {
+    help:"Perintah: whoami · pengalaman · layanan · cortexcam · kontak · ping · clear",
+    whoami:"Libriyan Kelvin, founder EBO TECH.\nMantan Account Manager ISP & system integrator.\nSekarang membangun backbone untuk properti di Bali.",
+    pengalaman:"2019–2021  Account Manager, Nusanet (ISP) Bali\n2023       Account Manager, PT iLogo Infralogy\n2023–2024  Account Manager, PT Gloustech Info\n🏆 The Best Account Manager 2020–2021",
+    layanan:"[1] Pemasangan CCTV\n[2] Jaringan & access point (blueprint topologi, Ruijie)\n[3] Konektivitas internet\n[4] CortexCam AI",
+    cortexcam:"CortexCam = otak lokal untuk CCTV Anda.\n> deteksi orang  > notifikasi Telegram  > asisten Oyyo\n> api & banjir: segera hadir",
+    kontak:`WA    : 0813-3859-4464\nEmail : ${EMAIL}`,
+    ping:"PING ebo-tech (bali)\n64 bytes: time=1ms  status=siap membantu ✓"
+  } : {
+    help:"Commands: whoami · experience · services · cortexcam · contact · ping · clear",
+    whoami:"Libriyan Kelvin, founder of EBO TECH.\nFormer ISP & system-integrator Account Manager.\nNow building the backbone for properties in Bali.",
+    experience:"2019–2021  Account Manager, Nusanet (ISP) Bali\n2023       Account Manager, PT iLogo Infralogy\n2023–2024  Account Manager, PT Gloustech Info\n🏆 The Best Account Manager 2020–2021",
+    services:"[1] CCTV installation\n[2] Networks & access points (topology blueprint, Ruijie)\n[3] Internet connectivity\n[4] CortexCam AI",
+    cortexcam:"CortexCam = a local brain for your CCTV.\n> person detection  > Telegram alerts  > Oyyo assistant\n> fire & flood: coming soon",
+    contact:`WA    : +62 813-3859-4464\nEmail : ${EMAIL}`,
+    ping:"PING ebo-tech (bali)\n64 bytes: time=1ms  status=ready to help ✓"
+  };
+  const alias = {experience:"pengalaman",pengalaman:"experience",services:"layanan",layanan:"services",contact:"kontak",kontak:"contact"};
+  function print(html){ out.insertAdjacentHTML("beforeend", html + "\n"); out.scrollTop = out.scrollHeight; }
+  function run(raw){
+    const c = raw.trim().toLowerCase(); if(!c) return;
+    print(`<span class="c">$ ${esc(c)}</span>`);
+    if(c === "clear"){ out.innerHTML = ""; return; }
+    const m = cmds(); const r = m[c] || m[alias[c]];
+    print(r ? `<span>${esc(r)}</span>` : `<span class="y">${L==="id"?"perintah tidak dikenal. coba 'help'":"command not found. try 'help'"}</span>`);
+  }
+  $("#termForm").addEventListener("submit", e => { e.preventDefault(); run(inp.value); inp.value = ""; });
+  $("#termHints").addEventListener("click", e => { const b = e.target.closest("button"); if(b) run(b.textContent); });
+  renders.push(() => {
+    const keys = Object.keys(cmds());
+    $("#termHints").innerHTML = keys.filter(k => k !== "help").map(k => `<button type="button">${k}</button>`).join("");
+    out.innerHTML = `<span class="m">${esc(t("term_hello"))}</span>\n`; run("whoami");
+  });
+})();
+
+/* references */
+renders.push(() => {
+  const icon = `<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>`;
+  if(REFERENSI.length){
+    $("#refs").innerHTML = REFERENSI.map(r => `<article class="ref"><div class="img"><img src="${esc(r.foto)}" alt="${esc(r.judul[L]||"")}" loading="lazy"></div><div class="body"><span>${esc(r.jenis[L]||"")}</span><h3 style="margin:4px 0 0">${esc(r.judul[L]||"")}</h3><p>${esc(r.ket[L]||"")}</p></div></article>`).join("");
+  } else {
+    $("#refs").innerHTML = t("ref_slot2").map(s => `<article class="ref slot"><div class="img"><div>${icon}${esc(t("ref_slot"))}</div></div><div class="body"><span>${esc(s)}</span><p>${L==="id"?"Foto pemasangan akan diunggah.":"Installation photos will be uploaded."}</p></div></article>`).join("");
+  }
+});
+
+/* lead form */
+async function postLead(data){
+  try{
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
+    await fetch(OSSO_API("/api/osso-lead"), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data), signal:ctl.signal});
+  }catch(_){}
+}
+$("#leadForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = {name:$("#lfName").value.trim(), wa:$("#lfWa").value.trim(), service:$("#lfSvc").value, location:$("#lfLoc").value.trim(), message:$("#lfMsg").value.trim(), lang:L, source:"form"};
+  const txt = `${t("lf_wa_intro")}\n• ${t("lf_name")}: ${d.name}\n• ${t("lf_wa")}: ${d.wa}\n• ${t("lf_svc")}: ${d.service}\n• ${t("lf_loc")}: ${d.location || "-"}\n• ${d.message || "-"}`;
+  window.open(waLink(txt), "_blank", "noopener");
+  postLead(d);
+  $("#lfOk").style.display = "block";
+});
+
+$("#yr").textContent = new Date().getFullYear();
+function OSSO_API(p){
+  return (/\.ts\.net$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && location.port === "8443" ? p : OSSO_SERVER + p;
+}
+</script>
+<script>
+/* ===================== OSSO CHAT ===================== */
+(function(){
+  const chat = $("#chat"), log = $("#chatLog"), input = $("#chatInput"), send = $("#chatSend"), fab = $("#chatFab");
+  const history = []; let started = false, busy = false;
+  const c = k => T[L].chat[k];
+  function labels(){
+    $("#chatFabLbl").textContent = c("fab"); $("#chatTitle").textContent = c("title"); $("#chatSub").textContent = c("sub");
+    send.textContent = c("send"); input.placeholder = c("ph"); $("#chatFoot").textContent = c("foot");
+    $("#chatChips").innerHTML = history.length ? "" : c("chips").map(q => `<button type="button">${esc(q)}</button>`).join("");
+  }
+  function lastQ(){ for(let i = history.length-1; i >= 0; i--) if(history[i].role === "user") return history[i].content; return ""; }
+  function transcript(){ return history.slice(-6).map(m => `${m.role==="user"?c("you"):c("bot")}: ${m.content}`).join("\n"); }
+  function actions(){
+    log.querySelectorAll(".chat-act").forEach(x => x.remove());
+    const wa = waLink(`${c("waIntro")}\n"${lastQ()}"`);
+    const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(c("subject"))}&body=${encodeURIComponent(transcript() + "\n\n")}`;
+    const d = document.createElement("div"); d.className = "chat-act";
+    d.innerHTML = `<a class="w" href="${wa}" target="_blank" rel="noopener">${c("wa")}</a><a href="${mail}">${c("em")}</a>`;
+    log.appendChild(d);
+  }
+  function add(text, who){ const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
+  function open(){ chat.classList.add("open"); fab.setAttribute("aria-expanded","true"); if(!started){ started = true; add(c("hello"), "bot"); } setTimeout(() => input.focus(), 50); }
+  function close(){ chat.classList.remove("open"); fab.setAttribute("aria-expanded","false"); fab.focus(); }
+  window.openOsso = (q) => { open(); if(q){ input.value = q; ask(); } };
+  fab.onclick = () => chat.classList.contains("open") ? close() : open();
+  $("#chatClose").onclick = close;
+  $("#heroAsk").onclick = () => open();
+  $("#ctOsso").onclick = e => { e.preventDefault(); open(); };
+  $("#bpAsk").onclick = () => openOsso(c("bpq") + ($("#bpWa").dataset.summary || ""));
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && chat.classList.contains("open")) close(); });
+  $("#chatChips").addEventListener("click", e => { const b = e.target.closest("button"); if(b){ input.value = b.textContent; ask(); } });
+  $("#chatForm").addEventListener("submit", e => { e.preventDefault(); ask(); });
+  async function ask(){
+    const q = input.value.trim(); if(!q || busy) return;
+    busy = true; send.disabled = true; input.value = ""; $("#chatChips").innerHTML = "";
+    add(q, "me"); history.push({role:"user", content:q});
+    const typing = add(c("typing"), "bot typing");
+    let reply = null;
+    try{
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 45000);
+      const r = await fetch(OSSO_API("/api/osso"), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({lang:L, messages:history.slice(-10)}), signal:ctl.signal});
+      clearTimeout(to);
+      const j = await r.json(); reply = j.reply || null;
+    }catch(_){}
+    typing.remove();
+    add(reply || c("err"), "bot");
+    history.push({role:"assistant", content: reply || c("err")});
+    actions();
+    busy = false; send.disabled = false; input.focus();
+  }
+  renders.push(labels);
+})();
+
+/* start */
+setLang(detectLang(), false);
+if("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add("show"); io.unobserve(en.target); } }), {threshold:.08});
+  $$(".reveal").forEach(el => io.observe(el));
+} else $$(".reveal").forEach(el => el.classList.add("show"));
+</script>
+</body>
+</html>
