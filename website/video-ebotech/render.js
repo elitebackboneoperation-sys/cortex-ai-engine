@@ -13,7 +13,7 @@ const FFMPEG = process.env.FFMPEG || 'ffmpeg';
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const p = await b.newPage({ viewport: { width: 540, height: 960 } });
   p.on('pageerror', e => console.log('pageerror:', e.message));
-  await p.goto('file://' + path.join(HERE, 'anim.html').replace(/\\/g, '/'));
+  await p.goto('file://' + path.join(HERE, process.env.PAGE || 'anim.html').replace(/\\/g, '/'));
   await p.evaluate(tl => { window.TL = tl; }, TL);
   const n = Math.ceil(TL.total * FPS);
   const args = ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-'];

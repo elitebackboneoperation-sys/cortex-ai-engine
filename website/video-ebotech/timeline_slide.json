@@ -1,0 +1,116 @@
+{
+ "total": 45.0,
+ "silent": true,
+ "segments": [
+  {
+   "scene": "intro",
+   "head": [
+    "",
+    ""
+   ],
+   "text": "Solusi keamanan & jaringan pintar untuk rumah, villa, dan usaha di Bali.",
+   "start": 0.15,
+   "end": 4.2,
+   "words": []
+  },
+  {
+   "scene": "beda",
+   "head": [
+    "Apa bedanya?",
+    "CCTV biasa vs EBO TECH"
+   ],
+   "text": "Bukan sekadar pasang kamera. Kami membuatnya bekerja untuk Anda.",
+   "start": 4.35,
+   "end": 9.8,
+   "words": []
+  },
+  {
+   "scene": "orang",
+   "head": [
+    "Deteksi orang",
+    "dengan AI"
+   ],
+   "text": "Orang terdeteksi, hewan & daun diabaikan. Notifikasi lebih tepat.",
+   "start": 9.95,
+   "end": 14.4,
+   "words": []
+  },
+  {
+   "scene": "oyyo",
+   "head": [
+    "Langsung ke",
+    "Telegram"
+   ],
+   "text": "Peringatan + cuplikan video dikirim oleh asisten Oyyo.",
+   "start": 14.55,
+   "end": 18.8,
+   "words": []
+  },
+  {
+   "scene": "sehat",
+   "head": [
+    "Pantau kesehatan",
+    "perangkat"
+   ],
+   "text": "Kamera, NVR, HDD & internet dipantau. Anda tahu lebih dulu.",
+   "start": 18.95,
+   "end": 23.2,
+   "words": []
+  },
+  {
+   "scene": "lokal",
+   "head": [
+    "Privasi",
+    "terjaga"
+   ],
+   "text": "AI berjalan di lokasi Anda. Video 24 jam tidak dikirim ke cloud.",
+   "start": 23.35,
+   "end": 27.4,
+   "words": []
+  },
+  {
+   "scene": "nvr",
+   "head": [
+    "Pakai NVR",
+    "yang sudah ada"
+   ],
+   "text": "Umumnya bisa memakai kamera & NVR lama. Tidak perlu ganti semua.",
+   "start": 27.55,
+   "end": 31.6,
+   "words": []
+  },
+  {
+   "scene": "tim",
+   "head": [
+    "Blueprint jaringan",
+    "satu tim"
+   ],
+   "text": "CCTV, Wi-Fi Ruijie & internet dirancang, dipasang, dan dirawat.",
+   "start": 31.75,
+   "end": 36.2,
+   "words": []
+  },
+  {
+   "scene": "segera",
+   "head": [
+    "Segera",
+    "hadir"
+   ],
+   "text": "Fitur berikutnya sedang diuji. Kantuk pengemudi sudah bisa dicoba di HP.",
+   "start": 36.35,
+   "end": 41.0,
+   "words": []
+  },
+  {
+   "scene": "akhir",
+   "head": [
+    "",
+    ""
+   ],
+   "text": "Konsultasi & survei: WhatsApp 0813-3859-4464",
+   "start": 41.15,
+   "end": 45.0,
+   "words": []
+  }
+ ]
+}
