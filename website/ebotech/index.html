@@ -632,7 +632,7 @@ footer .log{font:12px var(--mono);color:#6f86a3}
       <div class="ways reveal">
         <a id="ctWa" href="#" target="_blank" rel="noopener"><em>💬</em><div><b>WhatsApp</b><small>0813-3859-4464</small></div></a>
         <a id="ctMail" href="#"><em>✉️</em><div><b>Email</b><small id="ctMailTxt"></small></div></a>
-        <a href="#" id="ctOsso"><em>🤖</em><div><b data-i18n="ct_osso"></b><small data-i18n="ct_osso2"></small></div></a>
+        <a href="#" id="ctPaula"><em>🤖</em><div><b data-i18n="ct_paula"></b><small data-i18n="ct_paula2"></small></div></a>
         <p class="note" data-i18n="ct_area"></p>
       </div>
       <form class="card f reveal" id="leadForm">
@@ -655,13 +655,13 @@ footer .log{font:12px var(--mono);color:#6f86a3}
   </div>
 </footer>
 
-<!-- OSSO CHAT -->
+<!-- PAULA CHAT -->
 <button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chat">
-  <img src="osso.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'🐈'}))"><span id="chatFabLbl"></span>
+  <img src="paula.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'P'}))"><span id="chatFabLbl"></span>
 </button>
-<div class="chat" id="chat" role="dialog" aria-label="Osso">
+<div class="chat" id="chat" role="dialog" aria-label="Paula">
   <div class="chat-h">
-    <img src="osso.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'🐈'}))">
+    <img src="paula.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'P'}))">
     <div><b id="chatTitle"></b><small id="chatSub"></small></div>
     <button id="chatClose" aria-label="Tutup">×</button>
   </div>
@@ -675,8 +675,8 @@ footer .log{font:12px var(--mono);color:#6f86a3}
 /* ===================== DATA YANG MUDAH DIUBAH / EASY-TO-EDIT DATA ===================== */
 const WA_NUMBER = "6281338594464";            // 0813-3859-4464
 const EMAIL = "elitebackboneoperation@gmail.com";
-/* Server Osso di Mini PC (Tailscale Funnel, sama dengan Gina Pet Sitter). */
-const OSSO_SERVER = "https://desktop-omba5hb.tail3e1495.ts.net:8443";
+/* Server chat Paula EBO TECH di Mini PC (proses sendiri, terpisah dari Pet Sitter). */
+const PAULA_SERVER = "https://desktop-omba5hb.tail3e1495.ts.net:10000";
 
 /* REFERENSI KLIEN: tambahkan proyek di sini. Taruh foto di folder referensi/.
    Contoh:
@@ -693,7 +693,7 @@ id:{
  hero_tag:"Bali · CCTV · Jaringan · AI lokal",
  hero_h1a:"Kami membangun",hero_h1b:"tulang punggung digital properti Anda.",
  hero_lead:"Satu tim untuk CCTV, Wi-Fi & access point, koneksi internet, sampai CortexCam: AI yang mengubah CCTV biasa menjadi penjaga yang bisa melapor lewat Telegram. Untuk villa, hotel, rumah, kos, dan kantor di Bali.",
- hero_cta1:"Rancang blueprint saya →",hero_cta2:"Tanya Osso (AI)",
+ hero_cta1:"Rancang blueprint saya →",hero_cta2:"Tanya Paula (AI)",
  svc_tag:"// layanan",svc_h:"Dari kabel pertama sampai notifikasi pertama.",
  svc_p:"Kamera canggih tidak berguna di atas jaringan yang rapuh. Karena itu kami mengerjakan semuanya sebagai satu sistem, dengan satu penanggung jawab.",
  s1h:"Pemasangan CCTV",s1p:"Survei titik rawan, pemilihan kamera, instalasi rapi, dan akses dari HP.",
@@ -745,7 +745,7 @@ id:{
  extras:{cortex:"CortexCam AI",inet:"Bantu internet",vlan:"Wi-Fi tamu terpisah"},
  bom:["Access point","Kamera","Port PoE","Perangkat CortexCam"],
  bp_note:"Ini perkiraan awal untuk bahan diskusi, bukan penawaran harga. Desain final ditentukan setelah survei lokasi.",
- bp_send:"Kirim blueprint ini via WhatsApp",bp_ask:"Diskusikan dengan Osso",
+ bp_send:"Kirim blueprint ini via WhatsApp",bp_ask:"Diskusikan dengan Paula",
  bp_wa:"Halo EBO TECH, saya mau konsultasi. Perkiraan dari Blueprint Builder di website:",
  fd_tag:"// founder",fd_h:"Di balik backbone: orang yang mengerti klien dan jaringan.",
  fd_p:"EBO TECH didirikan oleh seseorang yang bertahun-tahun berada di sisi klien proyek ISP dan system integrator, lalu memutuskan membangun solusinya sendiri.",
@@ -774,10 +774,10 @@ id:{
   ["Merek apa yang dipakai?","Kami memasang merek seperti Hikvision, Dahua, EZVIZ, Ruijie/Reyee, dan kabel Belden, disesuaikan dengan kebutuhan dan anggaran."],
   ["Kapan deteksi api & banjir tersedia?","Modulnya sedang dalam tahap uji. Kami akan mengumumkannya setelah teruji di lapangan. Hubungi kami jika lokasi Anda rawan banjir agar masuk daftar prioritas."],
   ["Area mana yang dilayani?","Bali. Untuk lokasi di luar area biasa kami, hubungi dulu lewat WhatsApp."],
-  ["Apa itu Osso dan Oyyo?","Osso adalah asisten AI di website ini untuk menjawab pertanyaan awal. Oyyo adalah asisten CortexCam di Telegram untuk klien yang sudah terpasang."]
+  ["Apa itu Paula dan Oyyo?","Paula adalah asisten AI di website ini untuk menjawab pertanyaan awal. Oyyo adalah asisten CortexCam di Telegram untuk klien yang sudah terpasang."]
  ],
  ct_tag:"// kontak",ct_h:"Mulai dari satu pesan.",ct_p:"Ceritakan lokasi dan kebutuhan Anda. Kami balas secepatnya lewat WhatsApp atau email.",
- ct_osso:"Chat dengan Osso",ct_osso2:"asisten AI · 24 jam",ct_area:"Melayani Bali. Survei dijadwalkan lewat WhatsApp.",
+ ct_paula:"Chat dengan Paula",ct_paula2:"asisten AI · 24 jam",ct_area:"Melayani Bali. Survei dijadwalkan lewat WhatsApp.",
  lf_name:"Nama",lf_wa:"No. WhatsApp",lf_svc:"Kebutuhan",lf_loc:"Lokasi (area)",lf_msg:"Ceritakan singkat",lf_send:"Kirim & lanjut ke WhatsApp",
  lf_ok:"✓ Terima kasih! Pesan Anda kami terima. WhatsApp sedang dibuka.",
  svcs:["Pemasangan CCTV","Jaringan & Access Point","Konektivitas Internet","CortexCam (upgrade CCTV pintar)","Paket lengkap","Lainnya"],
@@ -787,18 +787,18 @@ id:{
  topo:{isp:"<b>ISP</b>: kami bantu pilih & koordinasikan provider internet di lokasi Anda.",router:"<b>Router</b>: gerbang jaringan, failover, dan pembagian bandwidth.",switch:"<b>PoE Switch</b>: satu kabel untuk data dan daya kamera/AP.",ap:"<b>Access Point</b>: Wi-Fi Ruijie/Reyee dengan denah jangkauan.",cam:"<b>Kamera</b>: IP maupun analog, kamera lama pun bisa diajak pintar.",nvr:"<b>NVR/DVR</b>: rekaman 24 jam tetap di lokasi Anda.",brain:"<b>CortexCam</b>: AI lokal yang membaca kejadian, bukan sekadar gerakan.",oyyo:"<b>Oyyo</b>: asisten Telegram yang melapor dan bisa ditanya."},
  topo0:"Arahkan kursor / ketuk node untuk melihat perannya.",
  term_hello:"Ketik 'help' atau pilih perintah di bawah.",
- chat:{fab:"Tanya Osso",title:"Osso · Asisten EBO TECH",sub:"AI · biasanya membalas dalam hitungan detik",send:"Kirim",ph:"Tulis pertanyaan Anda…",typing:"Osso sedang mengetik…",
-  hello:"Halo! 👋 Saya Osso, asisten AI EBO TECH. Tanyakan soal CCTV, jaringan & Wi-Fi, internet, atau CortexCam. Kalau sudah siap, saya sambungkan ke tim lewat WhatsApp.",
+ chat:{fab:"Tanya Paula",title:"Paula · Asisten EBO TECH",sub:"AI · biasanya membalas dalam hitungan detik",send:"Kirim",ph:"Tulis pertanyaan Anda…",typing:"Paula sedang mengetik…",
+  hello:"Halo! 👋 Saya Paula, asisten AI EBO TECH. Tanyakan soal CCTV, jaringan & Wi-Fi, internet, atau CortexCam. Kalau sudah siap, saya sambungkan ke tim lewat WhatsApp.",
   chips:["Apa itu CortexCam?","CCTV lama bisa pintar?","Wi-Fi villa saya lemot","Cara minta survei?"],
-  wa:"💬 Lanjut di WhatsApp",em:"✉️ Kirim email",err:"Maaf, Osso sedang tidak tersambung. Silakan hubungi tim kami lewat WhatsApp atau email.",
-  foot:"Asisten AI dapat keliru. Harga & jadwal final dikonfirmasi tim lewat WhatsApp.",waIntro:"Halo EBO TECH, saya baru tanya Osso di website:",subject:"Pertanyaan dari website EBO TECH",you:"Saya",bot:"Osso",bpq:"Saya baru membuat blueprint di website: "}
+  wa:"💬 Lanjut di WhatsApp",em:"✉️ Kirim email",err:"Maaf, Paula sedang tidak tersambung. Silakan hubungi tim kami lewat WhatsApp atau email.",
+  foot:"Asisten AI dapat keliru. Harga & jadwal final dikonfirmasi tim lewat WhatsApp.",waIntro:"Halo EBO TECH, saya baru tanya Paula di website:",subject:"Pertanyaan dari website EBO TECH",you:"Saya",bot:"Paula",bpq:"Saya baru membuat blueprint di website: "}
 },
 en:{
  nav1:"Services",nav2:"Smart-o-Meter",nav3:"CortexCam",nav4:"Blueprint",nav5:"Founder",nav6:"Projects",nav7:"Contact",
  hero_tag:"Bali · CCTV · Networks · Local AI",
  hero_h1a:"We build the",hero_h1b:"digital backbone of your property.",
  hero_lead:"One team for CCTV, Wi-Fi & access points, internet connectivity, and CortexCam: AI that turns ordinary CCTV into a guard that reports to you on Telegram. For villas, hotels, homes, guesthouses, and offices in Bali.",
- hero_cta1:"Design my blueprint →",hero_cta2:"Ask Osso (AI)",
+ hero_cta1:"Design my blueprint →",hero_cta2:"Ask Paula (AI)",
  svc_tag:"// services",svc_h:"From the first cable to the first alert.",
  svc_p:"Great cameras are useless on a fragile network. That's why we build everything as one system, with one team accountable.",
  s1h:"CCTV Installation",s1p:"Risk-point survey, camera selection, clean installation, and phone access.",
@@ -850,7 +850,7 @@ en:{
  extras:{cortex:"CortexCam AI",inet:"Internet help",vlan:"Separate guest Wi-Fi"},
  bom:["Access points","Cameras","PoE ports","CortexCam device"],
  bp_note:"This is an initial estimate for discussion, not a price quote. The final design is set after a site survey.",
- bp_send:"Send this blueprint via WhatsApp",bp_ask:"Discuss with Osso",
+ bp_send:"Send this blueprint via WhatsApp",bp_ask:"Discuss with Paula",
  bp_wa:"Hi EBO TECH, I'd like a consultation. Estimate from the website Blueprint Builder:",
  fd_tag:"// founder",fd_h:"Behind the backbone: someone who understands clients and networks.",
  fd_p:"EBO TECH was founded by someone who spent years on the client side of ISP and system-integrator projects, then decided to build the solution from the ground up.",
@@ -879,10 +879,10 @@ en:{
   ["Which brands do you use?","We install brands like Hikvision, Dahua, EZVIZ, Ruijie/Reyee, and Belden cabling, matched to your needs and budget."],
   ["When will fire & flood detection be available?","The modules are in testing. We'll announce them once field-tested. Contact us if your site is flood-prone to join the priority list."],
   ["Which areas do you serve?","Bali. For locations outside our usual area, message us on WhatsApp first."],
-  ["What are Osso and Oyyo?","Osso is the AI assistant on this website for first questions. Oyyo is CortexCam's Telegram assistant for installed clients."]
+  ["What are Paula and Oyyo?","Paula is the AI assistant on this website for first questions. Oyyo is CortexCam's Telegram assistant for installed clients."]
  ],
  ct_tag:"// contact",ct_h:"It starts with one message.",ct_p:"Tell us about your site and needs. We'll reply as soon as we can on WhatsApp or email.",
- ct_osso:"Chat with Osso",ct_osso2:"AI assistant · 24/7",ct_area:"Serving Bali. Surveys are scheduled via WhatsApp.",
+ ct_paula:"Chat with Paula",ct_paula2:"AI assistant · 24/7",ct_area:"Serving Bali. Surveys are scheduled via WhatsApp.",
  lf_name:"Name",lf_wa:"WhatsApp no.",lf_svc:"Need",lf_loc:"Location (area)",lf_msg:"Tell us briefly",lf_send:"Send & continue on WhatsApp",
  lf_ok:"✓ Thank you! We received your message. Opening WhatsApp.",
  svcs:["CCTV installation","Network & Access Points","Internet connectivity","CortexCam (smart CCTV upgrade)","Full package","Other"],
@@ -892,11 +892,11 @@ en:{
  topo:{isp:"<b>ISP</b>: we help choose & coordinate internet providers at your site.",router:"<b>Router</b>: network gateway, failover, and bandwidth control.",switch:"<b>PoE Switch</b>: one cable for data and power to cameras/APs.",ap:"<b>Access Point</b>: Ruijie/Reyee Wi-Fi with a coverage plan.",cam:"<b>Camera</b>: IP or analog; even old cameras can get smart.",nvr:"<b>NVR/DVR</b>: 24/7 recording stays at your site.",brain:"<b>CortexCam</b>: local AI that reads events, not just motion.",oyyo:"<b>Oyyo</b>: Telegram assistant that reports and answers."},
  topo0:"Hover / tap a node to see its role.",
  term_hello:"Type 'help' or pick a command below.",
- chat:{fab:"Ask Osso",title:"Osso · EBO TECH Assistant",sub:"AI · usually replies in seconds",send:"Send",ph:"Type your question…",typing:"Osso is typing…",
-  hello:"Hi! 👋 I'm Osso, EBO TECH's AI assistant. Ask me about CCTV, networks & Wi-Fi, internet, or CortexCam. When you're ready, I'll connect you to the team on WhatsApp.",
+ chat:{fab:"Ask Paula",title:"Paula · EBO TECH Assistant",sub:"AI · usually replies in seconds",send:"Send",ph:"Type your question…",typing:"Paula is typing…",
+  hello:"Hi! 👋 I'm Paula, EBO TECH's AI assistant. Ask me about CCTV, networks & Wi-Fi, internet, or CortexCam. When you're ready, I'll connect you to the team on WhatsApp.",
   chips:["What is CortexCam?","Can old CCTV get smart?","My villa Wi-Fi is slow","How do I book a survey?"],
-  wa:"💬 Continue on WhatsApp",em:"✉️ Send email",err:"Sorry, Osso is not connected right now. Please contact our team on WhatsApp or email.",
-  foot:"AI assistant may make mistakes. Final price & schedule are confirmed by our team on WhatsApp.",waIntro:"Hi EBO TECH, I just asked Osso on your website:",subject:"Question from the EBO TECH website",you:"Me",bot:"Osso",bpq:"I just made a blueprint on your website: "}
+  wa:"💬 Continue on WhatsApp",em:"✉️ Send email",err:"Sorry, Paula is not connected right now. Please contact our team on WhatsApp or email.",
+  foot:"AI assistant may make mistakes. Final price & schedule are confirmed by our team on WhatsApp.",waIntro:"Hi EBO TECH, I just asked Paula on your website:",subject:"Question from the EBO TECH website",you:"Me",bot:"Paula",bpq:"I just made a blueprint on your website: "}
 }};
 
 /* ===================== CORE ===================== */
@@ -992,7 +992,7 @@ renders.push(() => {
   $("#fdBadges").innerHTML = t("badges").map(b => `<span>${esc(b)}</span>`).join("");
   $("#timeline").innerHTML = t("tl").map(x => `<div class="it${x[3]?" now":""}"><span class="yr">${esc(x[0])}</span><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div>`).join("");
   $("#faqList").innerHTML = t("faq").map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
-  $("#ftLog").textContent = "[STATUS: SUCCESS] | [ACTIVE AGENT: OSSO] | [SKILL: WEB] | " + (L==="id" ? "situs online" : "site online");
+  $("#ftLog").textContent = "[STATUS: SUCCESS] | [ACTIVE AGENT: PAULA] | [SKILL: WEB] | " + (L==="id" ? "situs online" : "site online");
 });
 
 /* telegram demo loop */
@@ -1137,7 +1137,7 @@ renders.push(() => {
 async function postLead(data){
   try{
     const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
-    await fetch(OSSO_API("/api/osso-lead"), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data), signal:ctl.signal});
+    await fetch(PAULA_API("/api/paula-lead"), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data), signal:ctl.signal});
   }catch(_){}
 }
 $("#leadForm").addEventListener("submit", e => {
@@ -1150,12 +1150,12 @@ $("#leadForm").addEventListener("submit", e => {
 });
 
 $("#yr").textContent = new Date().getFullYear();
-function OSSO_API(p){
-  return (/\.ts\.net$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && location.port === "8443" ? p : OSSO_SERVER + p;
+function PAULA_API(p){
+  return (/\.ts\.net$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && location.port === "10000" ? p : PAULA_SERVER + p;
 }
 </script>
 <script>
-/* ===================== OSSO CHAT ===================== */
+/* ===================== PAULA CHAT ===================== */
 (function(){
   const chat = $("#chat"), log = $("#chatLog"), input = $("#chatInput"), send = $("#chatSend"), fab = $("#chatFab");
   const history = []; let started = false, busy = false;
@@ -1178,12 +1178,12 @@ function OSSO_API(p){
   function add(text, who){ const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
   function open(){ chat.classList.add("open"); fab.setAttribute("aria-expanded","true"); if(!started){ started = true; add(c("hello"), "bot"); } setTimeout(() => input.focus(), 50); }
   function close(){ chat.classList.remove("open"); fab.setAttribute("aria-expanded","false"); fab.focus(); }
-  window.openOsso = (q) => { open(); if(q){ input.value = q; ask(); } };
+  window.openPaula = (q) => { open(); if(q){ input.value = q; ask(); } };
   fab.onclick = () => chat.classList.contains("open") ? close() : open();
   $("#chatClose").onclick = close;
   $("#heroAsk").onclick = () => open();
-  $("#ctOsso").onclick = e => { e.preventDefault(); open(); };
-  $("#bpAsk").onclick = () => openOsso(c("bpq") + ($("#bpWa").dataset.summary || ""));
+  $("#ctPaula").onclick = e => { e.preventDefault(); open(); };
+  $("#bpAsk").onclick = () => openPaula(c("bpq") + ($("#bpWa").dataset.summary || ""));
   document.addEventListener("keydown", e => { if(e.key === "Escape" && chat.classList.contains("open")) close(); });
   $("#chatChips").addEventListener("click", e => { const b = e.target.closest("button"); if(b){ input.value = b.textContent; ask(); } });
   $("#chatForm").addEventListener("submit", e => { e.preventDefault(); ask(); });
@@ -1195,7 +1195,7 @@ function OSSO_API(p){
     let reply = null;
     try{
       const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 45000);
-      const r = await fetch(OSSO_API("/api/osso"), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({lang:L, messages:history.slice(-10)}), signal:ctl.signal});
+      const r = await fetch(PAULA_API("/api/paula"), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({lang:L, messages:history.slice(-10)}), signal:ctl.signal});
       clearTimeout(to);
       const j = await r.json(); reply = j.reply || null;
     }catch(_){}
