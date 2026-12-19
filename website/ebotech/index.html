@@ -278,6 +278,7 @@ input[type=range].lv{width:100%;accent-color:var(--cyan);height:28px;cursor:poin
 .proj header p{margin:0;color:var(--muted);font-size:15px}
 .proj header em{font:600 12px var(--mono);font-style:normal;color:var(--cyan);border:1px solid rgba(63,208,255,.35);border-radius:999px;padding:6px 10px;white-space:nowrap}
 .pgal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.proj+.proj{margin-top:22px}
 .pg{position:relative;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:#06101d;aspect-ratio:4/3}
 .pg img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .pg:hover img{transform:scale(1.05)}
@@ -707,6 +708,22 @@ const PAULA_SERVER = "https://desktop-omba5hb.tail3e1495.ts.net:8443/ebotech";
      ket:{id:"Jaringan mesh 3 AP Ruijie, NVR 1 TB, notifikasi Telegram.",en:"3 Ruijie mesh APs, 1 TB NVR, Telegram alerts."} },
    Jangan cantumkan nama/alamat klien tanpa izin klien. */
 const REFERENSI = [
+  { nama:"Rhythm & Rumble Hostel · Canggu",
+    jenis:{id:"CCTV, Fiber & Jaringan · Hostel",en:"CCTV, Fiber & Network · Hostel"},
+    ket:{id:"Survei titik kamera, penyambungan fiber optik, penarikan kabel, pemasangan kamera indoor dan outdoor, hingga penataan perangkat rekam dan jaringan.",
+         en:"Camera-point survey, fiber optic splicing, cabling, indoor and outdoor camera installation, and a tidy setup of recording and network devices."},
+    galeri:[
+      {src:"referensi/rr-01", cap:{id:"Bangunan hostel pada malam hari",en:"The hostel at night"}},
+      {src:"referensi/rr-02", cap:{id:"Bangunan saat tahap pengerjaan",en:"The building during the works"}},
+      {src:"referensi/rr-03", cap:{id:"Survei & penandaan titik kamera",en:"Survey & marking camera points"}},
+      {src:"referensi/rr-04", cap:{id:"Penyambungan fiber optik",en:"Fiber optic splicing"}},
+      {src:"referensi/rr-05", cap:{id:"Penarikan kabel di koridor",en:"Cabling the corridor"}},
+      {src:"referensi/rr-06", cap:{id:"Pemasangan kamera malam hari",en:"Mounting a camera at night"}},
+      {src:"referensi/rr-07", cap:{id:"Perangkat rekam & jaringan di ruang kantor",en:"Recording & network devices in the office"}},
+      {src:"referensi/rr-08", cap:{id:"Perangkat jaringan di braket dinding",en:"Network device on a wall bracket"}},
+      {src:"referensi/rr-09", cap:{id:"Jalur kabel tertata rapi",en:"Neatly routed cabling"}},
+      {src:"referensi/rr-10", cap:{id:"Titik daya perangkat tertata",en:"Organised device power point"}}
+    ] },
   { nama:"Adithya Linda Residence",
     jenis:{id:"CCTV & Jaringan · Residence",en:"CCTV & Network · Residence"},
     ket:{id:"Dikerjakan sejak tahap konstruksi: survei, penarikan kabel, rak jaringan 6U dengan NVR Hikvision dan switch, pemasangan kamera, hingga pantauan multi-kamera dari HP.",
