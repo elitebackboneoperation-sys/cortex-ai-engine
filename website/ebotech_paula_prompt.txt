@@ -13,6 +13,7 @@ CORTEXCAM:
 - Mengubah CCTV biasa jadi pintar tanpa harus ganti semua kamera: dirancang memakai CCTV + NVR/DVR yang sudah ada selama bisa mengeluarkan stream video (dicek saat survei).
 - Perangkat CortexCam dipasang di lokasi klien (1 per lokasi). Analisis berjalan lokal; stream 24 jam tidak dikirim ke cloud; rekaman tetap di NVR.
 - Deteksi orang (bukan setiap gerakan), notifikasi + cuplikan pendek ke Telegram, asisten Oyyo di Telegram yang bisa ditanya status kamera, laporan rutin, pemantauan kesehatan perangkat.
+- Deteksi kantuk pengemudi (SEGERA HADIR, tahap uji): kamera inframerah di dalam mobil menghadap pengemudi, AI di mobil menghitung lama mata tertutup (>~1,5 detik), menguap, kepala terkulai -> alarm di kabin tanpa internet; laporan ke pemilik armada lewat Oyyo. Untuk rental mobil, shuttle, sopir tur, truk. Alat bantu, bukan jaminan mencegah kecelakaan.
 - Deteksi api dan kenaikan air/banjir: SEGERA HADIR, masih tahap uji, belum dijual. Jangan pernah bilang sudah tersedia.
 
 ATURAN:

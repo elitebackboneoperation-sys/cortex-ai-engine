@@ -292,6 +292,44 @@ input[type=range].lv{width:100%;accent-color:var(--cyan);height:28px;cursor:poin
 .lb button{position:absolute;background:rgba(14,32,56,.85);border:1px solid var(--line);color:var(--ink);width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
 .lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
 
+/* FITUR */
+.fx{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.fx-tabs{display:flex;flex-direction:column;gap:8px}
+.fx-tabs button{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(10,24,44,.7);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;font:600 15px var(--sans);transition:border-color .15s,background .15s}
+.fx-tabs button em{font-style:normal;font-size:22px;width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:10px;background:rgba(63,208,255,.1);border:1px solid rgba(63,208,255,.25)}
+.fx-tabs button small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;margin-top:2px;color:var(--green)}
+.fx-tabs button small.s{color:var(--amber)}
+.fx-tabs button[aria-selected=true]{border-color:var(--cyan);background:rgba(63,208,255,.1);box-shadow:0 0 0 1px var(--cyan) inset}
+.fx-stage{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,rgba(20,44,76,.6),rgba(10,24,44,.6))}
+.fx-sim{position:relative;aspect-ratio:16/9;background:#050b14;border-bottom:1px solid var(--line)}
+.fx-sim svg{position:absolute;inset:0;width:100%;height:100%}
+.fx-info{padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.fx-info h3{font-size:24px;margin:6px 0 10px}
+.fx-info .st{font:700 11px var(--mono);letter-spacing:.1em;padding:4px 8px;border-radius:6px;background:rgba(61,255,168,.12);color:var(--green);border:1px solid rgba(61,255,168,.35)}
+.fx-info .st.s{background:rgba(255,181,71,.12);color:var(--amber);border-color:rgba(255,181,71,.4)}
+.fx-info h4{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.fx-info p{color:var(--muted);margin:0 0 12px}
+.fx-info ol{margin:0;padding:0;list-style:none;counter-reset:fx}
+.fx-info ol li{position:relative;padding:0 0 12px 38px;color:#d6e4f5;font-size:15px}
+.fx-info ol li::before{counter-increment:fx;content:counter(fx);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 12px var(--mono);color:#04121f;background:var(--cyan)}
+.fx-info .for{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fx-info .for span{font:500 12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--muted)}
+.fx-info .warn{font-size:13px;color:#ffd9a0;border-left:3px solid var(--amber);padding:6px 10px;background:rgba(255,181,71,.06);border-radius:0 8px 8px 0;margin-top:10px}
+@media(max-width:980px){.fx{grid-template-columns:1fr}.fx-tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}.fx-tabs button{flex:none}.fx-info{grid-template-columns:1fr}}
+/* sim animations */
+@keyframes fxWalk{from{transform:translateX(-140px)}to{transform:translateX(560px)}}
+@keyframes fxCat{from{transform:translateX(120px)}to{transform:translateX(-420px)}}
+@keyframes fxToast{0%,38%{opacity:0;transform:translateY(10px)}45%,80%{opacity:1;transform:none}90%,100%{opacity:0}}
+@keyframes fxPop{0%,30%{opacity:0;transform:scale(.9)}40%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes fxOff{0%,30%{opacity:0}35%,100%{opacity:1}}
+@keyframes fxBlinkR{50%{opacity:.25}}
+@keyframes fxFlame{0%,15%{transform:scale(0)}55%,100%{transform:scale(1)}}
+@keyframes fxFlick{to{transform:scaleY(1.12) skewX(-4deg)}}
+@keyframes fxSmoke{from{transform:translate(0,0);opacity:.55}to{transform:translate(-30px,-150px);opacity:0}}
+@keyframes fxRoi{0%,45%{opacity:0}52%,100%{opacity:1}}
+@keyframes fxWater{0%{transform:scaleY(.12)}85%,100%{transform:scaleY(1)}}
+.fx-anim *{transform-box:fill-box}
+
 /* FAQ */
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .faq details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(10,24,44,.6)}
@@ -358,6 +396,7 @@ footer .log{font:12px var(--mono);color:#6f86a3}
     <div class="navlinks" id="navlinks">
       <a href="#layanan" data-i18n="nav1"></a>
       <a href="#smart" data-i18n="nav2"></a>
+      <a href="#fitur" data-i18n="nav2b"></a>
       <a href="#cortexcam" data-i18n="nav3"></a>
       <a href="#blueprint" data-i18n="nav4"></a>
       <a href="#founder" data-i18n="nav5"></a>
@@ -500,6 +539,24 @@ footer .log{font:12px var(--mono);color:#6f86a3}
         <input class="lv" id="lv" type="range" min="0" max="4" value="0" step="1" aria-label="Level">
       </div>
       <div class="lvinfo card" id="lvInfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR CORTEXCAM -->
+<section id="fitur">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag" data-i18n="fx_tag"></span>
+      <h2 style="margin-top:14px" data-i18n="fx_h"></h2>
+      <p data-i18n="fx_p"></p>
+    </div>
+    <div class="fx reveal">
+      <div class="fx-tabs" id="fxTabs" role="tablist"></div>
+      <div class="fx-stage">
+        <div class="fx-sim" id="fxSim" aria-hidden="true"></div>
+        <div class="fx-info" id="fxInfo" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -761,7 +818,7 @@ const REFERENSI = [
 /* ===================== I18N ===================== */
 const T = {
 id:{
- nav1:"Layanan",nav2:"Smart-o-Meter",nav3:"CortexCam",nav4:"Blueprint",nav5:"Founder",nav6:"Proyek",nav7:"Kontak",
+ nav1:"Layanan",nav2:"Smart-o-Meter",nav2b:"Fitur",nav3:"CortexCam",nav4:"Blueprint",nav5:"Founder",nav6:"Proyek",nav7:"Kontak",
  hero_tag:"Bali · CCTV · Jaringan · AI lokal",
  hero_h1a:"Kami membangun",hero_h1b:"tulang punggung digital properti Anda.",
  hero_lead:"Satu tim untuk CCTV, Wi-Fi & access point, koneksi internet, sampai CortexCam: AI yang mengubah CCTV biasa menjadi penjaga yang bisa melapor lewat Telegram. Untuk villa, hotel, rumah, kos, dan kantor di Bali.",
@@ -775,7 +832,7 @@ id:{
  s3h:"Konektivitas Internet",s3p:"Kami bantu memilih dan mengoordinasikan penyedia internet yang tersedia di lokasi Anda, lalu menyambungkannya dengan benar.",
  s3l:["Cek ketersediaan provider di lokasi","Koordinasi pemasangan dengan ISP","Router, failover, & pembagian bandwidth","Pengalaman langsung di dunia ISP"],
  s4p:"Upgrade CCTV yang sudah ada menjadi pintar: deteksi orang, notifikasi Telegram, dan asisten Oyyo.",
- s4l:["Bekerja dengan NVR/DVR yang ada*","AI berjalan lokal di lokasi","Notifikasi & laporan via Telegram","Deteksi api & banjir: segera hadir"],
+ s4l:["Bekerja dengan NVR/DVR yang ada*","AI berjalan lokal di lokasi","Notifikasi & laporan via Telegram","Api, banjir & kantuk pengemudi: segera hadir"],
  flow:[["Survei","Cek lokasi, kebutuhan, dan risiko."],["Blueprint","Topologi, titik kamera, dan AP di atas kertas."],["Instalasi","Kabel rapi, perangkat terpasang."],["Uji & serah terima","Tes bersama Anda, akses diserahkan."],["Pantau","Kesehatan perangkat dipantau, CortexCam aktif."]],
  som_tag:"// smart-o-meter",som_h:"Geser: dari CCTV biasa ke CCTV pintar.",
  som_p:"Banyak CCTV hanya merekam, lalu baru ditonton setelah kejadian. Geser tuasnya dan lihat apa yang berubah di setiap tingkat.",
@@ -843,7 +900,7 @@ id:{
   ["Berapa biayanya?","Tergantung jumlah titik, kondisi lokasi, dan perangkat. Gunakan Blueprint Builder untuk perkiraan awal, lalu kirim ke kami lewat WhatsApp. Penawaran resmi diberikan setelah survei."],
   ["Apakah EBO TECH bisa menyediakan internet?","Kami membantu memilih dan mengoordinasikan penyedia internet yang tersedia di lokasi Anda, lalu memasang router dan jaringan di dalamnya dengan benar."],
   ["Merek apa yang dipakai?","Kami memasang merek seperti Hikvision, Dahua, EZVIZ, Ruijie/Reyee, dan kabel Belden, disesuaikan dengan kebutuhan dan anggaran."],
-  ["Kapan deteksi api & banjir tersedia?","Modulnya sedang dalam tahap uji. Kami akan mengumumkannya setelah teruji di lapangan. Hubungi kami jika lokasi Anda rawan banjir agar masuk daftar prioritas."],
+  ["Kapan deteksi api, banjir, dan kantuk pengemudi tersedia?","Ketiganya sedang dalam tahap uji. Kami akan mengumumkannya setelah teruji di lapangan. Hubungi kami jika lokasi Anda rawan banjir agar masuk daftar prioritas."],
   ["Area mana yang dilayani?","Bali. Untuk lokasi di luar area biasa kami, hubungi dulu lewat WhatsApp."],
   ["Apa itu Paula dan Oyyo?","Paula adalah asisten AI di website ini untuk menjawab pertanyaan awal. Oyyo adalah asisten CortexCam di Telegram untuk klien yang sudah terpasang."]
  ],
@@ -854,7 +911,7 @@ id:{
  svcs:["Pemasangan CCTV","Jaringan & Access Point","Konektivitas Internet","CortexCam (upgrade CCTV pintar)","Paket lengkap","Lainnya"],
  lf_wa_intro:"Halo EBO TECH, saya isi formulir di website:",
  ft:"CCTV · Jaringan · Internet · CortexCam AI",
- tick:["[OK] backbone online","[OK] cortexcam: inference lokal aktif","[OK] stream 24 jam: tetap di lokasi","[OK] oyyo: siap di Telegram","[..] modul api & banjir: tahap uji"],
+ tick:["[OK] backbone online","[OK] cortexcam: inference lokal aktif","[OK] stream 24 jam: tetap di lokasi","[OK] oyyo: siap di Telegram","[..] modul api, banjir & kantuk: tahap uji"],
  topo:{isp:"<b>ISP</b>: kami bantu pilih & koordinasikan provider internet di lokasi Anda.",router:"<b>Router</b>: gerbang jaringan, failover, dan pembagian bandwidth.",switch:"<b>PoE Switch</b>: satu kabel untuk data dan daya kamera/AP.",ap:"<b>Access Point</b>: Wi-Fi Ruijie/Reyee dengan denah jangkauan.",cam:"<b>Kamera</b>: IP maupun analog, kamera lama pun bisa diajak pintar.",nvr:"<b>NVR/DVR</b>: rekaman 24 jam tetap di lokasi Anda.",brain:"<b>CortexCam</b>: AI lokal yang membaca kejadian, bukan sekadar gerakan.",oyyo:"<b>Oyyo</b>: asisten Telegram yang melapor dan bisa ditanya."},
  topo0:"Arahkan kursor / ketuk node untuk melihat perannya.",
  term_hello:"Ketik 'help' atau pilih perintah di bawah.",
@@ -865,7 +922,7 @@ id:{
   foot:"Asisten AI dapat keliru. Harga & jadwal final dikonfirmasi tim lewat WhatsApp.",waIntro:"Halo EBO TECH, saya baru tanya Paula di website:",subject:"Pertanyaan dari website EBO TECH",you:"Saya",bot:"Paula",bpq:"Saya baru membuat blueprint di website: "}
 },
 en:{
- nav1:"Services",nav2:"Smart-o-Meter",nav3:"CortexCam",nav4:"Blueprint",nav5:"Founder",nav6:"Projects",nav7:"Contact",
+ nav1:"Services",nav2:"Smart-o-Meter",nav2b:"Features",nav3:"CortexCam",nav4:"Blueprint",nav5:"Founder",nav6:"Projects",nav7:"Contact",
  hero_tag:"Bali · CCTV · Networks · Local AI",
  hero_h1a:"We build the",hero_h1b:"digital backbone of your property.",
  hero_lead:"One team for CCTV, Wi-Fi & access points, internet connectivity, and CortexCam: AI that turns ordinary CCTV into a guard that reports to you on Telegram. For villas, hotels, homes, guesthouses, and offices in Bali.",
@@ -879,7 +936,7 @@ en:{
  s3h:"Internet Connectivity",s3p:"We help you choose and coordinate the internet providers available at your location, then connect everything properly.",
  s3l:["Provider availability check on site","Installation coordination with ISPs","Router, failover & bandwidth control","Hands-on ISP industry experience"],
  s4p:"Upgrade your existing CCTV into smart CCTV: person detection, Telegram alerts, and the Oyyo assistant.",
- s4l:["Works with your existing NVR/DVR*","AI runs locally on site","Alerts & reports via Telegram","Fire & flood detection: coming soon"],
+ s4l:["Works with your existing NVR/DVR*","AI runs locally on site","Alerts & reports via Telegram","Fire, flood & driver drowsiness: coming soon"],
  flow:[["Survey","Site visit, needs, and risks."],["Blueprint","Topology, camera and AP points on paper."],["Install","Clean cabling, devices mounted."],["Test & handover","Tested together, access handed over."],["Monitor","Device health watched, CortexCam on."]],
  som_tag:"// smart-o-meter",som_h:"Slide it: from ordinary CCTV to smart CCTV.",
  som_p:"Most CCTV only records, and footage gets watched after something already happened. Move the slider and see what changes at each level.",
@@ -947,7 +1004,7 @@ en:{
   ["How much does it cost?","It depends on the number of points, site conditions, and devices. Use the Blueprint Builder for an initial estimate, then send it to us on WhatsApp. A formal quote follows the survey."],
   ["Can EBO TECH provide internet?","We help you choose and coordinate the internet providers available at your location, then set up the router and the network inside properly."],
   ["Which brands do you use?","We install brands like Hikvision, Dahua, EZVIZ, Ruijie/Reyee, and Belden cabling, matched to your needs and budget."],
-  ["When will fire & flood detection be available?","The modules are in testing. We'll announce them once field-tested. Contact us if your site is flood-prone to join the priority list."],
+  ["When will fire, flood and driver drowsiness detection be available?","All three are in testing. We'll announce them once field-tested. Contact us if your site is flood-prone to join the priority list."],
   ["Which areas do you serve?","Bali. For locations outside our usual area, message us on WhatsApp first."],
   ["What are Paula and Oyyo?","Paula is the AI assistant on this website for first questions. Oyyo is CortexCam's Telegram assistant for installed clients."]
  ],
@@ -958,7 +1015,7 @@ en:{
  svcs:["CCTV installation","Network & Access Points","Internet connectivity","CortexCam (smart CCTV upgrade)","Full package","Other"],
  lf_wa_intro:"Hi EBO TECH, I filled in the form on your website:",
  ft:"CCTV · Networks · Internet · CortexCam AI",
- tick:["[OK] backbone online","[OK] cortexcam: local inference active","[OK] 24/7 stream: stays on site","[OK] oyyo: ready on Telegram","[..] fire & flood modules: in testing"],
+ tick:["[OK] backbone online","[OK] cortexcam: local inference active","[OK] 24/7 stream: stays on site","[OK] oyyo: ready on Telegram","[..] fire, flood & drowsiness modules: in testing"],
  topo:{isp:"<b>ISP</b>: we help choose & coordinate internet providers at your site.",router:"<b>Router</b>: network gateway, failover, and bandwidth control.",switch:"<b>PoE Switch</b>: one cable for data and power to cameras/APs.",ap:"<b>Access Point</b>: Ruijie/Reyee Wi-Fi with a coverage plan.",cam:"<b>Camera</b>: IP or analog; even old cameras can get smart.",nvr:"<b>NVR/DVR</b>: 24/7 recording stays at your site.",brain:"<b>CortexCam</b>: local AI that reads events, not just motion.",oyyo:"<b>Oyyo</b>: Telegram assistant that reports and answers."},
  topo0:"Hover / tap a node to see its role.",
  term_hello:"Type 'help' or pick a command below.",
@@ -1050,6 +1107,174 @@ renders.push(() => {
     }), {threshold:.5}).observe($("#screen"));
   }
 })();
+
+/* ===================== FITUR CORTEXCAM (simulasi) ===================== */
+const FX = [
+ {k:"orang", ico:"🧍", ok:1,
+  id:{n:"Deteksi orang", use:"Membedakan orang dari daun, bayangan, atau hewan, sehingga notifikasi yang Anda terima benar-benar penting.",
+      how:["Kamera mengirim gambar ke perangkat CortexCam di lokasi Anda.","Perangkat melihat ada gerakan di zona yang Anda tentukan, misalnya gerbang.","AI memeriksa: orang atau bukan? Hewan dan daun diabaikan.","Jika orang, cuplikan pendek dibuat dan notifikasi dikirim ke Telegram Anda."],
+      for:["Villa","Rumah","Kos","Kantor","Parkiran"]},
+  en:{n:"Person detection", use:"Tells people apart from leaves, shadows or animals, so the alerts you get actually matter.",
+      how:["The camera sends images to the CortexCam device at your site.","The device sees movement in a zone you choose, such as the gate.","The AI checks: is it a person? Animals and leaves are ignored.","If it's a person, a short clip is made and an alert goes to your Telegram."],
+      for:["Villa","Home","Guesthouse","Office","Parking"]}},
+ {k:"oyyo", ico:"💬", ok:1,
+  id:{n:"Notifikasi & asisten Oyyo", use:"Kejadian penting langsung sampai di HP Anda lewat Telegram, lengkap dengan cuplikan. Anda juga bisa bertanya ke Oyyo kapan saja.",
+      how:["CortexCam menandai kejadian penting.","Oyyo menyusun pesan singkat dan cuplikan.","Pesan dikirim ke Telegram pemilik atau pengelola yang terdaftar.","Rekaman lengkap 24 jam tetap aman di NVR lokasi."],
+      for:["Pemilik jarak jauh","Pengelola villa","Hostel"]},
+  en:{n:"Alerts & the Oyyo assistant", use:"Important events reach your phone on Telegram right away, with a clip. You can also ask Oyyo anything, anytime.",
+      how:["CortexCam flags an important event.","Oyyo writes a short message with a clip.","The message goes to the registered owner's or manager's Telegram.","The full 24/7 recording stays safe on the on-site NVR."],
+      for:["Remote owners","Villa managers","Hostels"]}},
+ {k:"sehat", ico:"🩺", ok:1,
+  id:{n:"Pantau kesehatan perangkat", use:"Kamera mati, kabel lepas, atau NVR berhenti merekam sering baru ketahuan saat rekaman dibutuhkan. CortexCam memeriksanya secara rutin.",
+      how:["Sistem memeriksa kamera dan NVR secara berkala.","Perangkat yang tidak merespons ditandai.","Jika berlanjut, Anda dan tim kami diberi tahu.","Tim kami menjadwalkan pengecekan atau perbaikan."],
+      for:["Semua lokasi","Properti besar","Banyak kamera"]},
+  en:{n:"Device health monitoring", use:"A dead camera, a loose cable or an NVR that stopped recording is often found only when footage is needed. CortexCam checks them regularly.",
+      how:["The system checks cameras and the NVR at regular intervals.","Devices that don't respond are flagged.","If it continues, you and our team are notified.","Our team schedules a check or a repair."],
+      for:["Every site","Large properties","Many cameras"]}},
+ {k:"api", ico:"🔥", ok:0,
+  id:{n:"Deteksi api & asap", use:"Peringatan dini saat kamera melihat tanda-tanda api, misalnya di dapur, gudang, atau area genset.",
+      how:["Gambar kamera diperiksa di perangkat lokal, tidak dikirim ke cloud.","Warna dan kecerahan khas api dicari di setiap bagian gambar.","Dicek ulang di beberapa gambar berurutan agar tidak keliru karena lampu.","Kandidat api dikirim kepada Anda untuk dikonfirmasi."],
+      for:["Dapur","Gudang","Genset","Villa"], warn:"Melengkapi, bukan menggantikan, detektor asap dan alat pemadam."},
+  en:{n:"Fire & smoke detection", use:"An early warning when a camera sees signs of fire, for example in a kitchen, storeroom or generator area.",
+      how:["Camera images are checked on the local device, not sent to the cloud.","Typical fire colours and brightness are searched across the image.","It's re-checked over several frames so lamps don't trigger it.","Fire candidates are sent to you to confirm."],
+      for:["Kitchen","Storeroom","Generator","Villa"], warn:"A complement to, not a replacement for, smoke detectors and extinguishers."}},
+ {k:"banjir", ico:"🌊", ok:0,
+  id:{n:"Kenaikan air & banjir", use:"Untuk rumah dan villa di area rawan banjir: tahu air naik sebelum masuk ke dalam.",
+      how:["Penanda kontras atau reflektor dipasang di tiang atau dinding yang terlihat kamera.","Kamera membandingkan kondisi saat ini dengan kondisi kering.","Saat penanda tertutup air, level siaga naik: jalan, lalu halaman, lalu kritis.","Peringatan dikirim per tingkat, dicek di beberapa gambar agar tidak keliru karena bayangan atau kendaraan."],
+      for:["Rumah","Villa","Gudang","Area rawan banjir"]},
+  en:{n:"Rising water & flood", use:"For homes and villas in flood-prone areas: know the water is rising before it gets inside.",
+      how:["A high-contrast or reflective marker is placed on a pole or wall the camera sees.","The camera compares the current view with the dry view.","As water covers the marker, the alert level rises: street, then yard, then critical.","An alert is sent at each level, checked over several frames so shadows or vehicles don't fool it."],
+      for:["Home","Villa","Warehouse","Flood-prone area"]}},
+ {k:"kantuk", ico:"😴", ok:0,
+  id:{n:"Deteksi kantuk pengemudi", use:"Untuk mobil rental, shuttle bandara, sopir tur, dan truk: alarm berbunyi saat pengemudi mulai tertidur.",
+      how:["Kamera inframerah kecil menghadap pengemudi, tetap bekerja di malam hari.","AI di dalam mobil membaca kelopak mata dan menghitung berapa lama mata tertutup.","Mata tertutup lebih dari ±1,5 detik, menguap, atau kepala terkulai memicu alarm di kabin, tanpa perlu internet.","Laporan kejadian dikirim ke pemilik armada lewat Oyyo."],
+      for:["Rental mobil","Shuttle bandara","Sopir tur","Truk"], warn:"Alat bantu peringatan dini, bukan jaminan mencegah kecelakaan."},
+  en:{n:"Driver drowsiness detection", use:"For rental cars, airport shuttles, tour drivers and trucks: an alarm sounds when the driver starts to fall asleep.",
+      how:["A small infrared camera faces the driver and keeps working at night.","AI inside the car reads the eyelids and times how long the eyes stay closed.","Eyes closed for more than about 1.5 seconds, yawning or a nodding head trigger an in-cabin alarm, no internet needed.","An event report goes to the fleet owner through Oyyo."],
+      for:["Car rental","Airport shuttle","Tour drivers","Trucks"], warn:"An early-warning aid, not a guarantee against accidents."}}
+];
+const FXT = {id:{tag:"// fitur cortexcam",h:"Lihat cara kerja setiap fitur.",p:"Pilih fitur di bawah. Simulasi menunjukkan apa yang dilihat sistem, lalu dijelaskan kegunaan dan cara kerjanya langkah demi langkah.",
+  ok:"TERSEDIA",soon:"SEGERA HADIR",use:"Kegunaan",how:"Cara kerja",for:"Cocok untuk",sim:"simulasi",
+  person:"ORANG 94%",animal:"HEWAN · diabaikan",sent:"🔔 Notifikasi dikirim ke Telegram",local:"AI LOKAL",gate:"CAM 02 · GERBANG",
+  tgmsg:"🚨 Orang di Gerbang, 02:14",tgclip:"Cuplikan 10 detik",nvr:"🔒 Video 24 jam tetap di NVR lokasi",
+  on:"online",off:"OFFLINE",rec:"merekam",hp:"⚠ CAM 03 offline > 5 menit. Oyyo memberi tahu Anda.",
+  fire:"KANDIDAT API · cek 3 gambar",fire2:"Dikirim untuk konfirmasi",kitchen:"CAM 05 · DAPUR",
+  s1:"SIAGA 1 · jalan",s2:"SIAGA 2 · halaman",s3:"SIAGA 3 · kritis",mark:"penanda",street:"CAM 01 · DEPAN",
+  eye:"Mata",open:"TERBUKA",closed:"TERTUTUP",safe:"AMAN",warn:"WASPADA",alarm:"ALARM!",ir:"KAMERA IR",closedfor:"tertutup"},
+ en:{tag:"// cortexcam features",h:"See how each feature works.",p:"Pick a feature below. The simulation shows what the system sees, then its use and how it works are explained step by step.",
+  ok:"AVAILABLE",soon:"COMING SOON",use:"What it's for",how:"How it works",for:"Good for",sim:"simulation",
+  person:"PERSON 94%",animal:"ANIMAL · ignored",sent:"🔔 Alert sent to Telegram",local:"LOCAL AI",gate:"CAM 02 · GATE",
+  tgmsg:"🚨 Person at the Gate, 02:14",tgclip:"10-second clip",nvr:"🔒 24/7 video stays on the on-site NVR",
+  on:"online",off:"OFFLINE",rec:"recording",hp:"⚠ CAM 03 offline > 5 min. Oyyo lets you know.",
+  fire:"FIRE CANDIDATE · 3-frame check",fire2:"Sent for confirmation",kitchen:"CAM 05 · KITCHEN",
+  s1:"ALERT 1 · street",s2:"ALERT 2 · yard",s3:"ALERT 3 · critical",mark:"marker",street:"CAM 01 · FRONT",
+  eye:"Eyes",open:"OPEN",closed:"CLOSED",safe:"SAFE",warn:"WATCH",alarm:"ALARM!",ir:"IR CAMERA",closedfor:"closed"}};
+const MONO = `font-family="JetBrains Mono,monospace"`;
+const SIM = {
+ orang:x=>`<svg viewBox="0 0 640 360" class="fx-anim" ${MONO}>
+  <rect width="640" height="360" fill="#0c1a2b"/><rect y="250" width="640" height="110" fill="#1c2932"/>
+  <rect x="40" y="110" width="170" height="140" fill="#24323f" stroke="#3b4d5c"/><path d="M28 115 L125 60 L222 115" fill="#2b3e4f" stroke="#3b4d5c"/><rect x="100" y="180" width="40" height="70" fill="#141d26"/><rect x="62" y="135" width="30" height="26" fill="#e8c46a" opacity=".45"/>
+  <g stroke="#56677a" stroke-width="4"><path d="M300 255V175M330 255V175M360 255V175M390 255V175M420 255V175M450 255V175M300 190H450M300 240H450"/></g>
+  <circle cx="560" cy="150" r="44" fill="#1d3527"/><rect x="555" y="185" width="10" height="70" fill="#3a2c20"/>
+  <g style="animation:fxWalk 9s linear infinite"><g fill="#0a0f14"><circle cx="40" cy="168" r="12"/><path d="M25 184h30l5 52h-9l-3 36h-7l-3-34-3 34h-7l-3-36h-9z"/></g>
+   <rect x="16" y="150" width="48" height="126" fill="none" stroke="#3dffa8" stroke-width="2"/><rect x="16" y="134" width="86" height="16" fill="#3dffa8"/><text x="20" y="146" font-size="11" font-weight="700" fill="#03140b">${x.person}</text></g>
+  <g style="animation:fxCat 9s linear infinite"><g fill="#0a0f14"><ellipse cx="420" cy="266" rx="16" ry="7"/><circle cx="406" cy="258" r="6"/></g>
+   <rect x="396" y="246" width="44" height="28" fill="none" stroke="#9db2cc" stroke-dasharray="4 3"/><text x="396" y="241" font-size="9.5" fill="#9db2cc">${x.animal}</text></g>
+  <text x="14" y="24" font-size="12" fill="#fff">● REC</text><text x="626" y="24" font-size="11" fill="#3dffa8" text-anchor="end">${x.local} ●</text>
+  <text x="14" y="346" font-size="11" fill="#cfe">${x.gate}</text>
+  <g style="animation:fxToast 9s infinite"><rect x="372" y="300" width="256" height="34" rx="10" fill="#fff"/><text x="384" y="322" font-size="12" fill="#111" font-family="Space Grotesk,sans-serif">${x.sent}</text></g>
+ </svg>`,
+ oyyo:x=>`<svg viewBox="0 0 640 360" ${MONO}>
+  <rect width="640" height="360" fill="#07111f"/>
+  <defs><path id="fxq1" d="M130 180 H262"/><path id="fxq2" d="M378 180 H470"/></defs>
+  <use href="#fxq1" stroke="#3fd0ff" stroke-dasharray="5 6" stroke-width="2"/><use href="#fxq2" stroke="#ffb547" stroke-dasharray="5 6" stroke-width="2"/>
+  <circle r="5" fill="#3fd0ff"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#fxq1"/></animateMotion></circle>
+  <circle r="5" fill="#ffb547"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite"><mpath href="#fxq2"/></animateMotion></circle>
+  <g transform="translate(70 180)"><rect x="-46" y="-26" width="76" height="52" rx="10" fill="#0d2240" stroke="#3fd0ff"/><path d="M30 -12 l20 -10 v44 l-20 -10z" fill="#0d2240" stroke="#3fd0ff"/><text x="-8" y="46" font-size="11" fill="#9db2cc" text-anchor="middle">CCTV</text></g>
+  <g transform="translate(320 180)"><rect x="-58" y="-30" width="116" height="60" rx="12" fill="#2a1d07" stroke="#ffb547"/><text y="-4" font-size="12" fill="#ffb547" text-anchor="middle" font-weight="700">CORTEXCAM</text><text y="13" font-size="9.5" fill="#9db2cc" text-anchor="middle">${x.local}</text></g>
+  <g transform="translate(470 40)"><rect width="140" height="280" rx="22" fill="#0e1621" stroke="#2b3b4f" stroke-width="5"/><rect x="0" y="0" width="140" height="40" rx="18" fill="#17212b"/><text x="16" y="25" font-size="11" fill="#fff" font-family="Space Grotesk,sans-serif">Agent Oyyo</text>
+   <g style="animation:fxPop 6s infinite;transform-origin:70px 140px"><rect x="10" y="70" width="120" height="122" rx="10" fill="#182533"/><text x="18" y="90" font-size="9" fill="#fff" font-family="Space Grotesk,sans-serif">${x.tgmsg}</text>
+   <rect x="18" y="98" width="104" height="62" rx="6" fill="#1e2f44"/><rect x="58" y="108" width="20" height="44" fill="none" stroke="#3dffa8" stroke-width="2"/><circle cx="68" cy="118" r="5" fill="#0a0f14"/><path d="M62 124h12l2 24h-16z" fill="#0a0f14"/>
+   <text x="18" y="178" font-size="8.5" fill="#7f91a4">▶ ${x.tgclip}</text></g></g>
+  <rect x="40" y="300" width="300" height="30" rx="8" fill="rgba(61,255,168,.08)" stroke="rgba(61,255,168,.4)"/><text x="52" y="320" font-size="11" fill="#3dffa8">${x.nvr}</text>
+ </svg>`,
+ sehat:x=>{ const tile=(i,X,Y)=>`<g transform="translate(${X} ${Y})"><rect width="190" height="118" rx="8" fill="#14243a"/><rect y="78" width="190" height="40" fill="#1e2f3c"/><rect x="20" y="30" width="60" height="48" fill="#2a3a4a"/><circle cx="150" cy="54" r="20" fill="#1d3527"/><text x="8" y="16" font-size="10" fill="#cfe">CAM 0${i}</text>${i===3?`<g style="animation:fxOff 8s infinite"><rect width="190" height="118" rx="8" fill="#05080d"/><text x="95" y="64" font-size="15" font-weight="700" fill="#ff5a6a" text-anchor="middle" style="animation:fxBlinkR 1s infinite">${x.off}</text></g>`:""}</g>`;
+  const row=(y,n,s,c,b)=>`<text x="452" y="${y}" font-size="12" fill="#e9f2ff">${n}</text><circle cx="548" cy="${y-4}" r="5" fill="${c}"${b?` style="animation:fxBlinkR 1s infinite"`:""}/><text x="558" y="${y}" font-size="9.5" fill="${c}">${s}</text>`;
+  return `<svg viewBox="0 0 640 360" ${MONO}><rect width="640" height="360" fill="#07111f"/>${tile(1,24,24)}${tile(2,226,24)}${tile(3,24,154)}${tile(4,226,154)}
+  <rect x="438" y="24" width="182" height="248" rx="10" fill="#0b1a2e" stroke="rgba(120,190,255,.2)"/>${row(56,"CAM 01",x.on,"#3dffa8")}${row(90,"CAM 02",x.on,"#3dffa8")}
+  <g style="animation:fxOff 8s infinite"><rect x="444" y="108" width="170" height="26" fill="#2a0d12"/>${row(126,"CAM 03",x.off,"#ff5a6a",1)}</g>${row(160,"CAM 04",x.on,"#3dffa8")}${row(194,"NVR",x.rec,"#3dffa8")}
+  <text x="452" y="232" font-size="10" fill="#9db2cc">HDD</text><rect x="452" y="240" width="150" height="8" rx="4" fill="#1d2b3d"/><rect x="452" y="240" width="102" height="8" rx="4" fill="#3fd0ff"/>
+  <g style="animation:fxToast 8s infinite"><rect x="24" y="290" width="596" height="44" rx="10" fill="#2a1d07" stroke="#ffb547"/><text x="40" y="317" font-size="13" fill="#ffd9a0" font-family="Space Grotesk,sans-serif">${x.hp}</text></g></svg>`; },
+ api:x=>{ let grid=""; for(let i=1;i<4;i++){ grid+=`<path d="M${i*160} 0V360M0 ${i*90}H640" stroke="rgba(255,255,255,.07)"/>`; }
+  return `<svg viewBox="0 0 640 360" class="fx-anim" ${MONO}><rect width="640" height="360" fill="#2a2620"/><rect y="250" width="640" height="110" fill="#3a332a"/>
+  <rect x="40" y="150" width="300" height="100" fill="#5a4a3a"/><rect x="40" y="140" width="300" height="14" fill="#7a6a58"/><rect x="70" y="40" width="200" height="70" fill="#4a4036"/><circle cx="120" cy="140" r="12" fill="#222"/><circle cx="170" cy="140" r="12" fill="#222"/>
+  <rect x="430" y="170" width="120" height="80" fill="#4b4136"/>${grid}
+  <g style="animation:fxFlame 8s infinite;transform-origin:490px 172px"><g style="animation:fxFlick .35s infinite alternate;transform-origin:490px 172px"><path d="M490 80c-30 40-46 60-34 84 8 14 60 14 68 0 12-24-4-44-34-84z" fill="#ff7a1a"/><path d="M490 112c-16 22-22 36-14 48 6 8 22 8 28 0 8-12 2-26-14-48z" fill="#ffd34d"/></g></g>
+  <g fill="#8a8a8a"><circle cx="480" cy="80" r="16" style="animation:fxSmoke 3s infinite"/><circle cx="500" cy="80" r="12" style="animation:fxSmoke 3s 1s infinite"/><circle cx="488" cy="80" r="14" style="animation:fxSmoke 3s 2s infinite"/></g>
+  <g style="animation:fxRoi 8s infinite"><rect x="420" y="70" width="140" height="110" fill="none" stroke="#ff8a3d" stroke-width="2.5"/><rect x="420" y="50" width="196" height="20" fill="#ff8a3d"/><text x="426" y="64" font-size="11" font-weight="700" fill="#1a0a00">${x.fire}</text>
+  <rect x="24" y="300" width="250" height="34" rx="10" fill="#fff"/><text x="36" y="322" font-size="12" fill="#111" font-family="Space Grotesk,sans-serif">🔥 ${x.fire2}</text></g>
+  <text x="14" y="24" font-size="12" fill="#fff">● REC</text><text x="626" y="24" font-size="11" fill="#ffb547" text-anchor="end">${x.soon}</text><text x="626" y="346" font-size="11" fill="#cfe" text-anchor="end">${x.kitchen}</text></svg>`; },
+ banjir:x=>`<svg viewBox="0 0 640 360" ${MONO}><rect width="640" height="360" fill="#0f1c2c"/>
+  <rect y="300" width="330" height="60" fill="#2b2f36"/><rect x="330" y="262" width="310" height="98" fill="#2f3a2c"/><rect x="420" y="130" width="190" height="132" fill="#3a4654" stroke="#56677a"/><path d="M405 135 L515 80 L625 135" fill="#3e5163" stroke="#56677a"/><rect x="495" y="200" width="36" height="62" fill="#1b252f"/>
+  <g transform="translate(250 160)"><rect width="14" height="150" fill="#ddd"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect y="${i*18+6}" width="14" height="9" fill="${i%2?"#ff3b3b":"#fff36b"}"/>`).join("")}<text x="20" y="10" font-size="9" fill="#9db2cc">${x.mark}</text></g>
+  <rect x="0" y="180" width="640" height="180" fill="rgba(63,150,255,.55)" style="animation:fxWater 10s ease-in infinite;transform-origin:0 360px;transform-box:view-box"/>
+  <g font-size="10.5" font-weight="700"><path d="M0 300H640" stroke="#fff36b" stroke-dasharray="6 5"/><text x="8" y="294" fill="#fff36b">${x.s1}</text>
+  <path d="M0 262H640" stroke="#ffb547" stroke-dasharray="6 5"/><text x="8" y="256" fill="#ffb547">${x.s2}</text>
+  <path d="M0 220H640" stroke="#ff5a6a" stroke-dasharray="6 5"/><text x="8" y="214" fill="#ff5a6a">${x.s3}</text></g>
+  <text x="14" y="24" font-size="12" fill="#fff">● REC</text><text x="626" y="24" font-size="11" fill="#ffb547" text-anchor="end">${x.soon}</text><text x="626" y="346" font-size="11" fill="#cfe" text-anchor="end">${x.street}</text></svg>`,
+ kantuk:x=>`<svg viewBox="0 0 640 360" ${MONO} id="fxDrv"><rect width="640" height="360" fill="#0a0e14"/>
+  <path d="M0 0H640V70Q320 110 0 70Z" fill="#132235"/><path d="M40 70Q320 104 600 70" stroke="#2a3a4f" stroke-width="3" fill="none"/>
+  <g transform="translate(250 200)"><ellipse rx="78" ry="98" fill="#7a6a5e"/><path d="M-80 -30Q-80 -110 0 -110Q80 -110 80 -30Q60 -80 0 -82Q-60 -80 -80 -30Z" fill="#1a1410"/>
+   <g id="fxEyes"><ellipse id="fxE1" cx="-30" cy="-12" rx="16" ry="9" fill="#f4f1ea"/><ellipse id="fxE2" cx="30" cy="-12" rx="16" ry="9" fill="#f4f1ea"/><circle id="fxP1" cx="-30" cy="-12" r="5" fill="#1a1410"/><circle id="fxP2" cx="30" cy="-12" r="5" fill="#1a1410"/></g>
+   <path d="M-12 40Q0 48 12 40" stroke="#3a2a22" stroke-width="3" fill="none"/>
+   <g stroke="#3dffa8" stroke-width="1.4" fill="none" opacity=".9"><path d="M-50 -14l8-6 12-1 12 2 6 5M10 -14l8-6 12-1 12 2 6 5"/><circle cx="-46" cy="-12" r="2" fill="#3dffa8"/><circle cx="-14" cy="-12" r="2" fill="#3dffa8"/><circle cx="14" cy="-12" r="2" fill="#3dffa8"/><circle cx="46" cy="-12" r="2" fill="#3dffa8"/></g></g>
+  <path d="M120 360Q250 270 380 360" stroke="#1f2a36" stroke-width="22" fill="none"/>
+  <g transform="translate(250 30)"><rect x="-34" y="-12" width="68" height="22" rx="6" fill="#1b2738" stroke="#3fd0ff"/><circle cx="-20" cy="-1" r="5" fill="#a0f"/><text x="4" y="3" font-size="8.5" fill="#cfe" text-anchor="middle">${x.ir}</text></g>
+  <rect x="430" y="40" width="190" height="230" rx="12" fill="#0b1a2e" stroke="rgba(120,190,255,.2)"/>
+  <text x="446" y="68" font-size="11" fill="#9db2cc">${x.eye} (EAR)</text><rect x="446" y="78" width="158" height="10" rx="5" fill="#1d2b3d"/><rect id="fxEar" x="446" y="78" width="158" height="10" rx="5" fill="#3dffa8"/>
+  <text x="446" y="116" font-size="11" fill="#9db2cc" id="fxEyeTxt"></text>
+  <text x="446" y="160" font-size="34" font-weight="700" fill="#e9f2ff" id="fxTimer">0.0s</text><text x="446" y="178" font-size="10" fill="#9db2cc">${x.closedfor}</text>
+  <rect x="446" y="200" width="158" height="50" rx="10" id="fxStateBg" fill="#0f2a1e"/><text x="525" y="232" font-size="18" font-weight="700" text-anchor="middle" id="fxState" fill="#3dffa8">${x.safe}</text>
+  <g id="fxAlarm" opacity="0"><rect x="0" y="0" width="640" height="360" fill="none" stroke="#ff3b3b" stroke-width="10"/><text x="250" y="340" font-size="20" font-weight="700" fill="#ff5a6a" text-anchor="middle">🔊 ${x.alarm}</text></g>
+  <text x="626" y="346" font-size="11" fill="#ffb547" text-anchor="end">${x.soon}</text></svg>`
+};
+let fxCur = 0, fxRaf = 0;
+function fxDriver(){
+  cancelAnimationFrame(fxRaf);
+  const svg = document.getElementById("fxDrv"); if(!svg) return;
+  const x = FXT[L], CYC = 9000, t0 = performance.now();
+  const e = ["fxE1","fxE2"].map(i=>document.getElementById(i)), p = ["fxP1","fxP2"].map(i=>document.getElementById(i));
+  (function loop(now){
+    if(!document.getElementById("fxDrv")) return;
+    const t = ((now - t0) % CYC) / CYC * 9;           // detik dalam siklus 0-9
+    let open = 1;
+    if((t > 1.2 && t < 1.4) || (t > 2.6 && t < 2.8)) open = .1;   // kedipan normal
+    if(t > 3.6 && t < 7.0) open = Math.max(.08, 1 - (t - 3.6) * 2.5); // mata menutup lama
+    const closedFor = (t > 3.9 && t < 7.0) ? (t - 3.9) : 0;
+    e.forEach(el => el.setAttribute("ry", 9 * open)); p.forEach(el => el.setAttribute("opacity", open > .4 ? 1 : 0));
+    const ear = document.getElementById("fxEar"); ear.setAttribute("width", 158 * Math.max(.06, open)); ear.setAttribute("fill", open > .5 ? "#3dffa8" : "#ff5a6a");
+    document.getElementById("fxEyeTxt").textContent = `${x.eye}: ${open > .5 ? x.open : x.closed}`;
+    document.getElementById("fxTimer").textContent = closedFor.toFixed(1) + "s";
+    const st = closedFor > 1.5 ? 2 : closedFor > .6 ? 1 : 0;
+    document.getElementById("fxState").textContent = [x.safe, x.warn, x.alarm][st];
+    document.getElementById("fxState").setAttribute("fill", ["#3dffa8","#ffb547","#ff5a6a"][st]);
+    document.getElementById("fxStateBg").setAttribute("fill", ["#0f2a1e","#2a1d07","#3a0d12"][st]);
+    document.getElementById("fxAlarm").setAttribute("opacity", st === 2 && (Math.floor(now / 250) % 2) ? 1 : 0);
+    fxRaf = requestAnimationFrame(loop);
+  })(t0);
+}
+function fxRender(){
+  const x = FXT[L], f = FX[fxCur], d = f[L];
+  $("#fxTabs").innerHTML = FX.map((g,i) => `<button type="button" role="tab" aria-selected="${i===fxCur}" data-i="${i}"><em>${g.ico}</em><span>${esc(g[L].n)}<small class="${g.ok?"":"s"}">${g.ok?x.ok:x.soon}</small></span></button>`).join("");
+  $("#fxSim").innerHTML = SIM[f.k](x);
+  $("#fxInfo").innerHTML = `<div><span class="st ${f.ok?"":"s"}">${f.ok?x.ok:x.soon}</span><h3>${esc(d.n)}</h3><h4>${esc(x.use)}</h4><p>${esc(d.use)}</p>
+    <h4>${esc(x.for)}</h4><div class="for">${d.for.map(s=>`<span>${esc(s)}</span>`).join("")}</div>${d.warn?`<div class="warn">${esc(d.warn)}</div>`:""}</div>
+    <div><h4>${esc(x.how)}</h4><ol>${d.how.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`;
+  if(f.k === "kantuk") fxDriver(); else cancelAnimationFrame(fxRaf);
+}
+$("#fxTabs").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; fxCur = +b.dataset.i; fxRender(); });
+renders.push(() => { T.id.fx_tag = FXT.id.tag; T.id.fx_h = FXT.id.h; T.id.fx_p = FXT.id.p; T.en.fx_tag = FXT.en.tag; T.en.fx_h = FXT.en.h; T.en.fx_p = FXT.en.p;
+  ["fx_tag","fx_h","fx_p"].forEach(k => $$(`[data-i18n="${k}"]`).forEach(el => el.textContent = t(k))); fxRender(); });
 
 /* why table + pillars */
 renders.push(() => {
