@@ -220,12 +220,12 @@ input[type=range].lv{width:100%;accent-color:var(--cyan);height:28px;cursor:poin
 @media(max-width:900px){.bld{grid-template-columns:1fr}.bom{grid-template-columns:1fr 1fr}}
 
 /* FOUNDER */
-.fd{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px;align-items:start}
-.fd .ph{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.fd{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:start}
+.fd .ph{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);max-width:260px;box-shadow:0 0 0 6px rgba(63,208,255,.06),0 20px 50px -20px rgba(63,208,255,.35)}
 .fd .ph img{width:100%;filter:grayscale(1) contrast(1.05)}
 .fd .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,17,31,.95)),repeating-linear-gradient(0deg,rgba(63,208,255,.06) 0 2px,transparent 2px 4px);mix-blend-mode:normal}
 .fd .ph .id{position:absolute;left:18px;right:18px;bottom:16px;z-index:2}
-.fd .ph .id b{font-size:24px;display:block}
+.fd .ph .id b{font-size:19px;display:block}
 .fd .ph .id span{font:600 12px var(--mono);color:var(--amber);letter-spacing:.1em}
 .fd .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .fd .badges span{font:500 12.5px var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted)}
@@ -251,7 +251,7 @@ input[type=range].lv{width:100%;accent-color:var(--cyan);height:28px;cursor:poin
 .award{display:flex;gap:14px;align-items:center;border:1px solid rgba(255,181,71,.45);background:rgba(255,181,71,.07);border-radius:14px;padding:14px 16px;margin-top:6px}
 .award em{font-style:normal;font-size:28px}
 .award b{color:var(--amber)}
-@media(max-width:900px){.fd{grid-template-columns:1fr}.fd .ph{max-width:420px}}
+@media(max-width:900px){.fd{grid-template-columns:1fr}.fd .ph{max-width:220px}}
 
 /* REFERENCES */
 .refs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -581,7 +581,7 @@ footer .log{font:12px var(--mono);color:#6f86a3}
     </div>
     <div class="fd">
       <div class="reveal">
-        <div class="ph"><img src="founder.jpg" alt="Libriyan Kelvin" width="520" height="896">
+        <div class="ph"><img src="founder.jpg" alt="Libriyan Kelvin" width="400" height="500">
           <div class="id"><b>Libriyan Kelvin</b><span data-i18n="fd_role"></span></div></div>
         <div class="badges" id="fdBadges"></div>
       </div>
@@ -753,14 +753,13 @@ id:{
  badges:["Account Management","Proyek ISP","System Integrator","E-procurement","Villa · Hotel · Kantor","Bahasa Inggris","Psikologi"],
  tl:[
   ["Kini","Founder, EBO TECH","Membangun layanan CCTV, jaringan, dan CortexCam AI untuk properti di Bali.",1],
-  ["Agu 2023 – Jul 2024","Account Manager · PT Gloustech Info","System integrator yang menyatukan berbagai sistem teknologi dan software untuk perusahaan milik negara, termasuk dukungan berkelanjutan."],
-  ["Jan – Agu 2023","Account Manager · PT iLogo Infralogy","Mengelola proyek IT sebagai system integrator untuk proyek komersial dan enterprise, termasuk administrasi e-procurement."],
-  ["Jul 2019 – Des 2021","Account Manager · Nusanet (ISP), Bali","Menangani klien korporat dan kebutuhan proyek: villa, hotel, kantor, dan instansi pemerintah."],
-  ["Jan 2018 – Jul 2019","Reservasi tamu · Hotel Puri Ganesh, Bali","Melayani tamu lokal dan mancanegara: pemahaman langsung tentang kebutuhan bisnis hospitality."],
-  ["Feb 2015 – Feb 2016","Staff Trainer · Asuransi Sinarmas, Jakarta","Melatih karyawan baru, menyiapkan materi dan koordinasi di lapangan."],
-  ["2007 – 2013","S1 Psikologi · Universitas Kristen Satya Wacana","Dasar memahami manusia: kebutuhan klien selalu lebih dari sekadar spesifikasi perangkat."]
+  ["Pengalaman","Account Manager · PT Gloustech Info","System integrator yang menyatukan berbagai sistem teknologi dan software untuk perusahaan milik negara, termasuk dukungan berkelanjutan."],
+  ["Pengalaman","Account Manager · PT iLogo Infralogy","Mengelola proyek IT sebagai system integrator untuk proyek komersial dan enterprise, termasuk administrasi e-procurement."],
+  ["Pengalaman","Account Manager · Nusanet (ISP), Bali","Menangani klien korporat dan kebutuhan proyek: villa, hotel, kantor, dan instansi pemerintah."],
+  ["Pengalaman","Staff Trainer · Asuransi Sinarmas, Jakarta","Melatih karyawan baru, menyiapkan materi dan koordinasi di lapangan."],
+  ["Pendidikan","S1 Psikologi · Universitas Kristen Satya Wacana","Dasar memahami manusia: kebutuhan klien selalu lebih dari sekadar spesifikasi perangkat."]
  ],
- award:"PT Media Antar Nusa (Nusanet Solution Provider) · 2020–2021",
+ award:"PT Media Antar Nusa (Nusanet Solution Provider)",
  ref_tag:"// proyek",ref_h:"Hasil kerja di lapangan.",
  ref_p:"Dokumentasi pemasangan dan pengerjaan sedang kami kurasi. Foto proyek akan tampil di sini, tentu dengan izin pemilik properti.",
  ref_slot:"Dokumentasi segera tayang",ref_slot2:["CCTV · Residence","Jaringan · Villa","CortexCam · Properti"],
@@ -858,14 +857,13 @@ en:{
  badges:["Account Management","ISP projects","System Integrator","E-procurement","Villa · Hotel · Office","English","Psychology"],
  tl:[
   ["Now","Founder, EBO TECH","Building CCTV, network, and CortexCam AI services for properties in Bali.",1],
-  ["Aug 2023 – Jul 2024","Account Manager · PT Gloustech Info","System integrator combining technology systems and software for a state-owned company, including ongoing support."],
-  ["Jan – Aug 2023","Account Manager · PT iLogo Infralogy","Managed IT projects as a system integrator for commercial and enterprise clients, including e-procurement administration."],
-  ["Jul 2019 – Dec 2021","Account Manager · Nusanet (ISP), Bali","Handled corporate customers and project needs: villas, hotels, offices, and government."],
-  ["Jan 2018 – Jul 2019","Guest reservations · Puri Ganesh Hotel, Bali","Served local and international guests: first-hand understanding of hospitality needs."],
-  ["Feb 2015 – Feb 2016","Staff Trainer · Asuransi Sinarmas, Jakarta","Trained new employees, prepared training materials and field coordination."],
-  ["2007 – 2013","Bachelor of Psychology · Satya Wacana Christian University","A foundation in understanding people: client needs are always more than device specs."]
+  ["Experience","Account Manager · PT Gloustech Info","System integrator combining technology systems and software for a state-owned company, including ongoing support."],
+  ["Experience","Account Manager · PT iLogo Infralogy","Managed IT projects as a system integrator for commercial and enterprise clients, including e-procurement administration."],
+  ["Experience","Account Manager · Nusanet (ISP), Bali","Handled corporate customers and project needs: villas, hotels, offices, and government."],
+  ["Experience","Staff Trainer · Asuransi Sinarmas, Jakarta","Trained new employees, prepared training materials and field coordination."],
+  ["Education","Bachelor of Psychology · Satya Wacana Christian University","A foundation in understanding people: client needs are always more than device specs."]
  ],
- award:"PT Media Antar Nusa (Nusanet Solution Provider) · 2020–2021",
+ award:"PT Media Antar Nusa (Nusanet Solution Provider)",
  ref_tag:"// projects",ref_h:"Work in the field.",
  ref_p:"We're curating installation and project documentation. Project photos will appear here, with the property owner's permission.",
  ref_slot:"Documentation coming soon",ref_slot2:["CCTV · Residence","Network · Villa","CortexCam · Property"],
@@ -1091,7 +1089,7 @@ $("#bExtra").addEventListener("click", e => { const b = e.target.closest("button
   const cmds = () => L === "id" ? {
     help:"Perintah: whoami · pengalaman · layanan · cortexcam · kontak · ping · clear",
     whoami:"Libriyan Kelvin, founder EBO TECH.\nMantan Account Manager ISP & system integrator.\nSekarang membangun backbone untuk properti di Bali.",
-    pengalaman:"2019–2021  Account Manager, Nusanet (ISP) Bali\n2023       Account Manager, PT iLogo Infralogy\n2023–2024  Account Manager, PT Gloustech Info\n🏆 The Best Account Manager 2020–2021",
+    pengalaman:"› Account Manager, Nusanet (ISP) Bali\n› Account Manager, PT iLogo Infralogy\n› Account Manager, PT Gloustech Info\n🏆 The Best Account Manager, Nusanet",
     layanan:"[1] Pemasangan CCTV\n[2] Jaringan & access point (blueprint topologi, Ruijie)\n[3] Konektivitas internet\n[4] CortexCam AI",
     cortexcam:"CortexCam = otak lokal untuk CCTV Anda.\n> deteksi orang  > notifikasi Telegram  > asisten Oyyo\n> api & banjir: segera hadir",
     kontak:`WA    : 0813-3859-4464\nEmail : ${EMAIL}`,
@@ -1099,7 +1097,7 @@ $("#bExtra").addEventListener("click", e => { const b = e.target.closest("button
   } : {
     help:"Commands: whoami · experience · services · cortexcam · contact · ping · clear",
     whoami:"Libriyan Kelvin, founder of EBO TECH.\nFormer ISP & system-integrator Account Manager.\nNow building the backbone for properties in Bali.",
-    experience:"2019–2021  Account Manager, Nusanet (ISP) Bali\n2023       Account Manager, PT iLogo Infralogy\n2023–2024  Account Manager, PT Gloustech Info\n🏆 The Best Account Manager 2020–2021",
+    experience:"› Account Manager, Nusanet (ISP) Bali\n› Account Manager, PT iLogo Infralogy\n› Account Manager, PT Gloustech Info\n🏆 The Best Account Manager, Nusanet",
     services:"[1] CCTV installation\n[2] Networks & access points (topology blueprint, Ruijie)\n[3] Internet connectivity\n[4] CortexCam AI",
     cortexcam:"CortexCam = a local brain for your CCTV.\n> person detection  > Telegram alerts  > Oyyo assistant\n> fire & flood: coming soon",
     contact:`WA    : +62 813-3859-4464\nEmail : ${EMAIL}`,

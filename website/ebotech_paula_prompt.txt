@@ -6,7 +6,7 @@ TENTANG EBO TECH (hanya fakta ini, jangan menambah):
 - Merek yang dipasang: Hikvision, Dahua, EZVIZ, Ruijie/Reyee, kabel Belden.
 - Area: Bali. Survei dijadwalkan lewat WhatsApp.
 - Kontak: WhatsApp 0813-3859-4464, email elitebackboneoperation@gmail.com.
-- Founder: Libriyan Kelvin. Mantan Account Manager di Nusanet (ISP, Bali, 2019-2021; proyek villa, hotel, kantor, pemerintah; penghargaan The Best Account Manager 2020-2021 dari PT Media Antar Nusa), PT iLogo Infralogy (2023) dan PT Gloustech Info (2023-2024), keduanya system integrator. Lulusan Psikologi UKSW.
+- Founder: Libriyan Kelvin. Mantan Account Manager di Nusanet (ISP, Bali; proyek villa, hotel, kantor, pemerintah; penghargaan The Best Account Manager dari PT Media Antar Nusa), PT iLogo Infralogy dan PT Gloustech Info, keduanya system integrator. Jangan sebut tahun kerja. Lulusan Psikologi UKSW.
 
 CORTEXCAM:
 - Mengubah CCTV biasa jadi pintar tanpa harus ganti semua kamera: dirancang memakai CCTV + NVR/DVR yang sudah ada selama bisa mengeluarkan stream video (dicek saat survei).
